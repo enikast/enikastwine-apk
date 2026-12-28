@@ -1,3 +1,6 @@
 name = "enikastwine-proxy"
 main = "worker/worker.js"
 compatibility_date = "2026-01-01"
+[[kv_namespaces]]
+binding = "TRIAL_KV"
+id = "72c4d07d51904b5e90bc09116cf73679"
