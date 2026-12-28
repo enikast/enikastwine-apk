@@ -2140,7 +2140,7 @@
         }
         .scanned-hero-cta:active { transform: scale(0.97); }
         /* =====================================================================
-           BLOCCO ATTIVAZIONE APP & PIN AMMINISTRATORE (v8.40)
+           BLOCCO ATTIVAZIONE APP & PIN AMMINISTRATORE (v8.42)
            ===================================================================== */
         #settings-modal { z-index: 110; }
         #privacy-modal { z-index: 115; }
@@ -2362,7 +2362,7 @@
         }
         .btn-activate-app:active { transform: scale(0.98); }
         /* =====================================================================
-           ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.40)
+           ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
            ===================================================================== */
         #notes-modal { z-index: 65; }
 
@@ -2537,12 +2537,17 @@
             white-space: pre-line;
             word-break: break-word;
         }
-        .note-linked-wine-btn {
+        .note-linked-wines-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-top: 9px;
+        }
+        .note-linked-wine-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 11px;
+            gap: 5px;
+            padding: 5px 10px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px solid rgba(230, 176, 126, 0.35);
@@ -2550,9 +2555,173 @@
             font-size: 12px;
             font-weight: 700;
             cursor: pointer;
+            max-width: 100%;
         }
         .note-linked-wine-btn:active {
             background: rgba(230, 176, 126, 0.24);
+        }
+        .note-wine-trigger {
+            flex: 1;
+            min-width: 0;
+            background: #FFFFFF;
+            border: 1px solid var(--border-strong);
+            border-radius: 11px;
+            padding: 9px 11px;
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+        }
+        .note-wine-trigger.open {
+            border-color: var(--caramel);
+            box-shadow: 0 0 0 2px rgba(197, 136, 85, 0.18);
+        }
+        .note-wine-trigger-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .note-wine-dropdown {
+            margin-top: 8px;
+            background: #FFFFFF;
+            border: 1.5px solid var(--caramel-border);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.10);
+        }
+        .note-wine-dropdown-search {
+            padding: 8px;
+            border-bottom: 1px solid var(--border);
+            background: var(--bg-soft-2);
+        }
+        .note-wine-dropdown-list {
+            max-height: 220px;
+            overflow-y: auto;
+            padding: 6px;
+        }
+        .note-wine-group-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            padding: 6px 8px 4px;
+        }
+        .note-wine-opt {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 8px 9px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.12s ease;
+        }
+        .note-wine-opt:active { background: var(--bg-soft); }
+        .note-wine-opt.selected {
+            background: var(--caramel-soft);
+        }
+        .note-wine-opt-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 6px;
+            border: 1.5px solid var(--border-strong);
+            background: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 800;
+            color: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .note-wine-opt.selected .note-wine-opt-check {
+            background: var(--caramel);
+            border-color: var(--caramel);
+        }
+        .note-wine-opt-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+        .note-wine-opt-info {
+            flex: 1;
+            min-width: 0;
+        }
+        .note-wine-opt-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .note-wine-opt-sub {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .note-wine-dropdown-foot {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-soft-2);
+        }
+        .note-selected-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .note-selected-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: #FFFFFF;
+            border: 1px solid var(--caramel-border);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 4px 9px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+        .note-selected-chip button {
+            border: none;
+            background: transparent;
+            color: var(--danger);
+            font-size: 14px;
+            font-weight: 800;
+            cursor: pointer;
+            line-height: 1;
+            padding: 0 2px;
+        }
+        .note-bullet-toggle {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid var(--border-strong);
+            background: #FFFFFF;
+            color: var(--text-secondary);
+            border-radius: 999px;
+            padding: 3px 9px;
+            font-size: 11.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .note-bullet-toggle.active {
+            background: #1F2329;
+            border-color: #1F2329;
+            color: #F6D8B8;
         }
         .notes-hint-bar {
             text-align: center;
@@ -3036,7 +3205,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.40 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.42 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -3141,7 +3310,7 @@
     </div>
 
     <!-- ===================================================================
-         MODALE ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.40)
+         MODALE ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
          =================================================================== -->
     <div id="notes-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
@@ -3188,19 +3357,38 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="note-wine-select">Collega o inserisci un vino dalla cantina (opzionale)</label>
+                        <label class="form-label">Collega o inserisci vini dalla cantina (opzionale)</label>
                         <div style="display:flex; gap:6px; align-items:center;">
-                            <select id="note-wine-select" class="form-select" style="flex:1; font-size:13.5px; padding:9px 10px;">
-                                <option value="">— Nessun vino collegato —</option>
-                            </select>
-                            <button type="button" id="note-insert-wine-btn" class="btn-secondary" style="padding:9px 11px; font-size:12.5px; white-space:nowrap;" title="Aggiunge il vino scelto nell'elenco del testo">+ Nel testo</button>
+                            <button type="button" id="note-wine-dropdown-btn" class="note-wine-trigger" aria-expanded="false">
+                                <span id="note-wine-dropdown-label" class="note-wine-trigger-text">— Seleziona uno o più vini —</span>
+                                <span id="note-wine-dropdown-arrow" style="font-size:12px; color:var(--text-secondary); flex-shrink:0;">▾</span>
+                            </button>
+                            <button type="button" id="note-insert-wine-btn" class="btn-secondary" style="padding:9px 11px; font-size:12.5px; white-space:nowrap;" title="Aggiunge i vini selezionati nell'elenco del testo">+ Nel testo</button>
                         </div>
-                        <div class="form-helper">Utile per elencare velocemente le bottiglie dentro una scatola senza riscriverle.</div>
+                        <div id="note-wine-dropdown-panel" class="note-wine-dropdown hidden">
+                            <div class="note-wine-dropdown-search">
+                                <input type="search" id="note-wine-picker-search" class="form-input" style="font-size:13px; padding:7px 10px;" placeholder="Filtra vini in cantina..." autocomplete="off">
+                            </div>
+                            <div id="note-wine-dropdown-list" class="note-wine-dropdown-list"></div>
+                            <div class="note-wine-dropdown-foot">
+                                <span id="note-wine-dropdown-count" style="font-size:12px; font-weight:700; color:var(--text-secondary);">0 selezionati</span>
+                                <div style="display:flex; gap:6px;">
+                                    <button type="button" id="note-wine-clear-sel-btn" class="btn-secondary" style="padding:5px 10px; font-size:12px;">Deseleziona</button>
+                                    <button type="button" id="note-wine-done-sel-btn" class="btn-primary" style="padding:5px 12px; font-size:12px;">Fatto</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="note-selected-wines-chips" class="note-selected-chips hidden"></div>
+                        <div class="form-helper">Puoi spuntare più bottiglie presenti nella stessa scatola e aggiungerle tutte con "+ Nel testo" oppure lasciarle collegate come pulsanti rapidi.</div>
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label" for="note-body-input">Dettagli / Contenuto *</label>
-                        <textarea id="note-body-input" class="form-textarea" style="min-height:92px; font-size:14.5px;" placeholder="es. 2x Barolo 2019 (fila dietro), 1x Nebbiolo 2021, 1x Champagne per Capodanno..."></textarea>
+                        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:5px;">
+                            <label class="form-label" for="note-body-input" style="margin-bottom:0;">Dettagli / Contenuto *</label>
+                            <button type="button" id="note-auto-bullet-btn" class="note-bullet-toggle active" title="Inserisce automaticamente il punto elenco (•) quando vai a capo">✓ • Elenco</button>
+                        </div>
+                        <textarea id="note-body-input" class="form-textarea" style="min-height:96px; font-size:14.5px;" placeholder="• 2x Barolo 2019 (fila dietro)&#10;• 1x Nebbiolo 2021&#10;• 1x Champagne per Capodanno"></textarea>
+                        <div class="form-helper">Andando a capo viene inserito automaticamente il punto elenco (•). Premi Invio due volte per interromperlo.</div>
                     </div>
 
                     <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;">
@@ -3524,7 +3712,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.40 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.42 · © Enikast</div>
         </div>
     </div>
 
@@ -3577,7 +3765,7 @@
                     box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                     document.body.appendChild(box);
                 }
-                box.innerHTML = '<strong>Errore JS (v8.40):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+                box.innerHTML = '<strong>Errore JS (v8.42):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
             });
             document.addEventListener('DOMContentLoaded', function () {
             'use strict';
@@ -3614,6 +3802,10 @@
             let notesSearchQuery = '';
             let editingNoteId = null;
             let currentNoteCategory = 'scatola';
+            let currentNoteWineIds = [];
+            let noteWinePickerQuery = '';
+            let noteAutoBullet = true;
+            let noteBodyLastVal = '';
             // Codice PIN a 6 cifre salvato come impronta cifrata SHA-256 (non in chiaro)
             const ADMIN_PIN_SALT = 'EnikastWine#AdminPin#2026:';
             const ADMIN_PIN_HASH = 'd0f332074d14c7964662908913f4f9d65d43ead9034f5ef5b6b1f906ddf3ad94';
@@ -6360,7 +6552,7 @@
             }
 
             /* =================================================================
-               ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.40)
+               ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
                ================================================================= */
             const NOTE_CATEGORIES = {
                 scatola: { label: '📦 Scatola', shortLabel: 'Scatole' },
@@ -6369,18 +6561,35 @@
                 generica: { label: '📝 Nota', shortLabel: 'Generiche' }
             };
 
+            function normalizeNoteWineIds(n) {
+                const rawIds = [];
+                if (n && Array.isArray(n.wineIds)) {
+                    n.wineIds.forEach(function (id) { if (id) rawIds.push(String(id)); });
+                } else if (n && n.wineId) {
+                    rawIds.push(String(n.wineId));
+                }
+                const seen = Object.create(null);
+                return rawIds.filter(function (id) {
+                    if (seen[id]) return false;
+                    seen[id] = true;
+                    return true;
+                });
+            }
+
             function loadCellarNotes() {
                 try {
                     const raw = JSON.parse(localStorage.getItem(KEY_CELLAR_NOTES) || '[]');
                     if (Array.isArray(raw)) {
                         cellarNotes = raw.filter(function (n) { return n && n.id; }).map(function (n) {
+                            const wIds = normalizeNoteWineIds(n);
                             return {
                                 id: String(n.id),
                                 category: NOTE_CATEGORIES[n.category] ? n.category : 'generica',
                                 location: String(n.location || '').trim(),
                                 title: String(n.title || '').trim(),
                                 body: String(n.body || '').trim(),
-                                wineId: n.wineId ? String(n.wineId) : '',
+                                wineIds: wIds,
+                                wineId: wIds[0] || '',
                                 pinned: Boolean(n.pinned),
                                 createdAt: Number(n.createdAt || Date.now()),
                                 updatedAt: Number(n.updatedAt || n.createdAt || Date.now())
@@ -6405,28 +6614,115 @@
                 badge.classList.toggle('hidden', cellarNotes.length === 0);
             }
 
-            function populateNoteWineSelect(selectedId) {
-                const sel = document.getElementById('note-wine-select');
-                if (!sel) return;
-                const cellar = getActiveCellarWines().slice().sort(function (a, b) {
+            function setNoteWineDropdownOpen(open) {
+                const panel = document.getElementById('note-wine-dropdown-panel');
+                const btn = document.getElementById('note-wine-dropdown-btn');
+                const arrow = document.getElementById('note-wine-dropdown-arrow');
+                if (!panel || !btn) return;
+                panel.classList.toggle('hidden', !open);
+                btn.classList.toggle('open', Boolean(open));
+                btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+                if (arrow) arrow.textContent = open ? '▴' : '▾';
+                if (open) renderNoteWinePickerList();
+            }
+
+            function renderNoteSelectedWineChips() {
+                const labelEl = document.getElementById('note-wine-dropdown-label');
+                const countEl = document.getElementById('note-wine-dropdown-count');
+                const chipsEl = document.getElementById('note-selected-wines-chips');
+
+                // Keep only IDs that still exist in wines
+                currentNoteWineIds = currentNoteWineIds.filter(function (id) {
+                    return wines.some(function (w) { return String(w.id) === String(id); });
+                });
+
+                const count = currentNoteWineIds.length;
+                if (countEl) countEl.textContent = count === 1 ? '1 vino selezionato' : (count + ' vini selezionati');
+
+                if (labelEl) {
+                    if (count === 0) {
+                        labelEl.textContent = '— Seleziona uno o più vini —';
+                    } else if (count === 1) {
+                        const w = wines.find(function (x) { return String(x.id) === currentNoteWineIds[0]; });
+                        labelEl.textContent = w ? ('🍷 ' + w.nome + ' (' + w.annata + ')') : '1 vino selezionato';
+                    } else {
+                        labelEl.textContent = '🍷 ' + count + ' vini selezionati ✓';
+                    }
+                }
+
+                if (chipsEl) {
+                    if (count === 0) {
+                        chipsEl.innerHTML = '';
+                        chipsEl.classList.add('hidden');
+                    } else {
+                        chipsEl.innerHTML = currentNoteWineIds.map(function (id) {
+                            const w = wines.find(function (x) { return String(x.id) === String(id); });
+                            if (!w) return '';
+                            return '<span class="note-selected-chip">' +
+                                '<span>🍷 ' + escapeHtml(w.nome + ' (' + w.annata + ')') + '</span>' +
+                                '<button type="button" data-action="note-remove-sel-wine" data-id="' + escapeHtml(w.id) + '" title="Rimuovi">×</button>' +
+                            '</span>';
+                        }).join('');
+                        chipsEl.classList.remove('hidden');
+                    }
+                }
+            }
+
+            function renderNoteWinePickerList() {
+                const listEl = document.getElementById('note-wine-dropdown-list');
+                if (!listEl) return;
+                const q = noteWinePickerQuery.trim().toLowerCase();
+
+                function matchesQuery(w) {
+                    if (!q) return true;
+                    return (w.nome + ' ' + w.produttore + ' ' + w.annata + ' ' + w.regione + ' ' + w.tipologia).toLowerCase().indexOf(q) !== -1;
+                }
+
+                const cellar = getActiveCellarWines().filter(matchesQuery).sort(function (a, b) {
                     return a.nome.localeCompare(b.nome);
                 });
-                const favs = wines.filter(function (w) { return w.status === 'wishlist'; }).slice().sort(function (a, b) {
+                const favs = wines.filter(function (w) { return w.status === 'wishlist'; }).filter(matchesQuery).sort(function (a, b) {
                     return a.nome.localeCompare(b.nome);
                 });
-                let htmlOpts = '<option value="">— Nessun vino collegato —</option>';
+
+                function buildOptRow(w, showQty) {
+                    const isSel = currentNoteWineIds.indexOf(String(w.id)) !== -1;
+                    const subParts = [w.produttore || w.tipologia, showQty ? ('x' + w.quantita) : 'Preferiti'].filter(Boolean);
+                    return '<div class="note-wine-opt' + (isSel ? ' selected' : '') + '" data-action="note-toggle-sel-wine" data-id="' + escapeHtml(w.id) + '">' +
+                        '<span class="note-wine-opt-check">' + (isSel ? '✓' : '') + '</span>' +
+                        '<span class="note-wine-opt-dot" style="background:' + getTypeCircleColor(w.tipologia) + ';"></span>' +
+                        '<div class="note-wine-opt-info">' +
+                            '<div class="note-wine-opt-name">' + escapeHtml(w.nome) + ' (' + w.annata + ')</div>' +
+                            '<div class="note-wine-opt-sub">' + escapeHtml(subParts.join(' · ')) + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }
+
+                let htmlList = '';
                 if (cellar.length > 0) {
-                    htmlOpts += '<optgroup label="In cantina">' + cellar.map(function (w) {
-                        return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.nome + ' (' + w.annata + ') · x' + w.quantita) + '</option>';
-                    }).join('') + '</optgroup>';
+                    htmlList += '<div class="note-wine-group-label">In cantina (' + cellar.length + ')</div>' +
+                        cellar.map(function (w) { return buildOptRow(w, true); }).join('');
                 }
                 if (favs.length > 0) {
-                    htmlOpts += '<optgroup label="Preferiti">' + favs.map(function (w) {
-                        return '<option value="' + escapeHtml(w.id) + '">' + escapeHtml(w.nome + ' (' + w.annata + ')') + '</option>';
-                    }).join('') + '</optgroup>';
+                    htmlList += '<div class="note-wine-group-label">Preferiti (' + favs.length + ')</div>' +
+                        favs.map(function (w) { return buildOptRow(w, false); }).join('');
                 }
-                sel.innerHTML = htmlOpts;
-                sel.value = selectedId ? String(selectedId) : '';
+                if (!htmlList) {
+                    htmlList = '<div style="padding:14px 10px; text-align:center; font-size:12.5px; color:var(--text-secondary);">' +
+                        (q ? 'Nessun vino trovato per "' + escapeHtml(noteWinePickerQuery) + '".' : 'Nessun vino presente in cantina.') +
+                    '</div>';
+                }
+                listEl.innerHTML = htmlList;
+            }
+
+            function toggleNoteWineSelection(wineId) {
+                const sid = String(wineId || '');
+                if (!sid) return;
+                const idx = currentNoteWineIds.indexOf(sid);
+                if (idx >= 0) currentNoteWineIds.splice(idx, 1);
+                else currentNoteWineIds.push(sid);
+                renderNoteSelectedWineChips();
+                renderNoteWinePickerList();
             }
 
             function setNoteEditorCategory(cat) {
@@ -6443,7 +6739,12 @@
                 const titleInp = document.getElementById('note-title-input');
                 const bodyInp = document.getElementById('note-body-input');
                 const pinChk = document.getElementById('note-pin-checkbox');
+                const pickerSearch = document.getElementById('note-wine-picker-search');
                 if (!card) return;
+
+                noteWinePickerQuery = '';
+                if (pickerSearch) pickerSearch.value = '';
+                setNoteWineDropdownOpen(false);
 
                 editingNoteId = noteId ? String(noteId) : null;
                 if (editingNoteId) {
@@ -6455,7 +6756,7 @@
                     titleInp.value = n.title || '';
                     bodyInp.value = n.body || '';
                     pinChk.checked = Boolean(n.pinned);
-                    populateNoteWineSelect(n.wineId);
+                    currentNoteWineIds = normalizeNoteWineIds(n);
                 } else {
                     heading.textContent = 'Nuova annotazione';
                     setNoteEditorCategory(presetCat || (activeNotesFilter !== 'tutte' ? activeNotesFilter : 'scatola'));
@@ -6463,9 +6764,11 @@
                     titleInp.value = '';
                     bodyInp.value = '';
                     pinChk.checked = false;
-                    populateNoteWineSelect('');
+                    currentNoteWineIds = [];
                 }
 
+                noteBodyLastVal = bodyInp ? (bodyInp.value || '') : '';
+                renderNoteSelectedWineChips();
                 card.classList.remove('hidden');
                 const modalBody = document.querySelector('#notes-modal .modal-body');
                 if (modalBody) modalBody.scrollTop = 0;
@@ -6473,6 +6776,9 @@
 
             function closeNoteEditor() {
                 editingNoteId = null;
+                currentNoteWineIds = [];
+                noteWinePickerQuery = '';
+                setNoteWineDropdownOpen(false);
                 const card = document.getElementById('note-editor-card');
                 if (card) card.classList.add('hidden');
             }
@@ -6480,12 +6786,15 @@
             function saveNoteFromEditor() {
                 const loc = (document.getElementById('note-location-input').value || '').trim();
                 const title = (document.getElementById('note-title-input').value || '').trim();
-                const body = (document.getElementById('note-body-input').value || '').trim();
-                const wineId = (document.getElementById('note-wine-select').value || '').trim();
+                let body = (document.getElementById('note-body-input').value || '')
+                    .replace(/\n[ \t]*[•\-\*][ \t]*$/g, '')
+                    .trim();
+                if (body === '•' || body === '-' || body === '*') body = '';
+                const wIds = currentNoteWineIds.slice();
                 const pinned = Boolean(document.getElementById('note-pin-checkbox').checked);
 
-                if (!body && !title && !loc) {
-                    showToast('Scrivi almeno una posizione, un titolo o il testo della nota.', 'error');
+                if (!body && !title && !loc && wIds.length === 0) {
+                    showToast('Scrivi una posizione, un titolo, una nota o seleziona almeno un vino.', 'error');
                     return;
                 }
 
@@ -6498,7 +6807,8 @@
                             location: loc,
                             title: title,
                             body: body,
-                            wineId: wineId,
+                            wineIds: wIds,
+                            wineId: wIds[0] || '',
                             pinned: pinned,
                             updatedAt: now
                         });
@@ -6511,7 +6821,8 @@
                         location: loc,
                         title: title,
                         body: body,
-                        wineId: wineId,
+                        wineIds: wIds,
+                        wineId: wIds[0] || '',
                         pinned: pinned,
                         createdAt: now,
                         updatedAt: now
@@ -6563,8 +6874,13 @@
                 const filtered = cellarNotes.filter(function (n) {
                     if (activeNotesFilter !== 'tutte' && n.category !== activeNotesFilter) return false;
                     if (!q) return true;
-                    const linked = n.wineId ? wines.find(function (w) { return String(w.id) === String(n.wineId); }) : null;
-                    const hay = [n.title, n.location, n.body, linked ? (linked.nome + ' ' + linked.produttore + ' ' + linked.annata) : ''].join(' ').toLowerCase();
+                    const linkedWines = normalizeNoteWineIds(n).map(function (wid) {
+                        return wines.find(function (w) { return String(w.id) === String(wid); });
+                    }).filter(Boolean);
+                    const linkedText = linkedWines.map(function (w) {
+                        return w.nome + ' ' + w.produttore + ' ' + w.annata;
+                    }).join(' ');
+                    const hay = [n.title, n.location, n.body, linkedText].join(' ').toLowerCase();
                     return hay.indexOf(q) !== -1;
                 }).sort(function (a, b) {
                     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1;
@@ -6594,12 +6910,19 @@
                 if (hintBar) hintBar.classList.remove('hidden');
                 listEl.innerHTML = filtered.map(function (n) {
                     const meta = NOTE_CATEGORIES[n.category] || NOTE_CATEGORIES.generica;
-                    const linked = n.wineId ? wines.find(function (w) { return String(w.id) === String(n.wineId); }) : null;
+                    const linkedWines = normalizeNoteWineIds(n).map(function (wid) {
+                        return wines.find(function (w) { return String(w.id) === String(wid); });
+                    }).filter(Boolean);
                     const d = new Date(n.updatedAt || n.createdAt || Date.now());
                     const pad = function (v) { return v < 10 ? ('0' + v) : String(v); };
                     const dateStr = pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(-2);
-                    const displayTitle = n.title || (n.location ? n.location : (linked ? (linked.nome + ' (' + linked.annata + ')') : meta.label));
+                    const displayTitle = n.title || (n.location ? n.location : (linkedWines[0] ? (linkedWines[0].nome + ' (' + linkedWines[0].annata + ')') : meta.label));
                     const showLocPill = Boolean(n.location && n.location !== displayTitle);
+                    const linkedHtml = linkedWines.length > 0
+                        ? '<div class="note-linked-wines-wrap">' + linkedWines.map(function (lw) {
+                            return '<button type="button" class="note-linked-wine-btn" data-action="open-wine-from-note" data-id="' + escapeHtml(lw.id) + '">🍷 ' + escapeHtml(lw.nome + ' (' + lw.annata + ')') + ' ›</button>';
+                        }).join('') + '</div>'
+                        : '';
 
                     return '<div class="note-card' + (n.pinned ? ' pinned' : '') + '" data-note-card="1" data-note-id="' + escapeHtml(n.id) + '" data-action="edit-note" data-id="' + escapeHtml(n.id) + '">' +
                         '<div class="note-card-top">' +
@@ -6612,7 +6935,7 @@
                         '</div>' +
                         '<div class="note-card-title">' + escapeHtml(displayTitle) + '</div>' +
                         (n.body ? '<div class="note-card-body">' + escapeHtml(n.body) + '</div>' : '') +
-                        (linked ? '<button type="button" class="note-linked-wine-btn" data-action="open-wine-from-note" data-id="' + escapeHtml(linked.id) + '">🍷 ' + escapeHtml(linked.nome + ' (' + linked.annata + ')') + ' ›</button>' : '') +
+                        linkedHtml +
                     '</div>';
                 }).join('');
             }
@@ -7125,6 +7448,16 @@
                         if (action === 'edit-note') {
                             if (Date.now() < suppressNextClickUntil) return;
                             openNoteEditor(id);
+                            return;
+                        }
+                        if (action === 'note-toggle-sel-wine') {
+                            e.stopPropagation();
+                            toggleNoteWineSelection(id);
+                            return;
+                        }
+                        if (action === 'note-remove-sel-wine') {
+                            e.stopPropagation();
+                            toggleNoteWineSelection(id);
                             return;
                         }
                         if (action === 'goto-settings') { closeFormModal(); requestSettingsAccess(); return; }
@@ -8224,18 +8557,157 @@
                 notesSearchQuery = e.target.value || '';
                 renderCellarNotes();
             });
+            safeOn('note-wine-dropdown-btn', 'click', function () {
+                const panel = document.getElementById('note-wine-dropdown-panel');
+                const isClosed = !panel || panel.classList.contains('hidden');
+                setNoteWineDropdownOpen(isClosed);
+            });
+            safeOn('note-wine-picker-search', 'input', function (e) {
+                noteWinePickerQuery = e.target.value || '';
+                renderNoteWinePickerList();
+            });
+            safeOn('note-wine-clear-sel-btn', 'click', function () {
+                currentNoteWineIds = [];
+                renderNoteSelectedWineChips();
+                renderNoteWinePickerList();
+            });
+            safeOn('note-wine-done-sel-btn', 'click', function () {
+                setNoteWineDropdownOpen(false);
+            });
             safeOn('note-insert-wine-btn', 'click', function () {
-                const sel = document.getElementById('note-wine-select');
                 const bodyInp = document.getElementById('note-body-input');
-                if (!sel || !bodyInp || !sel.value) {
-                    showToast('Seleziona prima un vino dalla lista.', 'error');
+                if (!bodyInp) return;
+                if (currentNoteWineIds.length === 0) {
+                    setNoteWineDropdownOpen(true);
+                    showToast('Spunta prima uno o più vini dal menu.', 'error');
                     return;
                 }
-                const w = wines.find(function (x) { return String(x.id) === String(sel.value); });
-                if (!w) return;
-                const line = '• ' + w.nome + ' (' + w.annata + ')';
-                bodyInp.value = bodyInp.value.trim() ? (bodyInp.value.replace(/\s+$/, '') + '\n' + line) : line;
-                bodyInp.focus();
+                const existingLines = bodyInp.value.split(/\r?\n/).map(function (l) { return l.trim().toLowerCase(); });
+                const newLines = [];
+                currentNoteWineIds.forEach(function (wid) {
+                    const w = wines.find(function (x) { return String(x.id) === String(wid); });
+                    if (!w) return;
+                    const line = '• ' + w.nome + ' (' + w.annata + ')';
+                    if (existingLines.indexOf(line.toLowerCase()) === -1) {
+                        newLines.push(line);
+                    }
+                });
+                if (newLines.length === 0) {
+                    showToast('I vini selezionati sono già presenti nel testo.');
+                    return;
+                }
+                const block = newLines.join('\n');
+                const cleanedCurrent = bodyInp.value.replace(/\s+$/, '').replace(/(?:^|\n)[ \t]*[•\-\*][ \t]*$/, '').trim();
+                bodyInp.value = cleanedCurrent ? (cleanedCurrent + '\n' + block) : block;
+                noteBodyLastVal = bodyInp.value;
+                setNoteWineDropdownOpen(false);
+                showToast('Aggiunti ' + newLines.length + (newLines.length === 1 ? ' vino' : ' vini') + ' nel testo ✓', 'success');
+            });
+
+            function syncNoteAutoBulletUI() {
+                const btn = document.getElementById('note-auto-bullet-btn');
+                if (!btn) return;
+                btn.classList.toggle('active', noteAutoBullet);
+                btn.textContent = noteAutoBullet ? '✓ • Elenco' : '• Elenco';
+            }
+
+            function applyNoteAutoBulletEnter(el) {
+                const val = el.value || '';
+                const start = typeof el.selectionStart === 'number' ? el.selectionStart : val.length;
+                const end = typeof el.selectionEnd === 'number' ? el.selectionEnd : start;
+                const before = val.slice(0, start);
+                const after = val.slice(end);
+                const lineStart = before.lastIndexOf('\n') + 1;
+                const curLine = before.slice(lineStart);
+
+                if (curLine.trim() === '•' || curLine.trim() === '-' || curLine.trim() === '*') {
+                    el.value = before.slice(0, lineStart) + after;
+                    el.setSelectionRange(lineStart, lineStart);
+                } else {
+                    const insert = '\n• ';
+                    el.value = before + insert + after;
+                    const newPos = start + insert.length;
+                    el.setSelectionRange(newPos, newPos);
+                }
+                noteBodyLastVal = el.value;
+            }
+
+            safeOn('note-auto-bullet-btn', 'click', function () {
+                noteAutoBullet = !noteAutoBullet;
+                syncNoteAutoBulletUI();
+                const bodyInp = document.getElementById('note-body-input');
+                if (noteAutoBullet && bodyInp && !bodyInp.value.trim()) {
+                    bodyInp.value = '• ';
+                    noteBodyLastVal = bodyInp.value;
+                    bodyInp.focus();
+                    try { bodyInp.setSelectionRange(2, 2); } catch (err) {}
+                }
+            });
+
+            safeOn('note-body-input', 'focus', function (e) {
+                const el = e.target;
+                if (noteAutoBullet && !el.value.trim()) {
+                    el.value = '• ';
+                    noteBodyLastVal = el.value;
+                    setTimeout(function () {
+                        try { el.setSelectionRange(el.value.length, el.value.length); } catch (err) {}
+                    }, 0);
+                } else {
+                    noteBodyLastVal = el.value;
+                }
+            });
+
+            safeOn('note-body-input', 'blur', function (e) {
+                const el = e.target;
+                const t = (el.value || '').trim();
+                if (t === '•' || t === '-' || t === '*') {
+                    el.value = '';
+                    noteBodyLastVal = '';
+                }
+            });
+
+            safeOn('note-body-input', 'keydown', function (e) {
+                if (!noteAutoBullet) return;
+                if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+                    e.preventDefault();
+                    applyNoteAutoBulletEnter(e.target);
+                }
+            });
+
+            safeOn('note-body-input', 'input', function (e) {
+                const el = e.target;
+                const val = el.value || '';
+                if (!noteAutoBullet) {
+                    noteBodyLastVal = val;
+                    return;
+                }
+                const pos = typeof el.selectionStart === 'number' ? el.selectionStart : val.length;
+                const inputType = e.inputType || '';
+                const isPaste = inputType === 'insertFromPaste' || inputType === 'insertFromDrop';
+                const isDelete = inputType.indexOf('delete') === 0;
+                const isLineBreakType = inputType === 'insertLineBreak' || inputType === 'insertParagraph';
+                const justAddedNewline = !isPaste && !isDelete && pos > 0 && val.charAt(pos - 1) === '\n' && (
+                    isLineBreakType ||
+                    e.data === '\n' ||
+                    (val.length === noteBodyLastVal.length + 1 && (val.slice(0, pos - 1) + val.slice(pos)) === noteBodyLastVal)
+                );
+
+                if (justAddedNewline) {
+                    const beforeNewline = val.slice(0, pos - 1);
+                    const after = val.slice(pos);
+                    const lineStart = beforeNewline.lastIndexOf('\n') + 1;
+                    const prevLine = beforeNewline.slice(lineStart);
+                    if (prevLine.trim() === '•' || prevLine.trim() === '-' || prevLine.trim() === '*') {
+                        el.value = beforeNewline.slice(0, lineStart) + after;
+                        try { el.setSelectionRange(lineStart, lineStart); } catch (err) {}
+                    } else {
+                        const insert = '• ';
+                        el.value = beforeNewline + '\n' + insert + after;
+                        const newPos = pos + insert.length;
+                        try { el.setSelectionRange(newPos, newPos); } catch (err) {}
+                    }
+                }
+                noteBodyLastVal = el.value;
             });
 
             (function initNotesLongPress() {
