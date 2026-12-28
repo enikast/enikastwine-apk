@@ -2140,7 +2140,7 @@
         }
         .scanned-hero-cta:active { transform: scale(0.97); }
         /* =====================================================================
-           BLOCCO ATTIVAZIONE APP & PIN AMMINISTRATORE (v8.42)
+           BLOCCO ATTIVAZIONE APP & PIN AMMINISTRATORE (v8.46)
            ===================================================================== */
         #settings-modal { z-index: 110; }
         #privacy-modal { z-index: 115; }
@@ -2213,6 +2213,65 @@
             backdrop-filter: blur(8px);
         }
         .app-lock-admin-btn:active { transform: scale(0.97); }
+        .trial-code-box {
+            width: 100%;
+            margin-top: 20px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(230, 176, 126, 0.34);
+            border-radius: 18px;
+            padding: 14px;
+            backdrop-filter: blur(8px);
+        }
+        .trial-code-input {
+            width: 100%;
+            background: rgba(15, 18, 24, 0.85);
+            border: 1.5px solid rgba(230, 176, 126, 0.42);
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 16px;
+            font-weight: 800;
+            font-family: monospace;
+            letter-spacing: 0.12em;
+            text-align: center;
+            text-transform: uppercase;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .trial-code-input::placeholder {
+            color: #64748B;
+            letter-spacing: 0.04em;
+            font-weight: 600;
+        }
+        .trial-code-input:focus { border-color: #E6B07E; }
+        .trial-code-btn {
+            width: 100%;
+            border: none;
+            border-radius: 12px;
+            padding: 13px 16px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #D59864 0%, #B3723E 100%);
+            box-shadow: 0 8px 20px rgba(179, 114, 62, 0.35);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .trial-code-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+        .trial-code-feedback {
+            margin-top: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.4;
+            padding: 8px 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .trial-code-feedback.err { background: rgba(239, 68, 68, 0.18); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.4); }
+        .trial-code-feedback.ok { background: rgba(34, 197, 94, 0.18); color: #86EFAC; border: 1px solid rgba(74, 222, 128, 0.4); }
 
         .pin-sheet {
             background: #FFFFFF;
@@ -2334,9 +2393,27 @@
             background: #F0FDF4;
             border-color: #86EFAC;
         }
+        .activation-card.is-trial {
+            background: #FFFBEB;
+            border-color: #FCD34D;
+        }
         .activation-card.is-inactive {
             background: #FEF2F2;
             border-color: #FECACA;
+        }
+        .home-trial-banner {
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            border: 1px solid #FCD34D;
+            color: #92400E;
+            border-radius: 14px;
+            padding: 9px 13px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12.5px;
+            font-weight: 700;
         }
         .btn-activate-app {
             width: 100%;
@@ -2362,7 +2439,7 @@
         }
         .btn-activate-app:active { transform: scale(0.98); }
         /* =====================================================================
-           ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
+           ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.46)
            ===================================================================== */
         #notes-modal { z-index: 65; }
 
@@ -2502,6 +2579,7 @@
             color: #F3F4F6;
             border: 1px solid rgba(255, 255, 255, 0.14);
         }
+        .note-cat-pill.scaffale { background: rgba(56, 189, 248, 0.18); border-color: rgba(125, 211, 252, 0.48); color: #BAE6FD; }
         .note-cat-pill.scatola { background: rgba(197, 136, 85, 0.22); border-color: rgba(230, 176, 126, 0.50); color: #F6D8B8; }
         .note-cat-pill.speciale { background: rgba(158, 42, 43, 0.34); border-color: rgba(248, 113, 113, 0.45); color: #FECACA; }
         .note-cat-pill.promemoria { background: rgba(234, 179, 8, 0.20); border-color: rgba(250, 204, 21, 0.45); color: #FEF08A; }
@@ -2756,6 +2834,10 @@
             </div>
 
             <div class="home-sheet">
+                <div id="home-trial-banner" class="home-trial-banner hidden">
+                    <span id="home-trial-banner-text">⏱️ Modalità prova attiva</span>
+                    <button type="button" data-action="open-settings" style="border:none; background:#92400E; color:#FFFFFF; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer; flex-shrink:0;">Attiva</button>
+                </div>
                 <div class="home-kpi-card">
                     <div class="home-kpi-box">
                         <div class="home-kpi-label">Numero di bottiglie</div>
@@ -3147,13 +3229,32 @@
             <div class="modal-body">
                 <div id="app-activation-card" class="activation-card is-inactive">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                        <strong style="font-size:15px;">🔐 Attivazione Applicazione</strong>
+                        <strong style="font-size:15px;">🔐 Attivazione &amp; Controllo Remoto</strong>
                         <span id="app-activation-badge" class="phase-pill past">Disattivata</span>
                     </div>
-                    <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:12px; line-height:1.45;">
+                    <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
                         L'applicazione è attualmente bloccata. Attivala per consentirne l'utilizzo su questo dispositivo.
                     </p>
-                    <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">✓ Attiva applicazione</button>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.7); border:1px solid var(--border); border-radius:10px; padding:7px 10px; margin-bottom:8px; font-size:12px;">
+                        <span style="color:var(--text-secondary); font-weight:600;">Codice prova inserito:</span>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <strong id="settings-trial-code" style="font-family:monospace; font-size:12.5px; letter-spacing:0.04em;">Nessuno</strong>
+                            <button type="button" id="clear-trial-code-btn" class="btn-secondary hidden" style="padding:2px 7px; font-size:11px; border-radius:7px;">✕</button>
+                        </div>
+                    </div>
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; background:rgba(255,255,255,0.7); border:1px solid var(--border); border-radius:10px; padding:7px 10px; margin-bottom:10px; font-size:12px;">
+                        <span style="color:var(--text-secondary); font-weight:600;">ID dispositivo:</span>
+                        <strong id="settings-device-id" style="font-family:monospace; font-size:12.5px; letter-spacing:0.04em;">EW-000000</strong>
+                    </div>
+                    <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">✓ Attiva in modo permanente</button>
+                    <div style="margin-top:12px; padding-top:11px; border-top:1px dashed var(--border-strong);">
+                        <label class="form-label" for="settings-proxy-url" style="font-size:12px; margin-bottom:4px;">URL Proxy Remoto Cloudflare (per prova controllata)</label>
+                        <div style="display:flex; gap:6px;">
+                            <input type="url" id="settings-proxy-url" class="form-input" style="flex:1; font-size:13px; padding:8px 10px;" placeholder="https://enikastwine-proxy.xxx.workers.dev">
+                            <button type="button" id="check-remote-trial-btn" class="btn-secondary" style="padding:8px 10px; font-size:12px; white-space:nowrap;">🔄 Test</button>
+                        </div>
+                        <div id="remote-trial-feedback" class="gemini-feedback hidden" style="margin-top:8px;"></div>
+                    </div>
                 </div>
 
                 <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
@@ -3172,7 +3273,7 @@
                     <div class="form-group">
                         <label class="form-label" for="settings-api-key">Chiave API Gemini (Google AI Studio)</label>
                         <div style="display:flex; gap:8px;">
-                            <input type="password" id="settings-api-key" class="form-input" placeholder="Incolla chiave API (AIza...)">
+                            <input type="password" id="settings-api-key" class="form-input" placeholder="Incolla chiave API (AQ... o AIza...)">
                             <button type="button" id="toggle-api-vis" class="btn-secondary">👁️</button>
                         </div>
                         <div class="form-helper">Salvata solo in locale su questo telefono. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--caramel-dark); font-weight:700;">Crea chiave gratuita su Google AI Studio ↗</a></div>
@@ -3205,7 +3306,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.42 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.46 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -3310,14 +3411,14 @@
     </div>
 
     <!-- ===================================================================
-         MODALE ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
+         MODALE ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.46)
          =================================================================== -->
     <div id="notes-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
                 <div>
                     <h2>📝 Annotazioni Cantina</h2>
-                    <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Scatole, posizioni, bottiglie speciali e promemoria</div>
+                    <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Scaffali, scatole, posizioni, bottiglie speciali e promemoria</div>
                 </div>
                 <button type="button" class="icon-close-btn" data-close-modal="notes">✕</button>
             </div>
@@ -3325,7 +3426,7 @@
                 <div class="notes-toolbar">
                     <div class="search-box">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <input type="search" id="notes-search-input" class="search-input" style="padding-top:10px; padding-bottom:10px; font-size:14px;" placeholder="Cerca scatola, vino o nota..." autocomplete="off">
+                        <input type="search" id="notes-search-input" class="search-input" style="padding-top:10px; padding-bottom:10px; font-size:14px;" placeholder="Cerca scaffale, scatola, vino o nota..." autocomplete="off">
                     </div>
                     <button type="button" id="notes-new-btn" class="header-pill-add-btn" style="padding:10px 14px;"><span>+</span><span>Nuova</span></button>
                 </div>
@@ -3339,7 +3440,8 @@
                     </div>
 
                     <div class="note-editor-cats" id="note-editor-cats">
-                        <button type="button" class="note-cat-chip active" data-note-cat="scatola">📦 Scatola</button>
+                        <button type="button" class="note-cat-chip active" data-note-cat="scaffale">🪵 Scaffale</button>
+                        <button type="button" class="note-cat-chip" data-note-cat="scatola">📦 Scatole</button>
                         <button type="button" class="note-cat-chip" data-note-cat="speciale">⭐ Speciale</button>
                         <button type="button" class="note-cat-chip" data-note-cat="promemoria">🌡️ Promemoria</button>
                         <button type="button" class="note-cat-chip" data-note-cat="generica">📝 Nota</button>
@@ -3347,8 +3449,8 @@
 
                     <div class="form-grid" style="align-items:end;">
                         <div class="form-group">
-                            <label class="form-label" for="note-location-input">Scatola / Posizione</label>
-                            <input type="text" id="note-location-input" class="form-input" style="font-size:14px; padding:9px 11px;" placeholder="es. Scatola 3 · In basso" maxlength="60">
+                            <label class="form-label" for="note-location-input">Scaffale / Scatola / Posizione</label>
+                            <input type="text" id="note-location-input" class="form-input" style="font-size:14px; padding:9px 11px;" placeholder="es. Scaffale 2 · Scatola 3" maxlength="60">
                         </div>
                         <div class="form-group">
                             <label class="form-label" for="note-title-input">Titolo breve</label>
@@ -3694,15 +3796,20 @@
     <div id="app-lock-screen" class="app-lock-screen">
         <div style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#E6B07E;">ENIKASTWINE</div>
         <div class="app-lock-center">
-            <span class="app-lock-badge">● Applicazione non attiva</span>
+            <span id="app-lock-badge" class="app-lock-badge">● Applicazione non attiva</span>
             <svg width="92" height="92" viewBox="0 0 92 92" fill="none" style="margin-bottom:8px;">
                 <circle cx="46" cy="46" r="42" fill="rgba(255,255,255,0.04)" stroke="rgba(230,176,126,0.45)" stroke-width="2"/>
                 <path d="M32 23H60C60 39 54 49 46 49C38 49 32 39 32 23Z" fill="rgba(158,42,43,0.42)" stroke="#F2D4AE" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M33.5 34.5H58.5C57.2 43 52.3 48.5 46 48.5C39.7 48.5 34.8 43 33.5 34.5Z" fill="#9E2A2B"/>
                 <path d="M46 49V67M36 67H56" stroke="#F2D4AE" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
-            <div class="app-lock-title">In attesa di attivazione</div>
-            <p class="app-lock-desc">Questa applicazione è protetta e richiede l'attivazione personale dall'area Impostazioni prima di poter essere utilizzata.</p>
+            <div id="app-lock-title" class="app-lock-title">Attiva la tua prova (15 giorni)</div>
+            <p id="app-lock-desc" class="app-lock-desc">Inserisci il codice personale ricevuto per iniziare subito i 15 giorni di prova gratuita.</p>
+            <div id="trial-code-box" class="trial-code-box">
+                <input type="text" id="trial-code-input" class="trial-code-input" placeholder="ES. VINO-01" maxlength="24" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false">
+                <button type="button" id="trial-code-submit-btn" class="trial-code-btn">✓ Attiva codice (15 giorni)</button>
+                <div id="trial-code-feedback" class="trial-code-feedback hidden"></div>
+            </div>
         </div>
         <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
             <button type="button" class="app-lock-admin-btn" data-action="open-settings">
@@ -3712,7 +3819,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.42 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.46 · © Enikast</div>
         </div>
     </div>
 
@@ -3765,7 +3872,7 @@
                     box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                     document.body.appendChild(box);
                 }
-                box.innerHTML = '<strong>Errore JS (v8.42):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+                box.innerHTML = '<strong>Errore JS (v8.46):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
             });
             document.addEventListener('DOMContentLoaded', function () {
             'use strict';
@@ -3784,9 +3891,18 @@
             const CURRENT_YEAR = new Date().getFullYear();
             const KEY_CELLAR = 'enikastwine_cellar_v1';
             const KEY_API = 'enikastwine_gemini_key';
-            // Per la vendita su Play Store: inserisci qui l'URL del tuo backend proxy (es. Cloudflare Worker / Firebase Function)
-            // Se vuoto, l'app usa la chiave API inserita nelle Impostazioni (modalità personale).
-            const BACKEND_PROXY_URL = '';
+            // =================================================================
+            // CONFIGURAZIONE CODICI PROVA PERSONALI 15 GIORNI (CLOUDFLARE KV)
+            // =================================================================
+            // 1. Incolla qui l'URL del tuo Cloudflare Worker prima di compilare l'APK
+            //    (es. 'https://enikastwine-proxy.tuoaccount.workers.dev').
+            //    La tua chiave Gemini resta SOLO su Cloudflare, mai dentro l'APK!
+            const BACKEND_PROXY_URL = 'https://enikastwine-proxy.enikast75.workers.dev';
+            // 2. Token opzionale (deve coincidere con APP_SHARED_TOKEN su Cloudflare, se impostato)
+            const APP_SHARED_TOKEN = '';
+            // 3. Abilita l'attivazione tramite codici prova personali da 15 giorni
+            const TRIAL_MODE_ENABLED = true;
+            const TRIAL_DAYS_DEFAULT = 15;
             const KEY_MODEL = 'enikastwine_gemini_model';
             const KEY_TASTE = 'enikastwine_taste_profile_v1';
             const KEY_RACK = 'enikastwine_rack_v1';
@@ -3796,12 +3912,20 @@
             const KEY_TASTE_AI_VERDICT = 'enikastwine_taste_ai_verdict_v1';
             const KEY_PROFILE_CHATS = 'enikastwine_profile_sommelier_chats_v1';
             const KEY_APP_ACTIVE = 'enikastwine_app_active_v1';
+            const KEY_TRIAL_LOCKED = 'enikastwine_trial_locked_v1';
+            const KEY_TRIAL_LOCK_REASON = 'enikastwine_trial_lock_reason_v1';
+            const KEY_MAX_SEEN_TS = 'enikastwine_max_ts_v1';
+            const KEY_DEVICE_ID = 'enikastwine_device_id_v1';
+            const KEY_PROXY_URL_OVERRIDE = 'enikastwine_proxy_url_v1';
+            const KEY_TRIAL_CODE = 'enikastwine_trial_code_v1';
+            const KEY_TRIAL_FIRST_USED = 'enikastwine_trial_first_used_v1';
+            const KEY_TRIAL_EXPIRES_REMOTE = 'enikastwine_trial_expires_remote_v1';
             const KEY_CELLAR_NOTES = 'enikastwine_cellar_notes_v1';
             let cellarNotes = [];
             let activeNotesFilter = 'tutte';
             let notesSearchQuery = '';
             let editingNoteId = null;
-            let currentNoteCategory = 'scatola';
+            let currentNoteCategory = 'scaffale';
             let currentNoteWineIds = [];
             let noteWinePickerQuery = '';
             let noteAutoBullet = true;
@@ -4607,8 +4731,15 @@
             }
 
             async function fetchGeminiWithFallback(options) {
-                const useProxy = typeof BACKEND_PROXY_URL === 'string' && BACKEND_PROXY_URL.trim().length > 0;
-                const apiKey = (localStorage.getItem(KEY_API) || '').trim();
+                const accessState = getAppAccessState();
+                if (!accessState.allowed) {
+                    syncAppLockUI();
+                    throw new Error('Applicazione bloccata: richiesta attivazione.');
+                }
+                const personalKey = (localStorage.getItem(KEY_API) || '').trim();
+                const proxyUrl = getEffectiveProxyUrl();
+                const useProxy = !personalKey && proxyUrl.length > 0;
+                const apiKey = personalKey;
                 if (!useProxy && !apiKey) throw new Error('NO_API_KEY');
 
                 const startModel = VALID_MODELS.indexOf(options.model) !== -1 ? options.model : getSelectedModel();
@@ -4626,7 +4757,7 @@
                     const model = queue[i];
                     const nextModel = queue[i + 1] || null;
                     const url = useProxy
-                        ? BACKEND_PROXY_URL.trim() + '?model=' + encodeURIComponent(model)
+                        ? proxyUrl + '?model=' + encodeURIComponent(model)
                         : 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
 
                     try {
@@ -4636,16 +4767,32 @@
                         } else if (!options.plainText) {
                             bodyObj.generationConfig = { responseMimeType: 'application/json' };
                         }
+                        const reqHeaders = { 'Content-Type': 'application/json' };
+                        if (useProxy) {
+                            reqHeaders['X-Device-Id'] = getOrCreateDeviceId();
+                            const activeCode = getSavedTrialCode();
+                            if (activeCode) reqHeaders['X-Trial-Code'] = activeCode;
+                            if (APP_SHARED_TOKEN) reqHeaders['X-Enikast-Token'] = APP_SHARED_TOKEN;
+                        }
                         const res = await fetch(url, {
                             method: 'POST',
-                            headers: { 'Content-Type': 'application/json' },
+                            headers: reqHeaders,
                             body: JSON.stringify(bodyObj)
                         });
                         let json = {};
                         try { json = await res.json(); } catch (e) {}
 
                         if (!res.ok) {
+                            const errCode = (json.error && json.error.code) || '';
+                            const errReason = (json.error && json.error.reason) || '';
                             const errMsg = (json.error && json.error.message) || ('Errore HTTP ' + res.status);
+                            if (useProxy && (res.status === 403 || errCode === 'TRIAL_LOCKED')) {
+                                if (!isPermanentlyActivated()) {
+                                    applyRemoteLock(errReason || 'disabled_by_admin', json.status && json.status.serverTime);
+                                }
+                                throw new Error(errMsg || 'Periodo di prova terminato o disattivato da remoto.');
+                            }
+
                             if (options.useSearch) {
                                 return await fetchGeminiWithFallback(Object.assign({}, options, { useSearch: false }));
                             }
@@ -6552,10 +6699,11 @@
             }
 
             /* =================================================================
-               ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.42)
+               ANNOTAZIONI & MAPPA SCATOLE CANTINA (v8.46)
                ================================================================= */
             const NOTE_CATEGORIES = {
-                scatola: { label: '📦 Scatola', shortLabel: 'Scatole' },
+                scaffale: { label: '🪵 Scaffale', shortLabel: 'Scaffale' },
+                scatola: { label: '📦 Scatole', shortLabel: 'Scatole' },
                 speciale: { label: '⭐ Speciale', shortLabel: 'Speciali' },
                 promemoria: { label: '🌡️ Promemoria', shortLabel: 'Promemoria' },
                 generica: { label: '📝 Nota', shortLabel: 'Generiche' }
@@ -6726,7 +6874,7 @@
             }
 
             function setNoteEditorCategory(cat) {
-                currentNoteCategory = NOTE_CATEGORIES[cat] ? cat : 'scatola';
+                currentNoteCategory = NOTE_CATEGORIES[cat] ? cat : 'scaffale';
                 document.querySelectorAll('#note-editor-cats .note-cat-chip').forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-note-cat') === currentNoteCategory);
                 });
@@ -6759,7 +6907,7 @@
                     currentNoteWineIds = normalizeNoteWineIds(n);
                 } else {
                     heading.textContent = 'Nuova annotazione';
-                    setNoteEditorCategory(presetCat || (activeNotesFilter !== 'tutte' ? activeNotesFilter : 'scatola'));
+                    setNoteEditorCategory(presetCat || (activeNotesFilter !== 'tutte' ? activeNotesFilter : 'scaffale'));
                     locInp.value = '';
                     titleInp.value = '';
                     bodyInp.value = '';
@@ -6861,6 +7009,7 @@
 
                 const filterItems = [
                     { key: 'tutte', label: 'Tutte (' + cellarNotes.length + ')' },
+                    { key: 'scaffale', label: '🪵 Scaffale' },
                     { key: 'scatola', label: '📦 Scatole' },
                     { key: 'speciale', label: '⭐ Speciali' },
                     { key: 'promemoria', label: '🌡️ Promemoria' },
@@ -6893,10 +7042,11 @@
                         listEl.innerHTML =
                             '<div class="empty-state" style="padding:26px 16px;">' +
                                 '<div style="font-size:32px;">📦</div>' +
-                                '<h3>Mappa scatole e note cantina</h3>' +
-                                '<p style="margin-bottom:16px;">Segna quali bottiglie hai in ogni scatola, dove tieni i vini speciali o cosa devi controllare, senza dover scrivere sui cartoni.</p>' +
+                                '<h3>Scaffali, scatole e note cantina</h3>' +
+                                '<p style="margin-bottom:16px;">Segna quali bottiglie hai su ogni scaffale o dentro le scatole, dove tieni i vini speciali o cosa devi controllare.</p>' +
                                 '<div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">' +
-                                    '<button type="button" class="btn-primary" style="padding:9px 14px; font-size:13px;" data-action="note-quick-new" data-cat="scatola">📦 Aggiungi scatola</button>' +
+                                    '<button type="button" class="btn-primary" style="padding:9px 14px; font-size:13px;" data-action="note-quick-new" data-cat="scaffale">🪵 Aggiungi scaffale</button>' +
+                                    '<button type="button" class="btn-secondary" style="padding:9px 14px; font-size:13px;" data-action="note-quick-new" data-cat="scatola">📦 Aggiungi scatole</button>' +
                                     '<button type="button" class="btn-secondary" style="padding:9px 14px; font-size:13px;" data-action="note-quick-new" data-cat="speciale">⭐ Vino speciale</button>' +
                                     '<button type="button" class="btn-secondary" style="padding:9px 14px; font-size:13px;" data-action="note-quick-new" data-cat="promemoria">🌡️ Promemoria</button>' +
                                 '</div>' +
@@ -7006,49 +7156,386 @@
                 return out;
             }
 
-            function isAppActive() {
+            function getOrCreateDeviceId() {
+                try {
+                    let id = (localStorage.getItem(KEY_DEVICE_ID) || '').trim();
+                    if (!id) {
+                        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                        let code = '';
+                        for (let i = 0; i < 6; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+                        id = 'EW-' + code;
+                        localStorage.setItem(KEY_DEVICE_ID, id);
+                    }
+                    return id;
+                } catch (e) {
+                    return 'EW-LOCAL';
+                }
+            }
+
+            function getEffectiveProxyUrl() {
+                try {
+                    const ov = (localStorage.getItem(KEY_PROXY_URL_OVERRIDE) || '').trim();
+                    if (ov) return ov.replace(/\/+$/, '');
+                } catch (e) {}
+                return String(BACKEND_PROXY_URL || '').trim().replace(/\/+$/, '');
+            }
+
+            function isPermanentlyActivated() {
                 try { return localStorage.getItem(KEY_APP_ACTIVE) === '1'; } catch (e) { return false; }
             }
 
-            function syncAppLockUI() {
-                const active = isAppActive();
-                const lockEl = document.getElementById('app-lock-screen');
-                if (lockEl) lockEl.classList.toggle('hidden', active);
+            function recordObservedTimestamp(ts) {
+                const num = Number(ts);
+                if (!num || isNaN(num)) return Date.now();
+                try {
+                    const prev = Number(localStorage.getItem(KEY_MAX_SEEN_TS) || '0') || 0;
+                    const best = Math.max(prev, num);
+                    localStorage.setItem(KEY_MAX_SEEN_TS, String(best));
+                    return best;
+                } catch (e) {
+                    return num;
+                }
+            }
 
+            function getSavedTrialCode() {
+                try { return (localStorage.getItem(KEY_TRIAL_CODE) || '').trim().toUpperCase(); } catch (e) { return ''; }
+            }
+
+            function getEffectiveTrialExpiryMs() {
+                try {
+                    const remoteStr = (localStorage.getItem(KEY_TRIAL_EXPIRES_REMOTE) || '').trim();
+                    if (remoteStr) {
+                        const rMs = Date.parse(remoteStr);
+                        if (!isNaN(rMs)) return rMs;
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function formatItalianDateShort(ms) {
+                if (!ms || isNaN(ms)) return '';
+                const d = new Date(ms);
+                const pad = function (v) { return v < 10 ? ('0' + v) : String(v); };
+                return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear();
+            }
+
+            function getAppAccessState() {
+                let rawAct = null;
+                let trialLocked = false;
+                let lockReason = '';
+                const trialCode = getSavedTrialCode();
+                try {
+                    rawAct = localStorage.getItem(KEY_APP_ACTIVE);
+                    trialLocked = localStorage.getItem(KEY_TRIAL_LOCKED) === '1';
+                    lockReason = (localStorage.getItem(KEY_TRIAL_LOCK_REASON) || '').trim();
+                } catch (e) {}
+
+                if (rawAct === '1') {
+                    return { allowed: true, mode: 'permanent', reason: 'permanent', code: trialCode, expiresAtMs: null };
+                }
+                if (rawAct === '0') {
+                    return { allowed: false, mode: 'locked', reason: 'disabled_by_admin', code: trialCode, expiresAtMs: null };
+                }
+                if (!TRIAL_MODE_ENABLED) {
+                    return { allowed: false, mode: 'locked', reason: 'awaiting_activation', code: trialCode, expiresAtMs: null };
+                }
+                if (!trialCode) {
+                    return { allowed: false, mode: 'locked', reason: 'code_required', code: '', expiresAtMs: null };
+                }
+                if (trialLocked) {
+                    return { allowed: false, mode: 'locked', reason: lockReason || 'expired', code: trialCode, expiresAtMs: getEffectiveTrialExpiryMs() };
+                }
+
+                // Anti-manomissione orologio: usa il massimo tra ora attuale e massimo timestamp mai visto
+                const effectiveNow = recordObservedTimestamp(Date.now());
+                const expMs = getEffectiveTrialExpiryMs();
+                if (!expMs || effectiveNow > expMs) {
+                    try {
+                        localStorage.setItem(KEY_TRIAL_LOCKED, '1');
+                        localStorage.setItem(KEY_TRIAL_LOCK_REASON, 'expired');
+                    } catch (e) {}
+                    return { allowed: false, mode: 'locked', reason: 'expired', code: trialCode, expiresAtMs: expMs };
+                }
+
+                return { allowed: true, mode: 'trial', reason: 'trial_active', code: trialCode, expiresAtMs: expMs };
+            }
+
+            function isAppActive() {
+                return getAppAccessState().allowed;
+            }
+
+            function closeAllWorkModals() {
+                ['form-modal', 'detail-modal', 'taste-modal', 'picker-modal', 'pantry-modal', 'notes-modal', 'scanner-modal', 'sommelier-modal', 'welcome-modal', 'chef-fullscreen-modal'].forEach(function (mid) {
+                    const m = document.getElementById(mid);
+                    if (m) m.classList.add('hidden');
+                });
+            }
+
+            function applyRemoteLock(reason, serverTime) {
+                if (serverTime) recordObservedTimestamp(serverTime);
+                try {
+                    localStorage.setItem(KEY_TRIAL_LOCKED, '1');
+                    localStorage.setItem(KEY_TRIAL_LOCK_REASON, String(reason || 'disabled_by_admin'));
+                } catch (e) {}
+                closeAllWorkModals();
+                syncAppLockUI();
+            }
+
+            function showTrialCodeFeedback(msg, isOk) {
+                const el = document.getElementById('trial-code-feedback');
+                if (!el) return;
+                el.textContent = msg;
+                el.className = 'trial-code-feedback ' + (isOk ? 'ok' : 'err');
+                el.classList.remove('hidden');
+            }
+
+            async function submitTrialCodeActivation() {
+                const inp = document.getElementById('trial-code-input');
+                const btn = document.getElementById('trial-code-submit-btn');
+                const fb = document.getElementById('trial-code-feedback');
+                if (fb) fb.classList.add('hidden');
+
+                const code = ((inp && inp.value) || '').trim().toUpperCase().replace(/[^A-Z0-9\-_]/g, '');
+                if (!code || code.length < 3) {
+                    showTrialCodeFeedback('Inserisci un codice personale valido (es. VINO-01).', false);
+                    return;
+                }
+
+                const proxyUrl = getEffectiveProxyUrl();
+                if (!proxyUrl) {
+                    showTrialCodeFeedback("Server Cloudflare non ancora configurato. Inserisci l'URL del Worker nelle Impostazioni (PIN).", false);
+                    return;
+                }
+
+                if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Verifica codice...'; }
+                try {
+                    const headers = {
+                        'Content-Type': 'application/json',
+                        'X-Device-Id': getOrCreateDeviceId(),
+                        'X-Trial-Code': code
+                    };
+                    if (APP_SHARED_TOKEN) headers['X-Enikast-Token'] = APP_SHARED_TOKEN;
+                    const res = await fetch(proxyUrl + '/activate', {
+                        method: 'POST',
+                        headers: headers,
+                        body: JSON.stringify({ code: code, deviceId: getOrCreateDeviceId() })
+                    });
+                    let data = {};
+                    try { data = await res.json(); } catch (e) {}
+
+                    if (data && data.serverTime) recordObservedTimestamp(data.serverTime);
+
+                    if (!res.ok || !data || data.active !== true) {
+                        const msg = (data && data.message) || 'Codice non valido, scaduto o revocato.';
+                        showTrialCodeFeedback(msg, false);
+                        return;
+                    }
+
+                    try {
+                        localStorage.setItem(KEY_TRIAL_CODE, String(data.code || code));
+                        if (data.expiresAt) localStorage.setItem(KEY_TRIAL_EXPIRES_REMOTE, String(data.expiresAt));
+                        if (data.firstUsedAt) localStorage.setItem(KEY_TRIAL_FIRST_USED, String(data.firstUsedAt));
+                        localStorage.removeItem(KEY_TRIAL_LOCKED);
+                        localStorage.removeItem(KEY_TRIAL_LOCK_REASON);
+                        if (localStorage.getItem(KEY_APP_ACTIVE) === '0') localStorage.removeItem(KEY_APP_ACTIVE);
+                    } catch (e) {}
+
+                    showTrialCodeFeedback('✓ Codice attivato fino al ' + formatItalianDateShort(Date.parse(data.expiresAt)) + '!', true);
+                    syncAppLockUI();
+                    syncSettingsUI();
+                    showToast('Prova attivata fino al ' + formatItalianDateShort(Date.parse(data.expiresAt)) + ' ✓', 'success');
+                    try {
+                        if (localStorage.getItem(KEY_USERNAME) === null) {
+                            document.getElementById('welcome-modal').classList.remove('hidden');
+                        }
+                    } catch (e) {}
+                } catch (err) {
+                    showTrialCodeFeedback('Connessione assente o Worker irraggiungibile. Verifica Internet e riprova.', false);
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = '✓ Attiva codice (' + TRIAL_DAYS_DEFAULT + ' giorni)'; }
+                }
+            }
+
+            function syncAppLockUI() {
+                const st = getAppAccessState();
+                const lockEl = document.getElementById('app-lock-screen');
+                if (lockEl) lockEl.classList.toggle('hidden', st.allowed);
+
+                const lockBadge = document.getElementById('app-lock-badge');
+                const lockTitle = document.getElementById('app-lock-title');
+                const lockDesc = document.getElementById('app-lock-desc');
+                const codeBox = document.getElementById('trial-code-box');
+                const codeInp = document.getElementById('trial-code-input');
+                if (!st.allowed) {
+                    const showCodeBox = TRIAL_MODE_ENABLED && st.reason !== 'awaiting_activation';
+                    if (codeBox) codeBox.classList.toggle('hidden', !showCodeBox);
+                    if (codeInp && !codeInp.value && st.code) codeInp.value = st.code;
+
+                    if (st.reason === 'code_required') {
+                        if (lockBadge) lockBadge.textContent = '● Prova personale ' + TRIAL_DAYS_DEFAULT + ' giorni';
+                        if (lockTitle) lockTitle.textContent = 'Inserisci il tuo codice';
+                        if (lockDesc) lockDesc.textContent = 'Inserisci il codice personale ricevuto per avviare i ' + TRIAL_DAYS_DEFAULT + ' giorni di prova gratuita dal primo utilizzo.';
+                    } else if (st.reason === 'expired') {
+                        if (lockBadge) lockBadge.textContent = '● Prova terminata';
+                        if (lockTitle) lockTitle.textContent = 'I ' + TRIAL_DAYS_DEFAULT + ' giorni sono scaduti';
+                        if (lockDesc) lockDesc.textContent = 'Il codice ' + (st.code || '') + ' è scaduto' + (st.expiresAtMs ? (' il ' + formatItalianDateShort(st.expiresAtMs)) : '') + ". Inserisci un nuovo codice oppure richiedi l'attivazione permanente.";
+                    } else if (st.reason === 'code_revoked' || st.reason === 'invalid_code' || st.reason === 'disabled_by_admin' || st.reason === 'key_disabled') {
+                        if (lockBadge) lockBadge.textContent = '● Accesso sospeso';
+                        if (lockTitle) lockTitle.textContent = 'Codice disattivato';
+                        if (lockDesc) lockDesc.textContent = "Il codice di prova è stato disattivato dall'amministratore. Inserisci un nuovo codice o attiva in modo permanente dalle Impostazioni.";
+                    } else {
+                        if (lockBadge) lockBadge.textContent = '● Applicazione non attiva';
+                        if (lockTitle) lockTitle.textContent = 'In attesa di attivazione';
+                        if (lockDesc) lockDesc.textContent = "Questa applicazione è protetta e richiede l'attivazione personale dall'area Impostazioni.";
+                    }
+                }
+
+                // Banner discreto in Home durante la modalità prova
+                const trialBanner = document.getElementById('home-trial-banner');
+                const trialText = document.getElementById('home-trial-banner-text');
+                if (trialBanner) {
+                    const showTrial = st.allowed && st.mode === 'trial';
+                    trialBanner.classList.toggle('hidden', !showTrial);
+                    if (showTrial && trialText) {
+                        const codeTag = st.code ? (' (' + st.code + ')') : '';
+                        if (st.expiresAtMs) {
+                            const daysLeft = Math.max(0, Math.ceil((st.expiresAtMs - Date.now()) / 86400000));
+                            const dayLabel = daysLeft <= 1 ? 'ultimo giorno' : (daysLeft + ' giorni rimasti');
+                            trialText.textContent = '⏱️ Prova' + codeTag + ' · scade il ' + formatItalianDateShort(st.expiresAtMs) + ' (' + dayLabel + ')';
+                        } else {
+                            trialText.textContent = '⏱️ Prova attiva' + codeTag;
+                        }
+                    }
+                }
+
+                // Card stato dentro Impostazioni (protette da PIN)
                 const card = document.getElementById('app-activation-card');
                 const badge = document.getElementById('app-activation-badge');
                 const desc = document.getElementById('app-activation-desc');
                 const btn = document.getElementById('toggle-app-active-btn');
+                const devEl = document.getElementById('settings-device-id');
+                const codeEl = document.getElementById('settings-trial-code');
+                const clearCodeBtn = document.getElementById('clear-trial-code-btn');
+                if (devEl) devEl.textContent = getOrCreateDeviceId();
+                if (codeEl) codeEl.textContent = st.code || 'Nessuno';
+                if (clearCodeBtn) clearCodeBtn.classList.toggle('hidden', !st.code);
+
                 if (card) {
-                    card.classList.toggle('is-active', active);
-                    card.classList.toggle('is-inactive', !active);
+                    card.classList.toggle('is-active', st.mode === 'permanent');
+                    card.classList.toggle('is-trial', st.mode === 'trial');
+                    card.classList.toggle('is-inactive', !st.allowed);
                 }
                 if (badge) {
-                    badge.textContent = active ? 'Attiva ✓' : 'Disattivata';
-                    badge.className = active ? 'phase-pill peak' : 'phase-pill past';
+                    if (st.mode === 'permanent') {
+                        badge.textContent = 'Permanente ✓';
+                        badge.className = 'phase-pill peak';
+                    } else if (st.mode === 'trial') {
+                        badge.textContent = 'Prova ' + (st.code || '15g');
+                        badge.className = 'phase-pill warn';
+                    } else {
+                        badge.textContent = 'Bloccata';
+                        badge.className = 'phase-pill past';
+                    }
                 }
                 if (desc) {
-                    desc.textContent = active
-                        ? "L'applicazione è attiva e utilizzabile. Puoi disattivarla in qualsiasi momento per bloccarne l'accesso."
-                        : "L'applicazione è attualmente bloccata. Attivala per consentirne l'utilizzo su questo dispositivo.";
+                    if (st.mode === 'permanent') {
+                        desc.textContent = "Dispositivo attivato in modo permanente: non scade e non richiede codice prova.";
+                    } else if (st.mode === 'trial') {
+                        desc.textContent = "Codice " + (st.code || '') + " attivo fino al " + (formatItalianDateShort(st.expiresAtMs) || 'scadenza') + ". Premi sotto per attivare questo telefono in modo permanente.";
+                    } else {
+                        desc.textContent = "L'applicazione è bloccata (" + (st.reason || 'codice richiesto') + "). Attivala qui in modo permanente oppure inserisci un codice prova nella schermata iniziale.";
+                    }
                 }
                 if (btn) {
-                    btn.className = 'btn-activate-app ' + (active ? 'disable' : 'enable');
-                    btn.textContent = active ? '⏻ Disattiva applicazione' : '✓ Attiva applicazione';
+                    const isPerm = st.mode === 'permanent';
+                    btn.className = 'btn-activate-app ' + (isPerm ? 'disable' : 'enable');
+                    btn.textContent = isPerm ? '⏻ Blocca / Disattiva applicazione' : '✓ Attiva in modo permanente';
                 }
             }
 
-            function setAppActive(active) {
-                try { localStorage.setItem(KEY_APP_ACTIVE, active ? '1' : '0'); } catch (e) {}
+            function setAppActive(permanentEnable) {
+                try {
+                    if (permanentEnable) {
+                        localStorage.setItem(KEY_APP_ACTIVE, '1');
+                        localStorage.removeItem(KEY_TRIAL_LOCKED);
+                        localStorage.removeItem(KEY_TRIAL_LOCK_REASON);
+                    } else {
+                        localStorage.setItem(KEY_APP_ACTIVE, '0');
+                        localStorage.setItem(KEY_TRIAL_LOCKED, '1');
+                        localStorage.setItem(KEY_TRIAL_LOCK_REASON, 'disabled_by_admin');
+                    }
+                } catch (e) {}
                 syncAppLockUI();
-                if (!active) {
-                    ['form-modal', 'detail-modal', 'taste-modal', 'picker-modal', 'pantry-modal', 'notes-modal', 'scanner-modal', 'sommelier-modal', 'welcome-modal', 'chef-fullscreen-modal'].forEach(function (mid) {
-                        const m = document.getElementById(mid);
-                        if (m) m.classList.add('hidden');
-                    });
-                    showToast('Applicazione disattivata e bloccata.', 'error');
+                if (!permanentEnable) {
+                    closeAllWorkModals();
+                    showToast('Applicazione bloccata e disattivata.', 'error');
                 } else {
-                    showToast('Applicazione attivata ✓', 'success');
+                    showToast('Applicazione attivata in modo permanente ✓', 'success');
+                }
+            }
+
+            async function checkRemoteTrialStatus(manualTest) {
+                const fb = document.getElementById('remote-trial-feedback');
+                const proxyUrl = getEffectiveProxyUrl();
+                if (!proxyUrl) {
+                    if (manualTest && fb) {
+                        fb.className = 'gemini-feedback error';
+                        fb.textContent = "Inserisci prima l'URL del tuo Cloudflare Worker per verificare i codici remoti.";
+                        fb.classList.remove('hidden');
+                    }
+                    return null;
+                }
+                if (!manualTest && isPermanentlyActivated()) return null;
+
+                const savedCode = getSavedTrialCode();
+                if (!manualTest && !savedCode) return null;
+
+                try {
+                    const headers = { 'X-Device-Id': getOrCreateDeviceId() };
+                    if (savedCode) headers['X-Trial-Code'] = savedCode;
+                    if (APP_SHARED_TOKEN) headers['X-Enikast-Token'] = APP_SHARED_TOKEN;
+                    const res = await fetch(proxyUrl + '/status', { method: 'GET', headers: headers, cache: 'no-store' });
+                    const data = await res.json();
+                    if (data && data.serverTime) recordObservedTimestamp(data.serverTime);
+                    if (data && data.expiresAt) {
+                        try { localStorage.setItem(KEY_TRIAL_EXPIRES_REMOTE, String(data.expiresAt)); } catch (e) {}
+                    }
+
+                    if (!isPermanentlyActivated() && savedCode) {
+                        if (data && data.active === false) {
+                            applyRemoteLock(data.reason || 'disabled_by_admin', data.serverTime);
+                        } else if (data && data.active === true) {
+                            try {
+                                if (localStorage.getItem(KEY_APP_ACTIVE) !== '0') {
+                                    localStorage.removeItem(KEY_TRIAL_LOCKED);
+                                    localStorage.removeItem(KEY_TRIAL_LOCK_REASON);
+                                }
+                            } catch (e) {}
+                            syncAppLockUI();
+                        }
+                    }
+
+                    if (manualTest && fb) {
+                        if (data && data.active) {
+                            fb.className = 'gemini-feedback success';
+                            fb.textContent = '✓ Worker connesso · Codice ' + (data.code || savedCode) + ' attivo fino al ' + formatItalianDateShort(Date.parse(data.expiresAt));
+                        } else if (data && data.reason === 'code_required') {
+                            fb.className = 'gemini-feedback success';
+                            fb.textContent = '✓ Worker Cloudflare connesso e pronto! Durata prova: ' + (data.trialDays || TRIAL_DAYS_DEFAULT) + ' giorni per codice personale.';
+                        } else {
+                            fb.className = 'gemini-feedback error';
+                            fb.textContent = '⛔ Risposta Worker: ' + ((data && (data.message || data.reason)) || 'non attivo');
+                        }
+                        fb.classList.remove('hidden');
+                    }
+                    return data;
+                } catch (err) {
+                    if (manualTest && fb) {
+                        fb.className = 'gemini-feedback error';
+                        fb.textContent = 'Impossibile contattare il Worker: ' + (err && err.message ? err.message : 'errore di rete');
+                        fb.classList.remove('hidden');
+                    }
+                    return null;
                 }
             }
 
@@ -7166,10 +7653,21 @@
                 const key = (localStorage.getItem(KEY_API) || '').trim();
                 const keyInp = document.getElementById('settings-api-key');
                 if (keyInp) keyInp.value = key;
+                const proxyUrl = getEffectiveProxyUrl();
+                const proxyInp = document.getElementById('settings-proxy-url');
+                if (proxyInp) proxyInp.value = proxyUrl;
                 const badge = document.getElementById('api-status-badge');
                 if (badge) {
-                    badge.textContent = key ? 'Configurata ✓' : 'Non configurata';
-                    badge.className = key ? 'phase-pill peak' : 'phase-pill';
+                    if (key) {
+                        badge.textContent = 'Chiave personale ✓';
+                        badge.className = 'phase-pill peak';
+                    } else if (proxyUrl) {
+                        badge.textContent = 'Cloudflare Proxy attivo ✓';
+                        badge.className = 'phase-pill warn';
+                    } else {
+                        badge.textContent = 'Non configurata';
+                        badge.className = 'phase-pill';
+                    }
                 }
                 setSelectedModel(getSelectedModel());
             }
@@ -8424,9 +8922,18 @@
                 const userNameVal = (document.getElementById('settings-user-name') && document.getElementById('settings-user-name').value) || '';
                 setUserName(userNameVal);
                 const key = document.getElementById('settings-api-key').value.trim();
-                try { localStorage.setItem(KEY_API, key); } catch (e) {}
+                const proxyVal = ((document.getElementById('settings-proxy-url') && document.getElementById('settings-proxy-url').value) || '').trim().replace(/\/+$/, '');
+                try {
+                    localStorage.setItem(KEY_API, key);
+                    if (proxyVal && proxyVal !== String(BACKEND_PROXY_URL || '').trim().replace(/\/+$/, '')) {
+                        localStorage.setItem(KEY_PROXY_URL_OVERRIDE, proxyVal);
+                    } else if (!proxyVal) {
+                        localStorage.removeItem(KEY_PROXY_URL_OVERRIDE);
+                    }
+                } catch (e) {}
                 setSelectedModel(document.getElementById('settings-model').value);
                 syncSettingsUI();
+                syncAppLockUI();
                 showToast('Impostazioni salvate ✓', 'success');
             });
 
@@ -8501,7 +9008,53 @@
             });
 
             safeOn('toggle-app-active-btn', 'click', function () {
-                setAppActive(!isAppActive());
+                setAppActive(!isPermanentlyActivated());
+            });
+
+            safeOn('trial-code-submit-btn', 'click', submitTrialCodeActivation);
+            safeOn('trial-code-input', 'keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitTrialCodeActivation();
+                }
+            });
+            safeOn('clear-trial-code-btn', 'click', function () {
+                try {
+                    localStorage.removeItem(KEY_TRIAL_CODE);
+                    localStorage.removeItem(KEY_TRIAL_EXPIRES_REMOTE);
+                    localStorage.removeItem(KEY_TRIAL_FIRST_USED);
+                    localStorage.removeItem(KEY_TRIAL_LOCKED);
+                    localStorage.removeItem(KEY_TRIAL_LOCK_REASON);
+                } catch (e) {}
+                const inp = document.getElementById('trial-code-input');
+                if (inp) inp.value = '';
+                syncAppLockUI();
+                syncSettingsUI();
+                showToast('Codice prova rimosso da questo dispositivo.');
+            });
+
+            safeOn('check-remote-trial-btn', 'click', async function () {
+                const proxyInp = document.getElementById('settings-proxy-url');
+                if (proxyInp) {
+                    const v = proxyInp.value.trim().replace(/\/+$/, '');
+                    try {
+                        if (v) localStorage.setItem(KEY_PROXY_URL_OVERRIDE, v);
+                        else localStorage.removeItem(KEY_PROXY_URL_OVERRIDE);
+                    } catch (e) {}
+                }
+                const btn = document.getElementById('check-remote-trial-btn');
+                if (btn) { btn.disabled = true; btn.textContent = '...'; }
+                await checkRemoteTrialStatus(true);
+                syncSettingsUI();
+                syncAppLockUI();
+                if (btn) { btn.disabled = false; btn.textContent = '🔄 Test'; }
+            });
+
+            document.addEventListener('visibilitychange', function () {
+                if (document.visibilityState === 'visible') {
+                    syncAppLockUI();
+                    checkRemoteTrialStatus(false);
+                }
             });
 
             safeOn('admin-pin-keypad', 'click', function (e) {
@@ -8795,6 +9348,7 @@
             syncTasteUI();
             syncSettingsUI();
             syncAppLockUI();
+            checkRemoteTrialStatus(false);
             switchTab(activeTab, true);
             loadPhotosInBackground();
             try {
