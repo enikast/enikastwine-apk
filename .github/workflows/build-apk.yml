@@ -1,0 +1,232 @@
+name: Compila APK EnikastWine
+
+on:
+  workflow_dispatch:
+    inputs:
+      app_version:
+        description: 'Versione visualizzata (es. 8.38)'
+        required: false
+        default: '8.38'
+        type: string
+      generate_keystore:
+        description: 'Spunta SOLO la prima volta per creare una chiave di firma permanente (poi disattiva)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Genera chiave di firma permanente (solo se richiesto)
+        if: ${{ inputs.generate_keystore }}
+        run: |
+          set -e
+          PW=$(openssl rand -hex 12)
+          keytool -genkeypair -v \
+            -keystore enikastwine-release.jks \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -alias enikastwine \
+            -storepass "$PW" -keypass "$PW" \
+            -dname "CN=EnikastWine, O=Enikast, C=IT"
+          B64=$(base64 -w 0 enikastwine-release.jks)
+          cat <<EOF > DATI_SECRETS_DA_COPIARE.txt
+          Salva questi 4 valori in Settings -> Secrets and variables -> Actions -> New repository secret:
+
+          KEYSTORE_BASE64:
+          $B64
+
+          KEYSTORE_PASSWORD:
+          $PW
+
+          KEY_ALIAS:
+          enikastwine
+
+          KEY_PASSWORD:
+          $PW
+
+          ATTENZIONE: conserva questo file al sicuro ed elimina l'artifact dopo aver copiato i Secrets!
+          EOF
+          echo "Keystore generato! Scarica l'artifact 'enikastwine-keystore-segreto' dopo questo run."
+
+      - name: Carica keystore generato come Artifact
+        if: ${{ inputs.generate_keystore }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: enikastwine-keystore-segreto
+          path: DATI_SECRETS_DA_COPIARE.txt
+          retention-days: 3
+
+      - name: Setup Node.js 20
+        if: ${{ !inputs.generate_keystore }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Verifica Android SDK 34
+        if: ${{ !inputs.generate_keystore }}
+        run: |
+          if [ -n "$ANDROID_HOME" ] && [ -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" ]; then
+            yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-34" "build-tools;34.0.0" || true
+          fi
+
+      - name: Prepara cartella web (www)
+        if: ${{ !inputs.generate_keystore }}
+        run: |
+          mkdir -p www
+          if [ -f "index.html" ]; then
+            cp index.html www/index.html
+          else
+            echo "::error::index.html non trovato nella root del repository!"
+            exit 1
+          fi
+
+      - name: Installa Capacitor e crea progetto Android
+        if: ${{ !inputs.generate_keystore }}
+        run: |
+          npm install
+          npx cap add android
+          npx cap sync android
+
+      - name: Configura permessi fotocamera, rete e versione
+        if: ${{ !inputs.generate_keystore }}
+        env:
+          APP_VER: ${{ inputs.app_version || '8.38' }}
+          RUN_NUM: ${{ github.run_number }}
+        run: |
+          python3 - <<'PYEOF'
+          import os, re
+
+          manifest_path = 'android/app/src/main/AndroidManifest.xml'
+          with open(manifest_path, 'r', encoding='utf-8') as f:
+              xml = f.read()
+
+          perms = [
+              '<uses-permission android:name="android.permission.INTERNET" />',
+              '<uses-permission android:name="android.permission.CAMERA" />',
+              '<uses-feature android:name="android.hardware.camera" android:required="false" />',
+          ]
+          for p in perms:
+              key = re.search(r'android:name="([^"]+)"', p).group(1)
+              if key not in xml:
+                  xml = xml.replace('<application', '    ' + p + '\n    <application', 1)
+
+          with open(manifest_path, 'w', encoding='utf-8') as f:
+              f.write(xml)
+
+          gradle_path = 'android/app/build.gradle'
+          with open(gradle_path, 'r', encoding='utf-8') as f:
+              g = f.read()
+
+          app_ver = os.environ.get('APP_VER', '8.38').strip() or '8.38'
+          run_num = os.environ.get('RUN_NUM', '1').strip() or '1'
+          g = re.sub(r'versionCode\s+\d+', f'versionCode {run_num}', g)
+          g = re.sub(r'versionName\s+"[^"]+"', f'versionName "{app_ver}"', g)
+
+          with open(gradle_path, 'w', encoding='utf-8') as f:
+              f.write(g)
+
+          print(f'Manifest & Gradle aggiornati: versionCode={run_num}, versionName={app_ver}')
+          PYEOF
+
+      - name: Genera icone Android da icon-512.png (se presente)
+        if: ${{ !inputs.generate_keystore }}
+        run: |
+          if [ -f "icon-512.png" ]; then
+            python3 -m pip install --quiet pillow
+            python3 - <<'PYEOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = Image.open('icon-512.png').convert('RGBA')
+          densities = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192,
+          }
+          fg_densities = {
+              'mipmap-mdpi': 108,
+              'mipmap-hdpi': 162,
+              'mipmap-xhdpi': 216,
+              'mipmap-xxhdpi': 324,
+              'mipmap-xxxhdpi': 432,
+          }
+          res_root = 'android/app/src/main/res'
+          for folder, size in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              sq = src.resize((size, size), Image.LANCZOS)
+              sq.save(os.path.join(out_dir, 'ic_launcher.png'), 'PNG')
+
+              mask = Image.new('L', (size, size), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+              rnd = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              rnd.paste(sq, (0, 0), mask)
+              rnd.save(os.path.join(out_dir, 'ic_launcher_round.png'), 'PNG')
+
+          for folder, size in fg_densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              canvas = Image.new('RGBA', (size, size), (31, 35, 41, 255))
+              inner = int(size * 0.68)
+              icon = src.resize((inner, inner), Image.LANCZOS)
+              off = (size - inner) // 2
+              canvas.paste(icon, (off, off), icon)
+              canvas.save(os.path.join(out_dir, 'ic_launcher_foreground.png'), 'PNG')
+
+          bg_xml = os.path.join(res_root, 'values', 'ic_launcher_background.xml')
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, 'w', encoding='utf-8') as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1F2329</color>\n</resources>\n')
+          print('Icone Android generate con successo.')
+          PYEOF
+          else
+            echo "Nessun icon-512.png trovato: uso icona predefinita."
+          fi
+
+      - name: Compila APK (firmato se i Secrets sono presenti, altrimenti Debug)
+        if: ${{ !inputs.generate_keystore }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          APP_VER: ${{ inputs.app_version || '8.38' }}
+        run: |
+          cd android
+          chmod +x gradlew
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Trovati Secrets di firma: compilo Release APK firmato..."
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release-key.jks
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release-key.jks" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release*.apk "../EnikastWine-v${APP_VER}-signed.apk"
+            rm -f app/release-key.jks
+          else
+            echo "Nessun Secret di firma configurato: compilo Debug APK pronto da provare..."
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "../EnikastWine-v${APP_VER}-debug.apk"
+          fi
+
+      - name: Carica APK pronto da scaricare
+        if: ${{ !inputs.generate_keystore }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnikastWine-APK
+          path: EnikastWine-*.apk
+          retention-days: 30
