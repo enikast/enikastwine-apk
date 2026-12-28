@@ -82,14 +82,4 @@ async function api(path, opts = {}) {
   try {
     return JSON.parse(txt);
   } catch {
-    return { ok: false, error: 'HTTP ' + r.status + ': ' + txt.slice(0, 120) };
-  }
-}
-
-async function login() {
-  try {
-    PW = document.getElementById('pw').value.trim();
-    if (!PW) return msg('Inserisci la password.');
-    msg('Accesso in corso...');
-    const d = await api('/admin/api/list');
-    if (!d.ok) return msg(d
+    return { ok
