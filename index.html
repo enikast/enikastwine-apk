@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.47 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.48 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -79,9 +79,10 @@
         .hidden { display: none !important; }
 
         .app-shell {
-            max-width: 720px;
+            max-width: 100%;
+            width: 100%;
             margin: 0 auto;
-            min-height: 100vh;
+            min-height: 100dvh;
             padding-bottom: 92px;
         }
 
@@ -1321,66 +1322,107 @@
             position: fixed;
             inset: 0;
             z-index: 60;
-            background: rgba(0, 0, 0, 0.52);
-            backdrop-filter: blur(4px);
+            background: #FFFFFF;
             display: flex;
-            align-items: flex-end;
+            align-items: stretch;
             justify-content: center;
-        }
-
-        @media (min-width: 600px) {
-            .modal-backdrop { align-items: center; padding: 16px; }
+            padding: 0;
         }
 
         .modal-sheet {
             background: #FFFFFF;
             width: 100%;
-            max-width: 640px;
-            max-height: 92vh;
-            border-radius: 24px 24px 0 0;
+            max-width: 100% !important;
+            height: 100dvh;
+            height: 100%;
+            max-height: 100% !important;
+            border-radius: 0 !important;
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            box-shadow: none;
+        }
+
+        /* Piccoli dialoghi di conferma / PIN restano centrati su sfondo scuro */
+        .modal-backdrop.modal-dialog {
+            background: rgba(0, 0, 0, 0.62);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
+        .modal-backdrop.modal-dialog .modal-sheet {
+            max-width: 420px !important;
+            height: auto;
+            max-height: 88dvh !important;
+            border-radius: 22px !important;
             box-shadow: var(--shadow-md);
         }
 
-        @media (min-width: 600px) {
-            .modal-sheet { border-radius: 24px; }
-        }
-
         .modal-header {
-            padding: 16px 18px;
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
+            background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .modal-backdrop.modal-dialog .modal-header {
+            padding: 16px 18px;
         }
 
-        .modal-header h2 { font-size: 18px; font-weight: 800; }
-
-        .icon-close-btn {
-            width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: #FFFFFF;
-            font-size: 17px;
-            cursor: pointer;
+        .modal-header-left {
             display: flex;
             align-items: center;
-            justify-content: center;
+            gap: 10px;
+            min-width: 0;
+            flex: 1;
         }
 
-        .modal-body { padding: 16px 18px; overflow-y: auto; flex: 1; }
+        .modal-header h2 { font-size: 18px; font-weight: 800; line-height: 1.2; }
+
+        .icon-back-btn,
+        .icon-close-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-soft-2);
+            color: var(--text-primary);
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .icon-back-btn:active,
+        .icon-close-btn:active { background: var(--bg-soft); transform: scale(0.95); }
+
+        .modal-body {
+            padding: 16px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+            overflow-y: auto;
+            flex: 1;
+            min-height: 0;
+        }
+        .modal-backdrop.modal-dialog .modal-body {
+            padding: 16px 18px;
+        }
 
         .modal-footer {
-            padding: 12px 18px;
+            padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
             border-top: 1px solid var(--border);
             display: flex;
             justify-content: flex-end;
             gap: 10px;
             background: #FFFFFF;
+            flex-shrink: 0;
+        }
+        .modal-backdrop.modal-dialog .modal-footer {
+            padding: 12px 18px;
         }
 
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -1570,10 +1612,11 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            min-height: 180px;
-            max-height: 44vh;
+            flex: 1;
+            min-height: 0;
+            max-height: none;
             overflow-y: auto;
-            padding: 4px 2px 10px;
+            padding: 6px 2px 12px;
             margin-bottom: 10px;
         }
         .chat-bubble {
@@ -1645,10 +1688,29 @@
             display: flex;
             flex-direction: column;
             gap: 8px;
-            max-height: 250px;
+            min-height: 220px;
+            max-height: 46dvh;
             overflow-y: auto;
             padding: 4px 2px 8px;
             margin-bottom: 10px;
+        }
+        .profile-sommelier-box.fullscreen-chat {
+            position: fixed;
+            inset: 0;
+            z-index: 95;
+            margin: 0;
+            border: none;
+            border-radius: 0;
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 16px calc(14px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            flex-direction: column;
+            background: #FFFFFF;
+            box-shadow: none;
+        }
+        .profile-sommelier-box.fullscreen-chat .profile-chat-log {
+            flex: 1;
+            min-height: 0;
+            max-height: none;
         }
         .profile-rec-actions {
             display: flex;
@@ -1969,7 +2031,7 @@
             }
 
             .modal-sheet {
-                max-width: 740px;
+                max-width: 100% !important;
             }
         }
 
@@ -2733,6 +2795,414 @@
             background: var(--bg-soft-2);
             border-radius: 12px;
         }
+
+        /* =====================================================================
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.48 — 4 MODALITÀ)
+           ===================================================================== */
+        #scanner-modal {
+            background: #000000;
+            z-index: 90;
+        }
+        .cam-shell {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            height: 100%;
+            background: #000000;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .cam-stage {
+            position: relative;
+            flex: 1;
+            min-height: 0;
+            margin: max(8px, env(safe-area-inset-top, 8px)) 8px 6px;
+            border-radius: 22px;
+            overflow: hidden;
+            background: #0D0F14;
+        }
+        #scanner-video {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            background: #0D0F14;
+        }
+        .cam-flash-fx {
+            position: absolute;
+            inset: 0;
+            background: #FFFFFF;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 12;
+            transition: opacity 0.16s ease-out;
+        }
+        .cam-flash-fx.active { opacity: 0.72; }
+
+        /* 4 angoli dorati del mirino come screenshot */
+        .cam-viewfinder {
+            position: absolute;
+            inset: 68px 18px 112px;
+            pointer-events: none;
+            z-index: 4;
+        }
+        .cam-corner {
+            position: absolute;
+            width: 44px;
+            height: 44px;
+            border-color: #F0C667;
+            border-style: solid;
+            border-width: 0;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
+        }
+        .cam-corner.tl { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-top-left-radius: 16px; }
+        .cam-corner.tr { top: 0; right: 0; border-top-width: 3px; border-right-width: 3px; border-top-right-radius: 16px; }
+        .cam-corner.bl { bottom: 0; left: 0; border-bottom-width: 3px; border-left-width: 3px; border-bottom-left-radius: 16px; }
+        .cam-corner.br { bottom: 0; right: 0; border-bottom-width: 3px; border-right-width: 3px; border-bottom-right-radius: 16px; }
+
+        .cam-top-bar {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            right: 12px;
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cam-circle-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(18, 20, 25, 0.62);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cam-circle-btn.flash-on {
+            background: rgba(240, 198, 103, 0.92);
+            color: #141416;
+            border-color: #F0C667;
+        }
+        .cam-circle-btn:active { transform: scale(0.93); }
+
+        .cam-search-bar {
+            flex: 1;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(18, 20, 25, 0.68);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+            padding: 4px 5px 4px 13px;
+        }
+        .cam-search-bar input {
+            flex: 1;
+            min-width: 0;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: #FFFFFF;
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+        .cam-search-bar input::placeholder { color: rgba(255, 255, 255, 0.72); }
+        .cam-search-go {
+            border: none;
+            border-radius: 999px;
+            background: rgba(240, 198, 103, 0.92);
+            color: #141416;
+            font-size: 12px;
+            font-weight: 800;
+            padding: 7px 12px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cam-search-go:active { transform: scale(0.95); }
+
+        .cam-mode-hint {
+            position: absolute;
+            top: 64px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 6;
+            background: rgba(18, 20, 25, 0.64);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(240, 198, 103, 0.34);
+            color: #F9FAFB;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 5px 13px;
+            border-radius: 999px;
+            white-space: nowrap;
+            max-width: 88%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            pointer-events: none;
+        }
+
+        .cam-fallback {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            background: radial-gradient(circle at 50% 35%, #3B1A22 0%, #16181E 65%, #0B0D11 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 76px 26px 120px;
+            gap: 10px;
+        }
+
+        .cam-controls-row {
+            position: absolute;
+            bottom: 18px;
+            left: 20px;
+            right: 20px;
+            z-index: 8;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+        .cam-gallery-btn {
+            position: relative;
+            overflow: hidden;
+            width: 54px;
+            height: 54px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(255, 255, 255, 0.45);
+            background: rgba(18, 20, 25, 0.58);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            color: #FFFFFF;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cam-gallery-btn input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            font-size: 0;
+        }
+        .cam-gallery-btn:active { transform: scale(0.93); }
+
+        .cam-shutter-btn {
+            width: 74px;
+            height: 74px;
+            border-radius: 999px;
+            border: 3.5px solid #FFFFFF;
+            background: transparent;
+            padding: 4px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+            flex-shrink: 0;
+        }
+        .cam-shutter-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 999px;
+            background: #F4CE6A;
+            display: block;
+            transition: transform 0.1s ease, background-color 0.15s ease;
+        }
+        .cam-shutter-btn:active .cam-shutter-inner { transform: scale(0.90); background: #E3B84E; }
+        .cam-shutter-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+        .cam-thumb-btn {
+            position: relative;
+            width: 54px;
+            height: 68px;
+            border-radius: 12px;
+            border: 2px solid #FFFFFF;
+            background: #FFFFFF;
+            padding: 0;
+            overflow: visible;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.42);
+            flex-shrink: 0;
+        }
+        .cam-thumb-img-wrap {
+            width: 100%;
+            flex: 1;
+            min-height: 0;
+            border-radius: 10px 10px 0 0;
+            overflow: hidden;
+            background: #232730;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cam-thumb-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .cam-thumb-footer {
+            width: 100%;
+            height: 18px;
+            background: #FFFFFF;
+            color: #141416;
+            border-radius: 0 0 10px 10px;
+            font-size: 11px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+        .cam-count-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #D62839;
+            border: 2px solid #000000;
+            color: #FFFFFF;
+            font-size: 11px;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .cam-mode-bar {
+            background: #000000;
+            padding: 10px 8px calc(12px + env(safe-area-inset-bottom, 0px));
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            flex-shrink: 0;
+        }
+        .cam-mode-btn {
+            background: transparent;
+            border: none;
+            color: #D1D5DB;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 4px 2px;
+            cursor: pointer;
+            position: relative;
+            min-width: 0;
+        }
+        .cam-mode-icon {
+            width: 58px;
+            height: 32px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.16s ease;
+        }
+        .cam-mode-btn.active .cam-mode-icon {
+            background: #A51C30;
+        }
+        .cam-mode-btn.active {
+            color: #FFFFFF;
+        }
+        .cam-mode-label {
+            font-size: 11px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .cam-mode-btn.active .cam-mode-label {
+            font-weight: 800;
+            color: #FFFFFF;
+        }
+        .cam-new-badge {
+            position: absolute;
+            top: -3px;
+            right: 4px;
+            background: #F4A6A6;
+            color: #4A0E17;
+            font-size: 8.5px;
+            font-weight: 900;
+            letter-spacing: 0.03em;
+            padding: 2px 5px;
+            border-radius: 5px;
+            line-height: 1;
+        }
+
+        /* Risultati scansione a tutto schermo sopra la fotocamera */
+        .cam-results-sheet {
+            position: fixed;
+            inset: 0;
+            z-index: 25;
+            background: #14171C;
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .cam-results-header {
+            padding: calc(14px + env(safe-area-inset-top, 0px)) 16px 14px;
+            background: #1B1F27;
+            border-bottom: 1px solid #2F3542;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .cam-results-body {
+            flex: 1;
+            min-height: 0;
+            overflow-y: auto;
+            padding: 16px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+        }
+        .cam-multi-item {
+            background: #232832;
+            border: 1px solid #384050;
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 12px;
+        }
+        .cam-multi-item.top-pick {
+            border-color: #F0C667;
+            box-shadow: 0 6px 18px rgba(240, 198, 103, 0.16);
+        }
+
     </style>
 </head>
 <body>
@@ -2923,7 +3393,7 @@
     <div id="form-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2 id="form-modal-title">Nuova Bottiglia</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="form" aria-label="Indietro">←</button><h2 id="form-modal-title">Nuova Bottiglia</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="form">✕</button>
             </div>
             <div class="modal-body">
@@ -3114,7 +3584,8 @@
     <div id="detail-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div style="display:flex; align-items:center; gap:8px;">
+                <div class="modal-header-left">
+                    <button type="button" class="icon-back-btn" data-close-modal="detail" aria-label="Indietro">←</button>
                     <h2>Scheda Bottiglia</h2>
                     <span id="detail-inline-saved" class="phase-pill peak hidden">Salvato ✓</span>
                 </div>
@@ -3138,7 +3609,7 @@
     <div id="settings-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2>Impostazioni &amp; Gemini AI</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="settings" aria-label="Indietro">←</button><h2>Impostazioni &amp; Gemini AI</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="settings">✕</button>
             </div>
             <div class="modal-body">
@@ -3202,7 +3673,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.47 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.48 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -3213,7 +3684,7 @@
     <div id="taste-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2>Il mio Gusto</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="taste" aria-label="Indietro">←</button><h2>Il mio Gusto</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="taste">✕</button>
             </div>
             <div class="modal-body">
@@ -3228,8 +3699,14 @@
 
                 <div class="profile-sommelier-box" id="profile-sommelier-box">
                     <div class="profile-sommelier-head">
-                        <strong style="font-size:15px;">🍷 Dialoga con il Sommelier</strong>
-                        <button type="button" id="profile-sommelier-reset-btn" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;">+ Nuovo dialogo</button>
+                        <div style="display:flex; align-items:center; gap:8px;">
+                            <button type="button" id="profile-sommelier-back-btn" class="icon-back-btn hidden" style="width:34px; height:34px; font-size:16px;" data-action="profile-chat-exit-fs" aria-label="Torna al Profilo">←</button>
+                            <strong style="font-size:15px;">🍷 Dialoga con il Sommelier</strong>
+                        </div>
+                        <div style="display:flex; align-items:center; gap:6px;">
+                            <button type="button" id="profile-sommelier-fs-btn" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" data-action="profile-chat-toggle-fs">⤢ Schermo intero</button>
+                            <button type="button" id="profile-sommelier-reset-btn" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;">+ Nuovo</button>
+                        </div>
                     </div>
                     <div class="profile-mode-row" id="profile-sommelier-modes">
                         <button type="button" class="profile-mode-chip active" data-profile-mode="acquisto">🛒 Consigli acquisto</button>
@@ -3264,7 +3741,7 @@
     <div id="picker-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2 id="picker-title">Seleziona</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="picker" aria-label="Indietro">←</button><h2 id="picker-title">Seleziona</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="picker">✕</button>
             </div>
             <div class="modal-body" id="picker-body"></div>
@@ -3277,10 +3754,7 @@
     <div id="pantry-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div>
-                    <h2>🧺 La mia Dispensa</h2>
-                    <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Il Sommelier AI usa questi alimenti in tutte le chat per creare 3 piatti abbinati</div>
-                </div>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="pantry" aria-label="Indietro">←</button><div><h2>🧺 La mia Dispensa</h2><div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Il Sommelier AI usa questi alimenti in tutte le chat per creare 3 piatti abbinati</div></div></div>
                 <button type="button" class="icon-close-btn" data-close-modal="pantry">✕</button>
             </div>
             <div class="modal-body">
@@ -3310,10 +3784,7 @@
     <div id="notes-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div>
-                    <h2>📝 Annotazioni Cantina</h2>
-                    <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Scaffali, scatole, posizioni, bottiglie speciali e promemoria</div>
-                </div>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="notes" aria-label="Indietro">←</button><div><h2>📝 Annotazioni Cantina</h2><div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Scaffali, scatole, posizioni, bottiglie speciali e promemoria</div></div></div>
                 <button type="button" class="icon-close-btn" data-close-modal="notes">✕</button>
             </div>
             <div class="modal-body">
@@ -3409,70 +3880,132 @@
     </div>
 
     <!-- ===================================================================
-         MODALE LENTE ETICHETTE & RECENSIONI
+         FOTOCAMERA LIVE A SCHERMO INTERO (4 MODALITÀ)
          =================================================================== -->
     <div id="scanner-modal" class="modal-backdrop hidden">
-        <div class="modal-sheet">
-            <div class="modal-header">
-                <div>
-                    <h2>🔍 Lente Etichette &amp; Recensioni</h2>
-                    <div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Fotografa l'etichetta per valutazione AI e recensioni online</div>
-                </div>
-                <button type="button" class="icon-close-btn" data-close-modal="scanner">✕</button>
-            </div>
-            <div class="modal-body">
-                <div class="scanner-preview-wrap" id="scanner-preview-wrap">
-                    <img id="scanner-photo-preview" class="hidden" alt="Anteprima etichetta">
-                    <div id="scanner-placeholder" style="display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%;">
-                        <svg width="112" height="96" viewBox="0 0 112 96" fill="none" style="margin-bottom:8px; filter:drop-shadow(0 6px 14px rgba(0,0,0,0.45));">
-                            <defs>
-                                <linearGradient id="scanGlow" x1="0" y1="0" x2="1" y2="1">
-                                    <stop offset="0%" stop-color="#E6B07E"/>
-                                    <stop offset="100%" stop-color="#C58855"/>
-                                </linearGradient>
-                                <linearGradient id="bottleGlass" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#1A1215"/>
-                                    <stop offset="45%" stop-color="#4A1D24"/>
-                                    <stop offset="100%" stop-color="#1E1418"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M18 28V16C18 13.8 19.8 12 22 12H34" stroke="url(#scanGlow)" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M94 28V16C94 13.8 92.2 12 90 12H78" stroke="url(#scanGlow)" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M18 68V80C18 82.2 19.8 84 22 84H34" stroke="url(#scanGlow)" stroke-width="2.6" stroke-linecap="round"/>
-                            <path d="M94 68V80C94 82.2 92.2 84 90 84H78" stroke="url(#scanGlow)" stroke-width="2.6" stroke-linecap="round"/>
-                            <rect x="46" y="10" width="10" height="13" rx="2" fill="#C58855"/>
-                            <path d="M46 23H56L57.5 34C63 38 65 44 65 51V82C65 85 62.5 87 59.5 87H42.5C39.5 87 37 85 37 82V51C37 44 39 38 44.5 34L46 23Z" fill="url(#bottleGlass)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-                            <rect x="40.5" y="47" width="21" height="24" rx="2.5" fill="#F8F3EA"/>
-                            <rect x="44" y="53" width="14" height="2.4" rx="1.2" fill="#9E2A2B"/>
-                            <rect x="45.5" y="58.5" width="11" height="1.8" rx="0.9" fill="#C58855"/>
-                            <rect x="47" y="63.5" width="8" height="1.5" rx="0.75" fill="#9CA3AF"/>
-                            <path d="M72 48H86C86 58 82.5 64 79 64C75.5 64 72 58 72 48Z" fill="rgba(158,42,43,0.72)" stroke="rgba(255,255,255,0.55)" stroke-width="1.3"/>
-                            <path d="M79 64V82M73.5 82H84.5" stroke="rgba(255,255,255,0.55)" stroke-width="1.5" stroke-linecap="round"/>
-                            <line x1="24" y1="56" x2="88" y2="56" stroke="#E6B07E" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.85"/>
-                        </svg>
-                        <div style="font-size:15px; font-weight:800; color:#FFFFFF; letter-spacing:-0.01em;">Inquadra l'etichetta della bottiglia</div>
-                        <div style="font-size:12.5px; color:#D1D5DB; margin-top:4px; max-width:300px; line-height:1.4;">Gemini riconoscerà vino, produttore e annata per mostrarti valutazione AI e recensioni online.</div>
-                    </div>
+        <div class="cam-shell">
+            <div class="cam-stage">
+                <video id="scanner-video" autoplay playsinline muted></video>
+                <div id="scanner-flash-fx" class="cam-flash-fx"></div>
+
+                <!-- 4 angoli dorati del mirino -->
+                <div class="cam-viewfinder">
+                    <span class="cam-corner tl"></span>
+                    <span class="cam-corner tr"></span>
+                    <span class="cam-corner bl"></span>
+                    <span class="cam-corner br"></span>
                 </div>
 
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-                    <div class="file-btn-wrap" style="flex:1; min-width:135px; background:var(--caramel); color:#FFFFFF; border-color:var(--caramel);">
-                        <span>📷 Fotografa etichetta</span>
-                        <input type="file" id="scanner-camera-input" accept="image/*" capture="environment">
+                <!-- Barra superiore: Chiudi (X), Ricerca manuale e Flash -->
+                <div class="cam-top-bar">
+                    <button type="button" class="cam-circle-btn" data-close-modal="scanner" aria-label="Chiudi fotocamera">✕</button>
+                    <div class="cam-search-bar">
+                        <input type="text" id="scanner-manual-query" placeholder="Cerca vino online..." autocomplete="off" enterkeyhint="search">
+                        <button type="button" id="scanner-manual-btn" class="cam-search-go">Cerca</button>
                     </div>
-                    <div class="file-btn-wrap" style="flex:1; min-width:125px;">
-                        <span>🖼️ Galleria</span>
+                    <button type="button" id="scanner-flash-btn" class="cam-circle-btn" aria-label="Flash">
+                        <svg id="scanner-flash-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>
+                            <line x1="3" y1="3" x2="21" y2="21"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <div id="scanner-mode-hint" class="cam-mode-hint">Inquadra l'etichetta della bottiglia</div>
+
+                <!-- Stato fotocamera / Fallback se permesso negato -->
+                <div id="scanner-cam-fallback" class="cam-fallback hidden">
+                    <div id="scanner-cam-fallback-icon" style="font-size:38px;">📷</div>
+                    <div id="scanner-cam-fallback-title" style="font-size:17px; font-weight:800; color:#FFFFFF;">Avvio fotocamera...</div>
+                    <div id="scanner-cam-fallback-desc" style="font-size:13px; color:#D1D5DB; max-width:290px; line-height:1.45;">Concedi l'accesso alla fotocamera oppure usa Galleria in basso a sinistra o Cerca in alto.</div>
+                    <button type="button" id="scanner-retry-cam-btn" class="btn-primary hidden" style="margin-top:6px;">🔄 Riprova fotocamera</button>
+                </div>
+
+                <!-- Controlli inferiori sopra la fotocamera: Galleria, Scatto dorato, Miniatura + Contatore -->
+                <div class="cam-controls-row">
+                    <div class="cam-gallery-btn" title="Scegli dalla Galleria" aria-label="Galleria">
+                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <circle cx="8.5" cy="8.5" r="1.5"/>
+                            <path d="m21 15-5-5L5 21"/>
+                        </svg>
                         <input type="file" id="scanner-gallery-input" accept="image/*">
                     </div>
-                </div>
 
-                <div style="display:flex; gap:8px; align-items:center; margin-bottom:10px;">
-                    <input type="text" id="scanner-manual-query" class="form-input" style="flex:1; font-size:14px;" placeholder="Oppure scrivi il vino da cercare online...">
-                    <button type="button" id="scanner-manual-btn" class="btn-secondary" style="padding:11px 14px;">Cerca</button>
-                </div>
+                    <button type="button" id="scanner-shutter-btn" class="cam-shutter-btn" title="Scatta" aria-label="Scatta">
+                        <span class="cam-shutter-inner"></span>
+                    </button>
 
-                <div id="scanner-feedback" class="gemini-feedback hidden"></div>
-                <div id="scanner-result" class="hidden"></div>
+                    <button type="button" id="scanner-thumb-btn" class="cam-thumb-btn" title="Vedi risultati scansionati" aria-label="Risultati scansione">
+                        <div class="cam-thumb-img-wrap">
+                            <img id="scanner-thumb-img" class="hidden" alt="Ultima scansione">
+                            <span id="scanner-thumb-empty" style="font-size:18px; color:#9CA3AF;">🍷</span>
+                        </div>
+                        <div id="scanner-thumb-label" class="cam-thumb-footer">?</div>
+                        <span id="scanner-count-badge" class="cam-count-badge hidden">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Barra inferiore delle 4 modalità (Elenco, Etichetta, Scansione multipla, Scaffale) -->
+            <div class="cam-mode-bar" id="scanner-mode-bar">
+                <button type="button" class="cam-mode-btn" data-scan-mode="elenco">
+                    <span class="cam-mode-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/>
+                            <path d="M14 2v6h6"/>
+                            <line x1="8" y1="13" x2="16" y2="13"/>
+                            <line x1="8" y1="17" x2="14" y2="17"/>
+                        </svg>
+                    </span>
+                    <span class="cam-mode-label">Elenco</span>
+                </button>
+
+                <button type="button" class="cam-mode-btn active" data-scan-mode="etichetta">
+                    <span class="cam-mode-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none">
+                            <path d="M10.5 2h3v3.2l1.8 2.6c.45.65.7 1.42.7 2.2v10a2 2 0 0 1-2 2h-4a2 2 0 0 1-2-2V10c0-.78.25-1.55.7-2.2l1.8-2.6V2Z"/>
+                        </svg>
+                    </span>
+                    <span class="cam-mode-label">Etichetta</span>
+                </button>
+
+                <button type="button" class="cam-mode-btn" data-scan-mode="multipla">
+                    <span class="cam-mode-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="6" y="6" width="12" height="15" rx="2"/>
+                            <path d="M9 6V3.5A1.5 1.5 0 0 1 10.5 2h3A1.5 1.5 0 0 1 15 3.5V6"/>
+                            <rect x="9" y="10" width="6" height="6" rx="1"/>
+                        </svg>
+                    </span>
+                    <span class="cam-mode-label">Scansione multipla</span>
+                </button>
+
+                <button type="button" class="cam-mode-btn" data-scan-mode="scaffale">
+                    <span class="cam-new-badge">NOVITÀ</span>
+                    <span class="cam-mode-icon">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" stroke="none">
+                            <path d="M4.5 7h1.6v2.2l.7 1V18H3.8v-7.8l.7-1V7Zm4.2 0h1.6v2.2l.7 1V18H8v-7.8l.7-1V7Zm4.4 0h1.6v2.2l.7 1V18h-3v-7.8l.7-1V7Zm4.3 0H19v2.2l.7 1V18h-3v-7.8l.7-1V7ZM3 19h18v1.8H3V19Z"/>
+                        </svg>
+                    </span>
+                    <span class="cam-mode-label">Scaffale</span>
+                </button>
+            </div>
+
+            <!-- Schermata risultati scansione (a schermo intero sopra la fotocamera) -->
+            <div id="scanner-results-sheet" class="cam-results-sheet hidden">
+                <div class="cam-results-header">
+                    <button type="button" class="btn-secondary" style="background:#2A2E35; color:#FFFFFF; border-color:#4B525C; padding:8px 12px; font-size:13px;" data-action="scanner-back-to-cam">← Fotocamera</button>
+                    <strong id="scanner-results-title" style="font-size:15px; color:#FFFFFF;">Risultato scansione</strong>
+                    <button type="button" class="icon-close-btn" style="background:#2A2E35; color:#FFFFFF; border-color:#4B525C;" data-close-modal="scanner">✕</button>
+                </div>
+                <div class="cam-results-body">
+                    <div class="scanner-preview-wrap hidden" id="scanner-preview-wrap" style="margin-bottom:12px;">
+                        <img id="scanner-photo-preview" class="hidden" alt="Anteprima scansione">
+                    </div>
+                    <div id="scanner-feedback" class="gemini-feedback hidden"></div>
+                    <div id="scanner-result" class="hidden"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -3481,7 +4014,7 @@
     <div id="privacy-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <h2>📄 Privacy Policy &amp; Termini</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="privacy" aria-label="Indietro">←</button><h2>📄 Privacy Policy &amp; Termini</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="privacy">✕</button>
             </div>
             <div class="modal-body" style="font-size:14px; line-height:1.55; color:var(--text-primary);">
@@ -3520,7 +4053,7 @@
     <div id="remove-wine-modal" class="modal-backdrop hidden" style="z-index: 80;">
         <div class="modal-sheet" style="max-width:440px;">
             <div class="modal-header">
-                <h2 id="remove-modal-title">Rimuovi bottiglia</h2>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="remove-wine" aria-label="Indietro">←</button><h2 id="remove-modal-title">Rimuovi bottiglia</h2></div>
                 <button type="button" class="icon-close-btn" data-close-modal="remove-wine">✕</button>
             </div>
             <div class="modal-body" id="remove-step-choice">
@@ -3551,7 +4084,7 @@
     </div>
 
     <!-- MODALE ELIMINA DEFINITIVAMENTE (STAPPATI - PRESSIONE PROLUNGATA) -->
-    <div id="stappati-delete-modal" class="modal-backdrop hidden" style="z-index: 85;">
+    <div id="stappati-delete-modal" class="modal-backdrop modal-dialog hidden" style="z-index: 85;">
         <div class="modal-sheet" style="max-width:420px;">
             <div class="modal-header">
                 <h2>Opzioni vino stappato</h2>
@@ -3569,7 +4102,7 @@
     </div>
 
     <!-- MODALE CONFERMA -->
-    <div id="confirm-modal" class="modal-backdrop hidden">
+    <div id="confirm-modal" class="modal-backdrop modal-dialog hidden">
         <div class="modal-sheet" style="max-width:420px;">
             <div class="modal-header">
                 <h2 id="confirm-title">Conferma</h2>
@@ -3617,19 +4150,16 @@
     <div id="sommelier-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div>
-                    <h2>✨ Sommelier Virtuale AI</h2>
-                    <div id="sommelier-context-label" style="font-size:12px; color:var(--text-secondary); font-weight:600;">Consulenza sulla tua cantina</div>
-                </div>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="sommelier" aria-label="Indietro">←</button><div><h2>✨ Sommelier Virtuale AI</h2><div id="sommelier-context-label" style="font-size:12px; color:var(--text-secondary); font-weight:600;">Consulenza sulla tua cantina</div></div></div>
                 <button type="button" class="icon-close-btn" data-close-modal="sommelier">✕</button>
             </div>
-            <div class="modal-body" style="display:flex; flex-direction:column;">
-                <div class="seg-bar" style="grid-template-columns: 1fr 1fr; margin-bottom:12px;">
+            <div class="modal-body" style="display:flex; flex-direction:column; overflow:hidden; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));">
+                <div class="seg-bar" style="grid-template-columns: 1fr 1fr; margin-bottom:10px; flex-shrink:0;">
                     <button type="button" class="seg-btn active" data-sommelier-mode="chat">💬 Chat Sommelier</button>
                     <button type="button" class="seg-btn" data-sommelier-mode="chef">🍳 Crea Piatto &amp; Abbina</button>
                 </div>
 
-                <div class="form-group" style="margin-bottom:10px;">
+                <div class="form-group" style="margin-bottom:8px; flex-shrink:0;">
                     <label class="form-label" for="sommelier-model-select" style="font-size:12px;">Modello Gemini AI</label>
                     <select id="sommelier-model-select" class="form-select" style="padding:8px 10px; font-size:13.5px;">
                         <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Consigliato - Veloce)</option>
@@ -3638,17 +4168,17 @@
                     </select>
                 </div>
 
-                <div id="sommelier-panel-chat" style="display:flex; flex-direction:column; flex:1;">
-                    <div class="sommelier-chips" id="sommelier-chips"></div>
+                <div id="sommelier-panel-chat" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+                    <div class="sommelier-chips" id="sommelier-chips" style="flex-shrink:0;"></div>
                     <div class="chat-log" id="sommelier-chat-log"></div>
 
-                    <div style="display:flex; gap:8px; margin-top:auto;">
+                    <div style="display:flex; gap:8px; margin-top:auto; padding-top:8px; border-top:1px solid var(--border); flex-shrink:0;">
                         <input type="text" id="sommelier-input" class="form-input" style="flex:1; font-size:14.5px;" placeholder="Chiedi al sommelier (abbinamenti, servizio, cantina...)">
                         <button type="button" id="sommelier-send-btn" class="btn-primary" style="padding:10px 16px;">Invia</button>
                     </div>
                 </div>
 
-                <div id="sommelier-panel-chef" class="hidden" style="display:flex; flex-direction:column; flex:1;">
+                <div id="sommelier-panel-chef" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto;">
                     <div class="chef-pantry-box">
                         <label class="form-label" for="chef-ingredient-input" style="margin-bottom:6px;">Ingredienti che hai in casa</label>
                         <div style="display:flex; gap:8px;">
@@ -3703,14 +4233,14 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.47 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.48 · © Enikast</div>
         </div>
     </div>
 
     <!-- ===================================================================
          MODALE PIN AMMINISTRATORE A 6 CIFRE (PROTEZIONE IMPOSTAZIONI)
          =================================================================== -->
-    <div id="admin-pin-modal" class="modal-backdrop hidden">
+    <div id="admin-pin-modal" class="modal-backdrop modal-dialog hidden">
         <div class="pin-sheet">
             <div class="pin-sheet-top">
                 <button type="button" class="pin-close-btn" data-close-modal="admin-pin" aria-label="Chiudi">✕</button>
@@ -3756,7 +4286,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.47):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.48):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5673,11 +6203,30 @@
             }
 
             /* =================================================================
-               LENTE ETICHETTE & RECENSIONI
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.48 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
             let lastScannedThumb = '';
+            let scannerMode = 'etichetta'; // 'elenco' | 'etichetta' | 'multipla' | 'scaffale'
+            let scannerStream = null;
+            let scannerFlashOn = false;
+            let scannerMultiQueue = []; // { id, photo, thumb, status:'loading'|'done'|'error', data, error, usedModel }
+            let scannerListItems = [];  // for elenco / scaffale extracted wines
+
+            const SCANNER_MODE_HINTS = {
+                elenco: 'Inquadra la carta dei vini per trovare le scelte migliori',
+                etichetta: "Inquadra l'etichetta della bottiglia",
+                multipla: 'Scatta più bottiglie di fila · Tocca la miniatura per vederle',
+                scaffale: 'Inquadra lo scaffale per confrontare punteggi e prezzi'
+            };
+
+            const SCANNER_MODE_TITLES = {
+                elenco: '📄 Carta dei Vini (Elenco)',
+                etichetta: '🍷 Etichetta riconosciuta',
+                multipla: '🍾 Scansione Multipla',
+                scaffale: '🍾 Analisi Scaffale'
+            };
 
             function buildOnlineReviewsUrl(query) {
                 return 'https://www.google.com/search?q=' + encodeURIComponent(String(query || '').trim() + ' vino recensioni punteggio');
@@ -5687,21 +6236,203 @@
                 return 'https://www.google.com/search?q=' + encodeURIComponent(String(query || '').trim() + ' vino prezzo enoteca');
             }
 
+            function updateScannerFlashIcon() {
+                const btn = document.getElementById('scanner-flash-btn');
+                const svg = document.getElementById('scanner-flash-icon');
+                if (btn) btn.classList.toggle('flash-on', scannerFlashOn);
+                if (svg) {
+                    svg.innerHTML = scannerFlashOn
+                        ? '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/>'
+                        : '<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/><line x1="3" y1="3" x2="21" y2="21"/>';
+                }
+            }
+
+            function stopScannerCamera() {
+                scannerFlashOn = false;
+                updateScannerFlashIcon();
+                if (scannerStream) {
+                    try {
+                        scannerStream.getTracks().forEach(function (t) { t.stop(); });
+                    } catch (e) {}
+                    scannerStream = null;
+                }
+                const video = document.getElementById('scanner-video');
+                if (video) {
+                    try { video.pause(); } catch (e) {}
+                    video.srcObject = null;
+                }
+            }
+
+            async function startScannerCamera() {
+                const video = document.getElementById('scanner-video');
+                const fb = document.getElementById('scanner-cam-fallback');
+                const fbTitle = document.getElementById('scanner-cam-fallback-title');
+                const fbDesc = document.getElementById('scanner-cam-fallback-desc');
+                const retryBtn = document.getElementById('scanner-retry-cam-btn');
+
+                if (fb) fb.classList.remove('hidden');
+                if (fbTitle) fbTitle.textContent = 'Avvio fotocamera...';
+                if (fbDesc) fbDesc.textContent = 'Inquadra una bottiglia, una carta dei vini o uno scaffale.';
+                if (retryBtn) retryBtn.classList.add('hidden');
+
+                stopScannerCamera();
+
+                if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== 'function') {
+                    if (fbTitle) fbTitle.textContent = 'Fotocamera live non disponibile';
+                    if (fbDesc) fbDesc.textContent = 'Questo browser o WebView non espone lo stream fotocamera. Puoi usare Galleria in basso a sinistra o Cerca in alto.';
+                    if (retryBtn) retryBtn.classList.remove('hidden');
+                    return;
+                }
+
+                try {
+                    let stream = null;
+                    try {
+                        stream = await navigator.mediaDevices.getUserMedia({
+                            audio: false,
+                            video: {
+                                facingMode: { ideal: 'environment' },
+                                width: { ideal: 1280 },
+                                height: { ideal: 1920 }
+                            }
+                        });
+                    } catch (e1) {
+                        stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: true });
+                    }
+                    scannerStream = stream;
+                    if (video) {
+                        video.srcObject = stream;
+                        await video.play().catch(function () {});
+                    }
+                    if (fb) fb.classList.add('hidden');
+                } catch (err) {
+                    if (fb) fb.classList.remove('hidden');
+                    if (fbTitle) fbTitle.textContent = 'Accesso fotocamera non concesso';
+                    if (fbDesc) fbDesc.textContent = 'Consenti il permesso Fotocamera nelle impostazioni Android oppure usa Galleria in basso a sinistra o Cerca in alto.';
+                    if (retryBtn) retryBtn.classList.remove('hidden');
+                }
+            }
+
+            async function toggleScannerFlash() {
+                if (!scannerStream) {
+                    showToast('Fotocamera non attiva.', 'error');
+                    return;
+                }
+                const track = scannerStream.getVideoTracks && scannerStream.getVideoTracks()[0];
+                if (!track) return;
+                const caps = typeof track.getCapabilities === 'function' ? track.getCapabilities() : {};
+                if (!caps || !caps.torch) {
+                    showToast('Flash torcia non supportato su questa fotocamera.', 'error');
+                    return;
+                }
+                try {
+                    scannerFlashOn = !scannerFlashOn;
+                    await track.applyConstraints({ advanced: [{ torch: scannerFlashOn }] });
+                    updateScannerFlashIcon();
+                } catch (e) {
+                    scannerFlashOn = false;
+                    updateScannerFlashIcon();
+                    showToast('Impossibile attivare il flash.', 'error');
+                }
+            }
+
+            function setScannerMode(mode) {
+                const valid = ['elenco', 'etichetta', 'multipla', 'scaffale'];
+                scannerMode = valid.indexOf(mode) !== -1 ? mode : 'etichetta';
+                document.querySelectorAll('#scanner-mode-bar .cam-mode-btn').forEach(function (btn) {
+                    btn.classList.toggle('active', btn.getAttribute('data-scan-mode') === scannerMode);
+                });
+                const hint = document.getElementById('scanner-mode-hint');
+                if (hint) hint.textContent = SCANNER_MODE_HINTS[scannerMode] || '';
+                updateScannerThumbBadge();
+            }
+
+            function updateScannerThumbBadge() {
+                const img = document.getElementById('scanner-thumb-img');
+                const empty = document.getElementById('scanner-thumb-empty');
+                const lbl = document.getElementById('scanner-thumb-label');
+                const badge = document.getElementById('scanner-count-badge');
+
+                if (scannerMode === 'multipla' && scannerMultiQueue.length > 0) {
+                    const latest = scannerMultiQueue[0];
+                    const loadingCount = scannerMultiQueue.filter(function (x) { return x.status === 'loading'; }).length;
+                    if (img && isValidDataUrl(latest.thumb || latest.photo)) {
+                        img.src = latest.thumb || latest.photo;
+                        img.classList.remove('hidden');
+                        if (empty) empty.classList.add('hidden');
+                    }
+                    if (lbl) lbl.textContent = loadingCount > 0 ? '⏳' : ((latest.data && latest.data.estimatedScore != null) ? ('★' + Number(latest.data.estimatedScore).toFixed(1)) : '✓');
+                    if (badge) {
+                        badge.textContent = String(scannerMultiQueue.length);
+                        badge.classList.remove('hidden');
+                    }
+                    return;
+                }
+
+                const latestSaved = scannedWines && scannedWines[0];
+                const thumbUrl = isValidDataUrl(lastScannedThumb) ? lastScannedThumb : (latestSaved && isValidDataUrl(latestSaved.photo) ? latestSaved.photo : '');
+                if (img && thumbUrl) {
+                    img.src = thumbUrl;
+                    img.classList.remove('hidden');
+                    if (empty) empty.classList.add('hidden');
+                } else if (img) {
+                    img.classList.add('hidden');
+                    if (empty) empty.classList.remove('hidden');
+                }
+                const scoreVal = (lastScannedData && lastScannedData.estimatedScore != null)
+                    ? Number(lastScannedData.estimatedScore).toFixed(1)
+                    : (latestSaved && latestSaved.estimatedScore != null ? Number(latestSaved.estimatedScore).toFixed(1) : null);
+                if (lbl) lbl.textContent = scoreVal ? ('★' + scoreVal) : '?';
+                const totalCount = scannerMultiQueue.length > 0 ? scannerMultiQueue.length : scannedWines.length;
+                if (badge) {
+                    badge.textContent = String(totalCount);
+                    badge.classList.toggle('hidden', totalCount === 0);
+                }
+            }
+
+            function openScannerResultsSheet(titleText) {
+                const sheet = document.getElementById('scanner-results-sheet');
+                const titleEl = document.getElementById('scanner-results-title');
+                if (titleEl) titleEl.textContent = titleText || SCANNER_MODE_TITLES[scannerMode] || 'Risultato scansione';
+                if (sheet) sheet.classList.remove('hidden');
+            }
+
+            function closeScannerResultsSheet() {
+                const sheet = document.getElementById('scanner-results-sheet');
+                if (sheet) sheet.classList.add('hidden');
+                const modal = document.getElementById('scanner-modal');
+                if (modal && !modal.classList.contains('hidden') && !scannerStream) {
+                    startScannerCamera();
+                }
+            }
+
             function openScannerModal() {
                 lastScannedData = null;
                 lastScannedPhoto = '';
                 lastScannedThumb = '';
+                scannerListItems = [];
                 const img = document.getElementById('scanner-photo-preview');
-                const ph = document.getElementById('scanner-placeholder');
+                const prevWrap = document.getElementById('scanner-preview-wrap');
                 const fb = document.getElementById('scanner-feedback');
                 const res = document.getElementById('scanner-result');
                 const inp = document.getElementById('scanner-manual-query');
+                const sheet = document.getElementById('scanner-results-sheet');
                 if (img) { img.removeAttribute('src'); img.classList.add('hidden'); }
-                if (ph) ph.classList.remove('hidden');
+                if (prevWrap) prevWrap.classList.add('hidden');
                 if (fb) fb.classList.add('hidden');
                 if (res) { res.innerHTML = ''; res.classList.add('hidden'); }
                 if (inp) inp.value = '';
+                if (sheet) sheet.classList.add('hidden');
+                setScannerMode('etichetta');
+                updateScannerThumbBadge();
                 document.getElementById('scanner-modal').classList.remove('hidden');
+                startScannerCamera();
+            }
+
+            function closeScannerModal() {
+                stopScannerCamera();
+                const sheet = document.getElementById('scanner-results-sheet');
+                if (sheet) sheet.classList.add('hidden');
+                document.getElementById('scanner-modal').classList.add('hidden');
             }
 
             function renderScannerResult(data, usedModel) {
@@ -5732,7 +6463,7 @@
                             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
                                 '<a href="' + pricesUrl + '" target="_blank" rel="noopener" class="btn-secondary" style="flex:1; text-decoration:none; background:#3A3F47; color:#FFFFFF; border-color:#5A6270;">💰 Prezzi e schede</a>' +
                                 '<button type="button" class="btn-primary" style="flex:1;" data-action="scanner-add-to-cellar">➕ Aggiungi in cantina</button>' +
-                                '<button type="button" class="btn-secondary" style="flex:1; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-add-to-favorites">⭐ Aggiungi ai preferiti</button>' +
+                                '<button type="button" class="btn-secondary" style="flex:1; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-add-to-favorites">⭐ Preferiti</button>' +
                             '</div>' +
                         '</div>' +
                         (usedModel ? '<div style="font-size:11px; color:#9CA3AF; text-align:center; margin-top:10px;">Riconosciuto con ' + escapeHtml(MODEL_LABELS[usedModel] || usedModel) + '</div>' : '') +
@@ -5740,27 +6471,224 @@
                 resEl.classList.remove('hidden');
             }
 
-            async function handleScannerPhoto(e) {
-                const file = e.target.files && e.target.files[0];
-                if (!file) return;
+            function renderScannerCollectionResult(mode, data, usedModel) {
+                const resEl = document.getElementById('scanner-result');
+                if (!resEl) return;
+                const items = Array.isArray(data && data.wines) ? data.wines : [];
+                scannerListItems = items;
+                let html = '';
+
+                if (data && data.summary) {
+                    html += '<div style="background:#232832; border:1px solid rgba(240,198,103,0.45); border-radius:16px; padding:13px 14px; margin-bottom:14px; font-size:13.5px; color:#F3F4F6; line-height:1.5;">' +
+                        '<div style="font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; color:#F0C667; margin-bottom:4px;">' +
+                        (mode === 'elenco' ? '✨ Consiglio del Sommelier sulla Carta' : '✨ Migliori scelte sullo Scaffale') + '</div>' +
+                        escapeHtml(data.summary) +
+                    '</div>';
+                }
+
+                if (items.length === 0) {
+                    html += '<div style="text-align:center; padding:20px; color:#D1D5DB; font-size:14px;">Nessuna etichetta leggibile trovata. Avvicinati di più e riprova.</div>';
+                } else {
+                    html += items.map(function (w, idx) {
+                        const score = (w.estimatedScore != null && !isNaN(Number(w.estimatedScore))) ? Number(w.estimatedScore).toFixed(1) : null;
+                        const q = [w.producer, w.name].filter(Boolean).join(' ').trim();
+                        const revUrl = buildOnlineReviewsUrl(q);
+                        const isTop = Boolean(w.topPick || idx === 0);
+                        return '<div class="cam-multi-item' + (isTop ? ' top-pick' : '') + '">' +
+                            '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">' +
+                                '<div style="min-width:0; flex:1;">' +
+                                    (w.badge ? '<span style="display:inline-block; background:rgba(240,198,103,0.2); color:#FDE68A; border:1px solid rgba(240,198,103,0.45); font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:999px; margin-bottom:5px;">' + escapeHtml(w.badge) + '</span>' : '') +
+                                    '<div style="font-size:12px; color:#9CA3AF; font-weight:600;">' + escapeHtml(w.producer || w.type || '') + '</div>' +
+                                    '<div style="font-size:16.5px; font-weight:800; color:#FFFFFF; line-height:1.25;">' + escapeHtml(w.name || 'Vino') + (w.vintage ? (' (' + escapeHtml(w.vintage) + ')') : '') + '</div>' +
+                                    '<div style="font-size:12px; color:#D1D5DB; margin-top:2px;">' + escapeHtml([w.region, w.price ? ('€' + w.price) : ''].filter(Boolean).join(' · ')) + '</div>' +
+                                '</div>' +
+                                (score ? '<span class="review-score-badge" style="font-size:14px; padding:5px 10px;">★ ' + escapeHtml(score) + '</span>' : '') +
+                            '</div>' +
+                            (w.verdict ? '<div style="font-size:13px; color:#E5E7EB; line-height:1.45; margin-bottom:10px;">' + escapeHtml(w.verdict) + '</div>' : '') +
+                            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                                '<a href="' + revUrl + '" target="_blank" rel="noopener" class="btn-secondary" style="padding:7px 10px; font-size:12px; text-decoration:none; background:#3A3F47; color:#FFF; border-color:#5A6270;">🌐 Recensioni</a>' +
+                                '<button type="button" class="btn-primary" style="flex:1; padding:7px 11px; font-size:12px;" data-action="scanner-list-add-cellar" data-idx="' + idx + '">➕ In cantina</button>' +
+                                '<button type="button" class="btn-secondary" style="padding:7px 10px; font-size:12px; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-list-add-fav" data-idx="' + idx + '">⭐ Preferiti</button>' +
+                            '</div>' +
+                        '</div>';
+                    }).join('');
+                }
+
+                if (usedModel) {
+                    html += '<div style="font-size:11px; color:#9CA3AF; text-align:center; margin-top:8px;">Analisi completata con ' + escapeHtml(MODEL_LABELS[usedModel] || usedModel) + '</div>';
+                }
+
+                resEl.innerHTML = html;
+                resEl.classList.remove('hidden');
+            }
+
+            function renderMultiQueueSheet() {
+                const prevWrap = document.getElementById('scanner-preview-wrap');
+                const fb = document.getElementById('scanner-feedback');
+                const resEl = document.getElementById('scanner-result');
+                if (prevWrap) prevWrap.classList.add('hidden');
+                if (fb) fb.classList.add('hidden');
+                if (!resEl) return;
+
+                openScannerResultsSheet('🍾 Scansione Multipla (' + scannerMultiQueue.length + ')');
+
+                if (scannerMultiQueue.length === 0) {
+                    resEl.innerHTML = '<div style="text-align:center; padding:32px 16px; color:#D1D5DB;">Nessuna bottiglia in coda. Torna alla fotocamera e scatta più etichette in sequenza.</div>';
+                    resEl.classList.remove('hidden');
+                    return;
+                }
+
+                let html = '<div style="display:flex; gap:8px; margin-bottom:14px;">' +
+                    '<button type="button" class="btn-primary" style="flex:1;" data-action="scanner-back-to-cam">📷 Continua a scattare</button>' +
+                    '<button type="button" class="btn-danger" data-action="scanner-clear-multi">🗑️ Svuota</button>' +
+                '</div>';
+
+                html += scannerMultiQueue.map(function (item, idx) {
+                    const thumbHtml = isValidDataUrl(item.thumb || item.photo)
+                        ? '<img src="' + (item.thumb || item.photo) + '" style="width:54px; height:74px; object-fit:cover; border-radius:10px; background:#FFF; flex-shrink:0;" alt="">'
+                        : '';
+                    if (item.status === 'loading') {
+                        return '<div class="cam-multi-item" style="display:flex; gap:12px; align-items:center;">' +
+                            thumbHtml +
+                            '<div><div style="font-size:14.5px; font-weight:800; color:#FFFFFF;"><span class="spinner" style="margin-right:6px;"></span>Analisi etichetta #' + (scannerMultiQueue.length - idx) + '...</div>' +
+                            '<div style="font-size:12px; color:#9CA3AF; margin-top:3px;">Puoi continuare a scattare altre bottiglie nel frattempo.</div></div>' +
+                        '</div>';
+                    }
+                    if (item.status === 'error') {
+                        return '<div class="cam-multi-item" style="display:flex; gap:12px; align-items:center; border-color:#991B1B;">' +
+                            thumbHtml +
+                            '<div style="flex:1;"><div style="font-size:14px; font-weight:800; color:#FCA5A5;">Errore lettura</div>' +
+                            '<div style="font-size:12px; color:#D1D5DB; margin-top:2px;">' + escapeHtml(item.error || 'Impossibile riconoscere') + '</div></div>' +
+                        '</div>';
+                    }
+                    const d = item.data || {};
+                    const score = (d.estimatedScore != null && !isNaN(Number(d.estimatedScore))) ? Number(d.estimatedScore).toFixed(1) : null;
+                    const q = [d.producer, d.name].filter(Boolean).join(' ').trim();
+                    const revUrl = buildOnlineReviewsUrl(q);
+                    return '<div class="cam-multi-item">' +
+                        '<div style="display:flex; gap:12px; align-items:flex-start; margin-bottom:10px;">' +
+                            thumbHtml +
+                            '<div style="flex:1; min-width:0;">' +
+                                '<div style="display:flex; justify-content:space-between; gap:6px; align-items:flex-start;">' +
+                                    '<div><div style="font-size:11.5px; color:#9CA3AF;">' + escapeHtml(d.producer || d.type || '') + '</div>' +
+                                    '<div style="font-size:16px; font-weight:800; color:#FFFFFF; line-height:1.2;">' + escapeHtml(d.name || 'Etichetta') + '</div>' +
+                                    '<div style="font-size:12px; color:#D1D5DB;">' + escapeHtml([d.vintage, d.region].filter(Boolean).join(' · ')) + '</div></div>' +
+                                    (score ? '<span class="review-score-badge" style="font-size:13px; padding:4px 9px;">★ ' + escapeHtml(score) + '</span>' : '') +
+                                '</div>' +
+                                (d.reviewSummary ? '<div style="font-size:12.5px; color:#E5E7EB; margin-top:6px; line-height:1.4;">' + escapeHtml(d.reviewSummary) + '</div>' : '') +
+                            '</div>' +
+                        '</div>' +
+                        '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+                            '<a href="' + revUrl + '" target="_blank" rel="noopener" class="btn-secondary" style="padding:7px 10px; font-size:12px; text-decoration:none; background:#3A3F47; color:#FFF; border-color:#5A6270;">🌐 Recensioni</a>' +
+                            '<button type="button" class="btn-primary" style="flex:1; padding:7px 11px; font-size:12px;" data-action="scanner-multi-add-cellar" data-idx="' + idx + '">➕ In cantina</button>' +
+                            '<button type="button" class="btn-secondary" style="padding:7px 10px; font-size:12px; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-multi-add-fav" data-idx="' + idx + '">⭐ Preferiti</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+
+                resEl.innerHTML = html;
+                resEl.classList.remove('hidden');
+            }
+
+            async function analyzeScannerImage(processed, modeOverride) {
+                const activeMode = modeOverride || scannerMode || 'etichetta';
+
+                if (activeMode === 'multipla') {
+                    const queueItem = {
+                        id: 'mq_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                        photo: processed.full,
+                        thumb: processed.thumb || processed.full,
+                        status: 'loading',
+                        data: null,
+                        error: '',
+                        usedModel: ''
+                    };
+                    scannerMultiQueue.unshift(queueItem);
+                    updateScannerThumbBadge();
+                    showToast('Scatto #' + scannerMultiQueue.length + ' in analisi...', 'success');
+
+                    const promptMulti = 'Sei un sommelier esperto. Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica. ' +
+                        'Rispondi SOLO con JSON valido in italiano: ' +
+                        '{"name":"","producer":"","vintage":' + (CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,' +
+                        '"estimatedScore":4.0,"reviewSummary":"2 frasi sintetiche su stile, punteggio medio tipico e rapporto qualità/prezzo",' +
+                        '"startYear":2025,"peakYear":2028,"endYear":2032,"notes":"","pairings":"","techSheet":{"affinamento":"","temperatura":"","gradazione":"","decantazione":"","calice":"","vinificazione":"","caratteristiche":""},"profile":{"body":65,"tannin":55,"dryness":15,"acidity":60,"bubbles":0}}.';
+
+                    try {
+                        const res = await fetchGeminiWithFallback({
+                            model: getSelectedModel(),
+                            prompt: promptMulti,
+                            photoDataUrl: processed.full
+                        });
+                        queueItem.data = res.data || {};
+                        queueItem.usedModel = res.usedModel || '';
+                        queueItem.status = 'done';
+                        const cleanLabelPhoto = await extractCleanBottleLabelFromImage(processed.full || processed.thumb || '');
+                        const scannedEntry = Object.assign({}, queueItem.data, {
+                            id: 'scan_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+                            scannedAt: Date.now(),
+                            photo: processed.thumb || processed.full || '',
+                            labelPhoto: cleanLabelPhoto || processed.thumb || processed.full || ''
+                        });
+                        scannedWines.unshift(scannedEntry);
+                        saveScannedWines();
+                        renderRack3D();
+                    } catch (err) {
+                        queueItem.status = 'error';
+                        queueItem.error = err.message === 'NO_API_KEY' ? 'Chiave API Gemini mancante nelle Impostazioni.' : err.message;
+                    }
+                    updateScannerThumbBadge();
+                    const sheet = document.getElementById('scanner-results-sheet');
+                    if (sheet && !sheet.classList.contains('hidden')) renderMultiQueueSheet();
+                    return;
+                }
+
+                // Modalità Etichetta, Elenco o Scaffale -> apri foglio risultati full-screen
                 const fb = document.getElementById('scanner-feedback');
                 const resEl = document.getElementById('scanner-result');
                 const img = document.getElementById('scanner-photo-preview');
-                const ph = document.getElementById('scanner-placeholder');
+                const prevWrap = document.getElementById('scanner-preview-wrap');
+
+                openScannerResultsSheet(SCANNER_MODE_TITLES[activeMode]);
+
+                lastScannedPhoto = processed.full;
+                lastScannedThumb = processed.thumb || processed.full;
+                if (img) { img.src = processed.full; img.classList.remove('hidden'); }
+                if (prevWrap) prevWrap.classList.remove('hidden');
+                if (resEl) { resEl.innerHTML = ''; resEl.classList.add('hidden'); }
 
                 fb.className = 'gemini-feedback info';
-                fb.innerHTML = '<span class="spinner dark"></span> Lettura etichetta e ricerca punteggio in corso...';
+                fb.innerHTML = '<span class="spinner dark"></span> ' + (
+                    activeMode === 'elenco'
+                        ? 'Lettura carta dei vini e selezione delle migliori etichette...'
+                        : (activeMode === 'scaffale' ? 'Analisi bottiglie sullo scaffale e confronto qualità/prezzo...' : 'Lettura etichetta e ricerca punteggio in corso...')
+                );
                 fb.classList.remove('hidden');
-                resEl.classList.add('hidden');
 
                 try {
-                    const processed = await processImageFile(file);
-                    lastScannedPhoto = processed.full;
-                    lastScannedThumb = processed.thumb;
-                    img.src = processed.full;
-                    img.classList.remove('hidden');
-                    ph.classList.add('hidden');
+                    if (activeMode === 'elenco' || activeMode === 'scaffale') {
+                        const tasteTxt = 'Profilo gusto utente (0-100): Corpo ' + tasteProfile.corpo + ', Tannino ' + tasteProfile.tannino + ', Secchezza ' + tasteProfile.secchezza + ', Acidità ' + tasteProfile.acidita + ', Bollicine ' + tasteProfile.bollicine + '.';
+                        const promptCol = activeMode === 'elenco'
+                            ? ('Sei un sommelier AIS esperto. Analizza questa foto di una CARTA DEI VINI al ristorante. ' + tasteTxt + ' Estrai fino a 8 vini principali leggibili, valutali per qualità/prezzo e affinità col profilo dell\'utente, e indica le scelte migliori. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi dirette sui migliori vini da ordinare da questa lista","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":30,"estimatedScore":4.1,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Qualità/Prezzo | 👍 In linea col gusto","verdict":"1-2 frasi concrete sul perché sceglierlo o evitarlo"}]}.')
+                            : ('Sei un sommelier AIS esperto. Analizza questa foto di uno SCAFFALE DI VINI (enoteca o supermercato). ' + tasteTxt + ' Riconosci fino a 8 bottiglie chiaramente leggibili, stima punteggio e rapporto qualità/prezzo, segnalando le migliori da mettere nel carrello. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi dirette sulle migliori bottiglie presenti su questo scaffale","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":18,"estimatedScore":4.0,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Ottimo affare | 👍 Consigliato","verdict":"1-2 frasi concrete su stile e rapporto qualità/prezzo"}]}.');
 
+                        const resCol = await fetchGeminiWithFallback({
+                            model: getSelectedModel(),
+                            prompt: promptCol,
+                            photoDataUrl: processed.full,
+                            onFallback: function (f, n) {
+                                fb.className = 'gemini-feedback info';
+                                fb.textContent = '⏳ Provo automaticamente ' + (MODEL_LABELS[n] || n) + '...';
+                            }
+                        });
+                        const dataCol = resCol.data || {};
+                        fb.className = 'gemini-feedback success';
+                        fb.textContent = '✓ Analisi completata (' + (Array.isArray(dataCol.wines) ? dataCol.wines.length : 0) + ' vini rilevati).';
+                        renderScannerCollectionResult(activeMode, dataCol, resCol.usedModel);
+                        updateScannerThumbBadge();
+                        return;
+                    }
+
+                    // Modalità Etichetta singola
                     const prompt = 'Sei un sommelier esperto. Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica. ' +
                         'Rispondi SOLO con JSON valido in italiano: ' +
                         '{"name":"","producer":"","vintage":' + (CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,' +
@@ -5788,34 +6716,92 @@
                     scannedWines.unshift(scannedEntry);
                     saveScannedWines();
                     renderRack3D();
+                    updateScannerThumbBadge();
+
                     const qText = [lastScannedData.producer, lastScannedData.name, lastScannedData.vintage].filter(Boolean).join(' ').trim();
                     const manualInp = document.getElementById('scanner-manual-query');
                     if (manualInp && qText) manualInp.value = qText;
 
                     fb.className = 'gemini-feedback success';
-                    fb.textContent = '✓ Etichetta riconosciuta! Tocca il pulsante qui sotto per consultare recensioni e prezzi online.';
+                    fb.textContent = '✓ Etichetta riconosciuta! Consulta recensioni, prezzi o salvala in cantina.';
                     renderScannerResult(lastScannedData, res.usedModel);
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
                     if (err.message === 'NO_API_KEY') {
                         fb.innerHTML = 'Chiave API Gemini mancante per leggere la foto. <button type="button" data-action="open-settings" class="btn-secondary" style="margin-top:8px; width:100%;">Apri Impostazioni</button>';
                     } else {
-                        fb.textContent = 'Errore lettura etichetta: ' + err.message;
+                        fb.textContent = 'Errore lettura immagine: ' + err.message;
                     }
+                }
+            }
+
+            async function captureLiveScannerFrame() {
+                const video = document.getElementById('scanner-video');
+                const shutterBtn = document.getElementById('scanner-shutter-btn');
+                if (!video || !scannerStream || !video.videoWidth || !video.videoHeight) {
+                    showToast('Fotocamera non pronta: usa Galleria in basso a sinistra o premi Riprova.', 'error');
+                    return;
+                }
+                if (shutterBtn) shutterBtn.disabled = true;
+                const fx = document.getElementById('scanner-flash-fx');
+                if (fx) {
+                    fx.classList.add('active');
+                    setTimeout(function () { fx.classList.remove('active'); }, 150);
+                }
+                if (navigator.vibrate) { try { navigator.vibrate(20); } catch (e) {} }
+
+                try {
+                    const vw = video.videoWidth;
+                    const vh = video.videoHeight;
+                    const maxDim = (scannerMode === 'elenco' || scannerMode === 'scaffale') ? 1280 : 840;
+                    let w = vw, h = vh;
+                    if (w > maxDim || h > maxDim) {
+                        if (w >= h) { h = Math.max(1, Math.round(h * (maxDim / w))); w = maxDim; }
+                        else { w = Math.max(1, Math.round(w * (maxDim / h))); h = maxDim; }
+                    }
+                    const c = document.createElement('canvas');
+                    c.width = w;
+                    c.height = h;
+                    c.getContext('2d').drawImage(video, 0, 0, w, h);
+                    const full = c.toDataURL('image/jpeg', 0.84);
+
+                    const tc = document.createElement('canvas');
+                    const tScale = Math.min(1, 300 / Math.max(w, h));
+                    tc.width = Math.max(1, Math.round(w * tScale));
+                    tc.height = Math.max(1, Math.round(h * tScale));
+                    tc.getContext('2d').drawImage(c, 0, 0, tc.width, tc.height);
+                    const thumb = tc.toDataURL('image/jpeg', 0.72);
+
+                    await analyzeScannerImage({ full: full, thumb: thumb }, scannerMode);
+                } catch (err) {
+                    showToast('Errore acquisizione foto: ' + (err && err.message ? err.message : err), 'error');
+                } finally {
+                    if (shutterBtn) shutterBtn.disabled = false;
+                }
+            }
+
+            async function handleScannerPhoto(e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                try {
+                    const processed = await processImageFile(file);
+                    await analyzeScannerImage(processed, scannerMode);
+                } catch (err) {
+                    showToast('Formato immagine non supportato.', 'error');
                 } finally {
                     e.target.value = '';
                 }
             }
 
-            async function transferScannedToForm(targetStatus) {
-                const d = lastScannedData || {};
+            async function transferScannedToForm(targetStatus, customData, customPhoto, customThumb) {
+                const d = customData || lastScannedData || {};
                 const p = d.profile || {};
-                const photoCopy = lastScannedPhoto;
-                const thumbCopy = lastScannedThumb;
+                const photoCopy = customPhoto !== undefined ? customPhoto : lastScannedPhoto;
+                const thumbCopy = customThumb !== undefined ? customThumb : lastScannedThumb;
                 const cleanLabel = isValidDataUrl(photoCopy)
                     ? await extractCleanBottleLabelFromImage(photoCopy)
                     : (isValidDataUrl(thumbCopy) ? thumbCopy : '');
-                document.getElementById('scanner-modal').classList.add('hidden');
+                closeScannerModal();
                 openFormModal(null);
                 if (targetStatus) {
                     const stEl = document.getElementById('wine-status');
@@ -5833,7 +6819,7 @@
                 if (d.peakYear) document.getElementById('wine-peak').value = d.peakYear;
                 if (d.endYear) document.getElementById('wine-end').value = d.endYear;
                 if (d.pairings) document.getElementById('wine-pairings').value = d.pairings;
-                if (d.notes) document.getElementById('wine-notes').value = d.notes;
+                if (d.notes || d.verdict || d.reviewSummary) document.getElementById('wine-notes').value = d.notes || d.verdict || d.reviewSummary || '';
                 if (p.body != null) document.getElementById('wine-corpo').value = clamp(p.body, 0, 100, 65);
                 if (p.tannin != null) document.getElementById('wine-tannino').value = clamp(p.tannin, 0, 100, 55);
                 if (p.dryness != null) document.getElementById('wine-secchezza').value = clamp(p.dryness, 0, 100, 15);
@@ -6285,6 +7271,179 @@
                 });
             }
 
+            let navTabHistory = [];
+            let isApplyingPopstate = false;
+
+            function pushHistoryStep(tag) {
+                if (isApplyingPopstate) return;
+                try {
+                    history.pushState({ ew: tag || 'step', ts: Date.now() }, '');
+                } catch (e) {}
+            }
+
+            function recordCurrentTabSnapshot() {
+                const snap = { tab: activeTab, wineSubtab: activeWineSubtab, statSubtab: activeStatSubtab };
+                const top = navTabHistory[navTabHistory.length - 1];
+                if (!top || top.tab !== snap.tab || top.wineSubtab !== snap.wineSubtab || top.statSubtab !== snap.statSubtab) {
+                    navTabHistory.push(snap);
+                    if (navTabHistory.length > 40) navTabHistory.shift();
+                    return true;
+                }
+                return false;
+            }
+
+            function handleBackNavigation() {
+                const isVis = function (id) {
+                    const el = document.getElementById(id);
+                    return Boolean(el && !el.classList.contains('hidden'));
+                };
+
+                if (isVis('confirm-modal')) { closeConfirmModal(); return true; }
+                if (isVis('admin-pin-modal')) { closeAdminPinModal(); return true; }
+                if (isVis('privacy-modal')) { document.getElementById('privacy-modal').classList.add('hidden'); return true; }
+                if (isVis('settings-modal')) { closeSettingsModal(); return true; }
+                if (isVis('lightbox-modal')) { document.getElementById('lightbox-modal').classList.add('hidden'); return true; }
+                if (isVis('chef-fullscreen-modal')) { document.getElementById('chef-fullscreen-modal').classList.add('hidden'); return true; }
+                if (isVis('stappati-delete-modal')) { pendingStappatiDeleteId = null; document.getElementById('stappati-delete-modal').classList.add('hidden'); return true; }
+                if (isVis('remove-wine-modal')) {
+                    if (isVis('remove-step-rating')) {
+                        document.getElementById('remove-step-rating').classList.add('hidden');
+                        document.getElementById('remove-rating-footer').classList.add('hidden');
+                        document.getElementById('remove-step-choice').classList.remove('hidden');
+                        return true;
+                    }
+                    closeRemoveWineModal();
+                    return true;
+                }
+                if (isVis('scanner-modal')) {
+                    if (isVis('scanner-results-sheet')) {
+                        closeScannerResultsSheet();
+                        return true;
+                    }
+                    closeScannerModal();
+                    return true;
+                }
+                if (isVis('notes-modal')) {
+                    if (isVis('note-editor-card')) {
+                        closeNoteEditor();
+                        return true;
+                    }
+                    closeNotesModal();
+                    return true;
+                }
+                if (isVis('sommelier-modal')) { document.getElementById('sommelier-modal').classList.add('hidden'); return true; }
+                if (isVis('pantry-modal')) { document.getElementById('pantry-modal').classList.add('hidden'); return true; }
+                if (isVis('picker-modal')) { document.getElementById('picker-modal').classList.add('hidden'); return true; }
+                if (isVis('taste-modal')) {
+                    const pBox = document.getElementById('profile-sommelier-box');
+                    if (pBox && pBox.classList.contains('fullscreen-chat')) {
+                        setProfileChatFullscreen(false);
+                        return true;
+                    }
+                    document.getElementById('taste-modal').classList.add('hidden');
+                    return true;
+                }
+                if (isVis('form-modal')) { closeFormModal(); return true; }
+                if (isVis('detail-modal')) { closeDetailModal(); return true; }
+                if (isVis('welcome-modal')) { document.getElementById('welcome-modal').classList.add('hidden'); return true; }
+
+                // Nessuna pagina modale aperta: torna alla scheda precedente nello storico
+                if (navTabHistory.length > 1) {
+                    navTabHistory.pop();
+                    const prev = navTabHistory[navTabHistory.length - 1];
+                    activeTab = prev.tab;
+                    activeWineSubtab = prev.wineSubtab || 'cellar';
+                    activeStatSubtab = prev.statSubtab || 'composizione';
+                    saveNavState();
+                    ['home', 'vini', 'cantina3d', 'statistiche', 'cibo'].forEach(function (t) {
+                        const sec = document.getElementById('tab-' + t);
+                        if (sec) sec.classList.toggle('hidden', t !== activeTab);
+                    });
+                    syncBottomNavActive();
+                    window.scrollTo(0, 0);
+                    renderAll();
+                    return true;
+                }
+
+                if (activeTab !== 'home') {
+                    navTabHistory = [{ tab: 'home', wineSubtab: activeWineSubtab, statSubtab: activeStatSubtab }];
+                    activeTab = 'home';
+                    saveNavState();
+                    ['home', 'vini', 'cantina3d', 'statistiche', 'cibo'].forEach(function (t) {
+                        const sec = document.getElementById('tab-' + t);
+                        if (sec) sec.classList.toggle('hidden', t !== activeTab);
+                    });
+                    syncBottomNavActive();
+                    window.scrollTo(0, 0);
+                    renderAll();
+                    return true;
+                }
+
+                return false;
+            }
+
+            function initBackNavigationGuard() {
+                try {
+                    history.replaceState({ ew: 'root', depth: 0 }, '');
+                    history.pushState({ ew: 'guard', depth: 1 }, '');
+                } catch (e) {}
+
+                // Intercetta automaticamente l'apertura di qualsiasi modale o sottopagina per registrare lo step Indietro
+                const watchedIds = [
+                    'form-modal', 'detail-modal', 'settings-modal', 'taste-modal', 'picker-modal',
+                    'pantry-modal', 'notes-modal', 'scanner-modal', 'scanner-results-sheet',
+                    'privacy-modal', 'welcome-modal', 'remove-wine-modal', 'remove-step-rating',
+                    'stappati-delete-modal', 'confirm-modal', 'lightbox-modal',
+                    'chef-fullscreen-modal', 'sommelier-modal', 'admin-pin-modal', 'note-editor-card'
+                ];
+                if (typeof MutationObserver === 'function') {
+                    const prevHiddenMap = Object.create(null);
+                    const obs = new MutationObserver(function (mutations) {
+                        mutations.forEach(function (m) {
+                            const el = m.target;
+                            if (!el || !el.id) return;
+                            const nowHidden = el.classList.contains('hidden');
+                            const wasHidden = prevHiddenMap[el.id] !== undefined ? prevHiddenMap[el.id] : true;
+                            prevHiddenMap[el.id] = nowHidden;
+                            if (wasHidden && !nowHidden && !isApplyingPopstate) {
+                                pushHistoryStep('open:' + el.id);
+                            }
+                        });
+                    });
+                    watchedIds.forEach(function (id) {
+                        const el = document.getElementById(id);
+                        if (!el) return;
+                        prevHiddenMap[id] = el.classList.contains('hidden');
+                        obs.observe(el, { attributes: true, attributeFilter: ['class'] });
+                    });
+                }
+
+                window.addEventListener('popstate', function () {
+                    isApplyingPopstate = true;
+                    try {
+                        const handled = handleBackNavigation();
+                        if (!handled || !history.state || history.state.ew === 'root') {
+                            try { history.pushState({ ew: 'guard', ts: Date.now() }, ''); } catch (e) {}
+                        }
+                    } finally {
+                        setTimeout(function () { isApplyingPopstate = false; }, 0);
+                    }
+                });
+
+                // Supporto tasto Indietro nativo su APK (Cordova / Capacitor WebView)
+                document.addEventListener('backbutton', function (e) {
+                    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                    isApplyingPopstate = true;
+                    try {
+                        handleBackNavigation();
+                    } finally {
+                        setTimeout(function () { isApplyingPopstate = false; }, 0);
+                    }
+                }, false);
+
+                window.addEventListener('pagehide', stopScannerCamera);
+            }
+
             function switchTab(tabName, skipScroll) {
                 const validTabs = ['home', 'vini', 'preferiti', 'cantina3d', 'statistiche', 'cibo'];
                 const requested = validTabs.indexOf(tabName) !== -1 ? tabName : 'home';
@@ -6296,6 +7455,10 @@
                     if (requested === 'vini' && activeWineSubtab === 'wishlist') {
                         activeWineSubtab = 'cellar';
                     }
+                }
+                const changed = recordCurrentTabSnapshot();
+                if (changed && navTabHistory.length > 1) {
+                    pushHistoryStep('tab:' + activeTab);
                 }
                 saveNavState();
                 ['home', 'vini', 'cantina3d', 'statistiche', 'cibo'].forEach(function (t) {
@@ -7037,13 +8200,16 @@
                     if (navBtn) { switchTab(navBtn.getAttribute('data-tab')); return; }
 
                     const wineSub = e.target.closest('[data-wine-subtab]');
-                    if (wineSub) { activeWineSubtab = wineSub.getAttribute('data-wine-subtab'); saveNavState(); syncBottomNavActive(); renderVini(); return; }
+                    if (wineSub) { activeWineSubtab = wineSub.getAttribute('data-wine-subtab'); if (recordCurrentTabSnapshot()) pushHistoryStep('winesub:' + activeWineSubtab); saveNavState(); syncBottomNavActive(); renderVini(); return; }
 
                     const statSub = e.target.closest('[data-stat-subtab]');
-                    if (statSub) { activeStatSubtab = statSub.getAttribute('data-stat-subtab'); saveNavState(); renderStats(); return; }
+                    if (statSub) { activeStatSubtab = statSub.getAttribute('data-stat-subtab'); if (recordCurrentTabSnapshot()) pushHistoryStep('statsub:' + activeStatSubtab); saveNavState(); renderStats(); return; }
 
                     const sommModeBtn = e.target.closest('[data-sommelier-mode]');
                     if (sommModeBtn) { setSommelierMode(sommModeBtn.getAttribute('data-sommelier-mode')); return; }
+
+                    const scanModeBtn = e.target.closest('[data-scan-mode]');
+                    if (scanModeBtn) { setScannerMode(scanModeBtn.getAttribute('data-scan-mode')); return; }
 
                     const filterBtn = e.target.closest('.pill-btn[data-filter]');
                     if (filterBtn) { activeFilter = filterBtn.getAttribute('data-filter'); renderVini(); return; }
@@ -7061,12 +8227,12 @@
                         else if (which === 'detail') closeDetailModal();
                         else if (which === 'settings') closeSettingsModal();
                         else if (which === 'admin-pin') closeAdminPinModal();
-                        else if (which === 'taste') document.getElementById('taste-modal').classList.add('hidden');
+                        else if (which === 'taste') { setProfileChatFullscreen(false); document.getElementById('taste-modal').classList.add('hidden'); }
                         else if (which === 'picker') document.getElementById('picker-modal').classList.add('hidden');
                         else if (which === 'confirm') closeConfirmModal();
                         else if (which === 'sommelier') document.getElementById('sommelier-modal').classList.add('hidden');
                         else if (which === 'lightbox') document.getElementById('lightbox-modal').classList.add('hidden');
-                        else if (which === 'scanner') document.getElementById('scanner-modal').classList.add('hidden');
+                        else if (which === 'scanner') closeScannerModal();
                         else if (which === 'privacy') document.getElementById('privacy-modal').classList.add('hidden');
                         else if (which === 'pantry') document.getElementById('pantry-modal').classList.add('hidden');
                         else if (which === 'notes') closeNotesModal();
@@ -7202,8 +8368,34 @@
                         }
                         if (action === 'open-add') { openFormModal(null); return; }
                         if (action === 'open-scanner') { openScannerModal(); return; }
+                        if (action === 'scanner-back-to-cam') { closeScannerResultsSheet(); return; }
+                        if (action === 'scanner-clear-multi') { scannerMultiQueue = []; updateScannerThumbBadge(); renderMultiQueueSheet(); return; }
                         if (action === 'scanner-add-to-cellar') { transferScannedToForm('cellar'); return; }
                         if (action === 'scanner-add-to-favorites') { transferScannedToForm('wishlist'); return; }
+                        if (action === 'scanner-list-add-cellar' || action === 'scanner-list-add-fav') {
+                            const idx = Number(actionEl.getAttribute('data-idx'));
+                            if (scannerListItems[idx]) {
+                                transferScannedToForm(action === 'scanner-list-add-fav' ? 'wishlist' : 'cellar', scannerListItems[idx], '', '');
+                            }
+                            return;
+                        }
+                        if (action === 'scanner-multi-add-cellar' || action === 'scanner-multi-add-fav') {
+                            const idx = Number(actionEl.getAttribute('data-idx'));
+                            const item = scannerMultiQueue[idx];
+                            if (item && item.data) {
+                                transferScannedToForm(action === 'scanner-multi-add-fav' ? 'wishlist' : 'cellar', item.data, item.photo, item.thumb);
+                            }
+                            return;
+                        }
+                        if (action === 'profile-chat-toggle-fs') {
+                            const box = document.getElementById('profile-sommelier-box');
+                            setProfileChatFullscreen(!(box && box.classList.contains('fullscreen-chat')));
+                            return;
+                        }
+                        if (action === 'profile-chat-exit-fs') {
+                            setProfileChatFullscreen(false);
+                            return;
+                        }
                         if (action === 'search-reviews-wine') {
                             const w = wines.find(function (x) { return String(x.id) === String(id); });
                             if (w) {
@@ -7885,7 +9077,35 @@
                 }
             });
 
-            safeOn('profile-sommelier-send-btn', 'click', function () { sendProfileSommelierMessage(null); });
+            function setProfileChatFullscreen(enable) {
+                const box = document.getElementById('profile-sommelier-box');
+                const backBtn = document.getElementById('profile-sommelier-back-btn');
+                const fsBtn = document.getElementById('profile-sommelier-fs-btn');
+                if (!box) return;
+                const on = Boolean(enable);
+                box.classList.toggle('fullscreen-chat', on);
+                if (backBtn) backBtn.classList.toggle('hidden', !on);
+                if (fsBtn) fsBtn.textContent = on ? '⤡ Riduci' : '⤢ Schermo intero';
+                if (on) {
+                    pushHistoryStep('profile-chat-fs');
+                    const log = document.getElementById('profile-sommelier-log');
+                    if (log) setTimeout(function () { log.scrollTop = log.scrollHeight; }, 30);
+                }
+            }
+
+            safeOn('profile-sommelier-input', 'focus', function () {
+                const box = document.getElementById('profile-sommelier-box');
+                if (box && !box.classList.contains('fullscreen-chat')) {
+                    setProfileChatFullscreen(true);
+                }
+            });
+            safeOn('profile-sommelier-send-btn', 'click', function () {
+                const box = document.getElementById('profile-sommelier-box');
+                if (box && !box.classList.contains('fullscreen-chat')) {
+                    setProfileChatFullscreen(true);
+                }
+                sendProfileSommelierMessage(null);
+            });
             safeOn('profile-sommelier-input', 'keydown', function (e) {
                 if (e.key === 'Enter') { e.preventDefault(); sendProfileSommelierMessage(null); }
             });
@@ -7974,11 +9194,26 @@
                     eb.textContent = 'Formato immagine non supportato.'; eb.classList.remove('hidden');
                 } finally { e.target.value = ''; }
             }
-            safeOn('scanner-camera-input', 'change', handleScannerPhoto);
+            safeOn('scanner-shutter-btn', 'click', captureLiveScannerFrame);
+            safeOn('scanner-flash-btn', 'click', toggleScannerFlash);
+            safeOn('scanner-retry-cam-btn', 'click', startScannerCamera);
+            safeOn('scanner-thumb-btn', 'click', function () {
+                if (scannerMultiQueue.length > 0) {
+                    renderMultiQueueSheet();
+                } else if (lastScannedData) {
+                    openScannerResultsSheet(SCANNER_MODE_TITLES[scannerMode]);
+                    renderScannerResult(lastScannedData, '');
+                } else if (scannedWines.length > 0) {
+                    closeScannerModal();
+                    switchTab('cantina3d');
+                } else {
+                    showToast('Scatta una foto o scegli dalla Galleria per iniziare.');
+                }
+            });
             safeOn('scanner-gallery-input', 'change', handleScannerPhoto);
             safeOn('scanner-manual-btn', 'click', function () {
                 const q = (document.getElementById('scanner-manual-query').value || '').trim();
-                if (!q) { showToast('Scrivi il nome di un vino o fotografa l\'etichetta.', 'error'); return; }
+                if (!q) { showToast('Scrivi il nome di un vino o scatta una foto.', 'error'); return; }
                 window.open(buildOnlineReviewsUrl(q), '_blank', 'noopener');
             });
             safeOn('scanner-manual-query', 'keydown', function (e) {
@@ -8316,6 +9551,13 @@
             document.addEventListener('visibilitychange', function () {
                 if (document.visibilityState === 'visible') {
                     syncAppLockUI();
+                    const sc = document.getElementById('scanner-modal');
+                    const sh = document.getElementById('scanner-results-sheet');
+                    if (sc && !sc.classList.contains('hidden') && sh && sh.classList.contains('hidden') && !scannerStream) {
+                        startScannerCamera();
+                    }
+                } else {
+                    stopScannerCamera();
                 }
             });
 
@@ -8612,6 +9854,7 @@
             syncTasteUI();
             syncSettingsUI();
             syncAppLockUI();
+            initBackNavigationGuard();
             switchTab(activeTab, true);
             loadPhotosInBackground();
             try {
