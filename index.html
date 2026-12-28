@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.48 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.49 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.48 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.49 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3201,6 +3201,117 @@
         .cam-multi-item.top-pick {
             border-color: #F0C667;
             box-shadow: 0 6px 18px rgba(240, 198, 103, 0.16);
+        }
+
+
+        /* =====================================================================
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.49)
+           ===================================================================== */
+        .persona-page-tabs {
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .persona-page-tabs::-webkit-scrollbar { display: none; }
+        .persona-page-tab {
+            border: 1px solid var(--border-strong);
+            background: var(--bg-soft-2);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+        .persona-page-tab.active {
+            background: #1F2329;
+            border-color: #1F2329;
+            color: #F6D8B8;
+        }
+        .persona-page-tab .dot-custom {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #C58855;
+            display: inline-block;
+        }
+        .persona-editor-box {
+            background: var(--caramel-soft);
+            border: 1px solid var(--caramel-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+        .persona-summary-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .persona-summary-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: var(--bg-soft-2);
+            cursor: pointer;
+            font-size: 12px;
+        }
+        .persona-summary-row.active-row {
+            border-color: var(--caramel);
+            background: #FFFDF9;
+        }
+        .persona-summary-row strong {
+            font-size: 12.5px;
+            color: var(--text-primary);
+        }
+        .persona-summary-meta {
+            color: var(--text-secondary);
+            font-weight: 600;
+            font-size: 11.5px;
+            margin-top: 2px;
+        }
+        .persona-badge-tag {
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 3px 8px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
+        .persona-badge-tag.global {
+            background: #E5E7EB;
+            color: #374151;
+        }
+        .persona-badge-tag.custom {
+            background: #722F37;
+            color: #FFFFFF;
+        }
+        .persona-active-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            background: var(--bg-soft-2);
+            border: 1px solid var(--border-strong);
+            color: var(--text-secondary);
+            font-size: 11.5px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            max-width: 100%;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
     </style>
@@ -3660,6 +3771,101 @@
                     <button type="button" id="save-settings-btn" class="btn-primary" style="width:100%;">Salva Impostazioni</button>
                 </div>
 
+                <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                        <strong style="font-size:15px;">🎭 Personalità Sommelier AI</strong>
+                        <span class="phase-pill" style="font-size:11px; padding:3px 9px;">Per pagina</span>
+                    </div>
+                    <div class="form-helper" style="margin-top:0; margin-bottom:12px;">Scegli grado di sommelier, professionalità e simpatia predefiniti oppure personalizza ogni pagina dell'app.</div>
+
+                    <div style="background:var(--bg-soft-2); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                            <strong style="font-size:13.5px;">🌐 Predefinito globale</strong>
+                            <button type="button" id="persona-apply-all-btn" class="btn-secondary" style="padding:5px 9px; font-size:11.5px;">Applica a tutte</button>
+                        </div>
+                        <div class="form-group" style="margin-bottom:8px;">
+                            <label class="form-label" for="persona-global-level" style="font-size:12px;">Grado di Sommelier</label>
+                            <select id="persona-global-level" class="form-select" style="padding:8px 10px; font-size:13.5px;">
+                                <option value="semplice">🍇 Semplice (chiaro, zero tecnicismi)</option>
+                                <option value="appassionato">🍷 Appassionato (equilibrato e pratico)</option>
+                                <option value="ais" selected>🏅 Sommelier AIS (tecnico e preciso)</option>
+                                <option value="maestro">🎓 Maestro / Esperto (terroir e vinificazione)</option>
+                            </select>
+                        </div>
+                        <div class="form-grid" style="gap:8px;">
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label" for="persona-global-prof" style="font-size:12px;">Professionalità</label>
+                                <select id="persona-global-prof" class="form-select" style="padding:8px 10px; font-size:13px;">
+                                    <option value="schietto" selected>⚖️ Schietto / Critico</option>
+                                    <option value="diretto">🎯 Diretto</option>
+                                    <option value="accondiscendente">🤝 Accondiscendente</option>
+                                    <option value="formale">🎩 Formale da sala</option>
+                                </select>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0;">
+                                <label class="form-label" for="persona-global-symp" style="font-size:12px;">Simpatia</label>
+                                <select id="persona-global-symp" class="form-select" style="padding:8px 10px; font-size:13px;">
+                                    <option value="serio">🧊 Serio / Asciutto</option>
+                                    <option value="cordiale" selected>🙂 Cordiale</option>
+                                    <option value="simpatico">😄 Simpatico</option>
+                                    <option value="scherzoso">😜 Scherzoso / Ironico</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="font-size:12.5px; font-weight:800; color:var(--text-primary); margin-bottom:7px;">📱 Grado per singola pagina</div>
+                    <div class="persona-page-tabs" id="persona-page-tabs"></div>
+
+                    <div class="persona-editor-box" id="persona-page-editor">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                            <div>
+                                <strong id="persona-page-title" style="font-size:14px;">💬 Chat Sommelier AI</strong>
+                                <div id="persona-page-desc" style="font-size:11.5px; color:var(--text-secondary);">Pulsante Sommelier AI</div>
+                            </div>
+                        </div>
+                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:10px;">
+                            <input type="checkbox" id="persona-page-custom-toggle" style="width:17px; height:17px; accent-color:var(--caramel);">
+                            <span>Usa grado personalizzato per questa pagina</span>
+                        </label>
+                        <div id="persona-page-fields">
+                            <div class="form-group" style="margin-bottom:8px;">
+                                <label class="form-label" for="persona-page-level" style="font-size:12px;">Grado di Sommelier</label>
+                                <select id="persona-page-level" class="form-select" style="padding:8px 10px; font-size:13.5px;">
+                                    <option value="semplice">🍇 Semplice (chiaro, zero tecnicismi)</option>
+                                    <option value="appassionato">🍷 Appassionato (equilibrato e pratico)</option>
+                                    <option value="ais">🏅 Sommelier AIS (tecnico e preciso)</option>
+                                    <option value="maestro">🎓 Maestro / Esperto (terroir e vinificazione)</option>
+                                </select>
+                            </div>
+                            <div class="form-grid" style="gap:8px;">
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="persona-page-prof" style="font-size:12px;">Professionalità</label>
+                                    <select id="persona-page-prof" class="form-select" style="padding:8px 10px; font-size:13px;">
+                                        <option value="schietto">⚖️ Schietto / Critico</option>
+                                        <option value="diretto">🎯 Diretto</option>
+                                        <option value="accondiscendente">🤝 Accondiscendente</option>
+                                        <option value="formale">🎩 Formale da sala</option>
+                                    </select>
+                                </div>
+                                <div class="form-group" style="margin-bottom:0;">
+                                    <label class="form-label" for="persona-page-symp" style="font-size:12px;">Simpatia</label>
+                                    <select id="persona-page-symp" class="form-select" style="padding:8px 10px; font-size:13px;">
+                                        <option value="serio">🧊 Serio / Asciutto</option>
+                                        <option value="cordiale">🙂 Cordiale</option>
+                                        <option value="simpatico">😄 Simpatico</option>
+                                        <option value="scherzoso">😜 Scherzoso / Ironico</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="persona-page-inherit-note" class="form-helper hidden" style="margin-top:0;">Questa pagina segue il <strong>Predefinito globale</strong>. Attiva la spunta sopra per impostare un sommelier diverso solo qui.</div>
+                    </div>
+
+                    <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); margin-bottom:6px;">Riepilogo attivo per pagina</div>
+                    <div class="persona-summary-list" id="persona-summary-list"></div>
+                </div>
+
                 <div class="stat-card" style="box-shadow:none; margin-bottom:0;">
                     <strong style="font-size:15px; display:block; margin-bottom:12px;">Backup &amp; Gestione Dati</strong>
                     <div style="display:flex; flex-direction:column; gap:10px;">
@@ -3673,7 +3879,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.48 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.49 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -3721,6 +3927,7 @@
                         <div class="profile-sessions-label" id="profile-sommelier-sessions-label">Conversazioni</div>
                         <div class="profile-sessions-list" id="profile-sommelier-sessions"></div>
                     </div>
+                    <div id="profile-persona-badge" class="persona-active-pill"></div>
                     <div class="sommelier-chips" id="profile-sommelier-chips"></div>
                     <div class="profile-chat-log" id="profile-sommelier-log"></div>
                     <div style="display:flex; gap:8px;">
@@ -4169,6 +4376,7 @@
                 </div>
 
                 <div id="sommelier-panel-chat" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+                    <div id="sommelier-persona-badge" class="persona-active-pill" style="flex-shrink:0;"></div>
                     <div class="sommelier-chips" id="sommelier-chips" style="flex-shrink:0;"></div>
                     <div class="chat-log" id="sommelier-chat-log"></div>
 
@@ -4233,7 +4441,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.48 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.49 · © Enikast</div>
         </div>
     </div>
 
@@ -4286,7 +4494,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.48):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.49):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -4316,6 +4524,222 @@
             const KEY_PROFILE_CHATS = 'enikastwine_profile_sommelier_chats_v1';
             const KEY_APP_ACTIVE = 'enikastwine_app_active_v1';
             const KEY_CELLAR_NOTES = 'enikastwine_cellar_notes_v1';
+            const KEY_SOMMELIER_PERSONA = 'enikastwine_sommelier_persona_v1';
+
+            const SOMMELIER_PAGES = [
+                { key: 'chat', icon: '💬', label: 'Chat Sommelier', desc: 'Colloquio dal pulsante flottante Sommelier AI' },
+                { key: 'profilo', icon: '👤', label: 'Profilo & Gusto', desc: 'Analizza cantina e Dialoga con il Sommelier' },
+                { key: 'vini', icon: '🍷', label: 'I miei vini', desc: 'Scheda tecnica bottiglia e compilazione AI' },
+                { key: 'scansiona', icon: '📷', label: 'Scansiona', desc: 'Lente AI: Etichetta, Elenco, Multipla, Scaffale' },
+                { key: 'cibo', icon: '🍽️', label: 'Cibo & vino', desc: 'Abbinamenti piatti e Crea Piatto & Abbina' }
+            ];
+
+            const SOMMELIER_LEVEL_META = {
+                semplice: {
+                    short: '🍇 Semplice',
+                    prompt: 'Livello di competenza: Semplice e divulgativo. Spiega con parole chiare e immediate, evita gergo enologico difficile e concentra i consigli sugli aspetti pratici.'
+                },
+                appassionato: {
+                    short: '🍷 Appassionato',
+                    prompt: 'Livello di competenza: Appassionato esperto. Linguaggio equilibrato, concreto e scorrevole, con riferimenti chiari a stile, vitigni, temperatura e abbinamenti.'
+                },
+                ais: {
+                    short: '🏅 Sommelier AIS',
+                    prompt: 'Livello di competenza: Sommelier AIS professionista. Usa precisione tecnica su vitigni, denominazioni, struttura, finestra evolutiva, calice e servizio.'
+                },
+                maestro: {
+                    short: '🎓 Maestro',
+                    prompt: 'Livello di competenza: Maestro Sommelier / Enologo approfondito. Offri analisi dettagliate su terroir, suoli, metodi di vinificazione, affinamenti, annate e potenziale di longevità.'
+                }
+            };
+
+            const SOMMELIER_PROF_META = {
+                schietto: {
+                    short: '⚖️ Schietto',
+                    prompt: 'Approccio professionale: Schietto e critico. NON essere mai accondiscendente, adulatore o compiacente: se una scelta, un vino, un abbinamento o l\'equilibrio della cantina ha punti deboli o limiti, dillo chiaramente con onestà.'
+                },
+                diretto: {
+                    short: '🎯 Diretto',
+                    prompt: 'Approccio professionale: Diretto e concreto. Vai subito al punto, risposte sintetiche, pratiche e senza giri di parole né convenevoli superflui.'
+                },
+                accondiscendente: {
+                    short: '🤝 Accondiscendente',
+                    prompt: 'Approccio professionale: Accondiscendente, diplomatico e incoraggiante. Valorizza i gusti e le scelte dell\'utente, suggerendo eventuali alternative con grande garbo e positività.'
+                },
+                formale: {
+                    short: '🎩 Formale',
+                    prompt: 'Approccio professionale: Formale da alta ristorazione. Mantieni un registro elegante, raffinato, impeccabile e cortese.'
+                }
+            };
+
+            const SOMMELIER_SYMP_META = {
+                serio: {
+                    short: '🧊 Serio',
+                    prompt: 'Grado di simpatia: Serio e asciutto. Tono rigoroso, essenziale e puramente informativo, senza battute né emoticon.'
+                },
+                cordiale: {
+                    short: '🙂 Cordiale',
+                    prompt: 'Grado di simpatia: Cordiale e misurato. Tono piacevole, caldo e rispettoso ma composto, senza risultare stucchevole.'
+                },
+                simpatico: {
+                    short: '😄 Simpatico',
+                    prompt: 'Grado di simpatia: Simpatico e amichevole. Tono informale, caloroso, brillante e alla mano, come un amico appassionato davanti a un buon calice.'
+                },
+                scherzoso: {
+                    short: '😜 Scherzoso',
+                    prompt: 'Grado di simpatia: Scherzoso e ironico. Usa spirito, leggerezza e qualche battuta sagace sul mondo del vino, restando comunque preciso e utile nei consigli.'
+                }
+            };
+
+            function defaultSommelierPersonaConfig() {
+                const pages = {};
+                SOMMELIER_PAGES.forEach(function (p) {
+                    pages[p.key] = { custom: false, level: 'ais', prof: 'schietto', symp: 'cordiale' };
+                });
+                return {
+                    global: { level: 'ais', prof: 'schietto', symp: 'cordiale' },
+                    pages: pages
+                };
+            }
+
+            let sommelierPersona = defaultSommelierPersonaConfig();
+            let activePersonaSettingsPage = 'chat';
+
+            function sanitizePersonaTriple(obj, fallback) {
+                const fb = fallback || { level: 'ais', prof: 'schietto', symp: 'cordiale' };
+                const o = obj || {};
+                return {
+                    level: SOMMELIER_LEVEL_META[o.level] ? o.level : fb.level,
+                    prof: SOMMELIER_PROF_META[o.prof] ? o.prof : fb.prof,
+                    symp: SOMMELIER_SYMP_META[o.symp] ? o.symp : fb.symp
+                };
+            }
+
+            function loadSommelierPersona() {
+                const def = defaultSommelierPersonaConfig();
+                try {
+                    const raw = JSON.parse(localStorage.getItem(KEY_SOMMELIER_PERSONA) || 'null');
+                    if (raw && typeof raw === 'object') {
+                        def.global = sanitizePersonaTriple(raw.global, def.global);
+                        if (raw.pages && typeof raw.pages === 'object') {
+                            SOMMELIER_PAGES.forEach(function (p) {
+                                const rp = raw.pages[p.key];
+                                if (rp && typeof rp === 'object') {
+                                    const clean = sanitizePersonaTriple(rp, def.global);
+                                    def.pages[p.key] = {
+                                        custom: Boolean(rp.custom),
+                                        level: clean.level,
+                                        prof: clean.prof,
+                                        symp: clean.symp
+                                    };
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {}
+                sommelierPersona = def;
+            }
+
+            function saveSommelierPersona() {
+                try {
+                    localStorage.setItem(KEY_SOMMELIER_PERSONA, JSON.stringify(sommelierPersona));
+                } catch (e) {}
+                syncActivePersonaBadges();
+            }
+
+            function getEffectiveSommelierPersona(pageKey) {
+                const g = sommelierPersona.global || { level: 'ais', prof: 'schietto', symp: 'cordiale' };
+                const p = sommelierPersona.pages && sommelierPersona.pages[pageKey];
+                if (p && p.custom) {
+                    return { level: p.level, prof: p.prof, symp: p.symp, isCustom: true };
+                }
+                return { level: g.level, prof: g.prof, symp: g.symp, isCustom: false };
+            }
+
+            function formatPersonaShort(cfg) {
+                const l = (SOMMELIER_LEVEL_META[cfg.level] || SOMMELIER_LEVEL_META.ais).short;
+                const p = (SOMMELIER_PROF_META[cfg.prof] || SOMMELIER_PROF_META.schietto).short;
+                const s = (SOMMELIER_SYMP_META[cfg.symp] || SOMMELIER_SYMP_META.cordiale).short;
+                return l + ' · ' + p + ' · ' + s;
+            }
+
+            function buildSommelierPersonaDirective(pageKey) {
+                const cfg = getEffectiveSommelierPersona(pageKey);
+                const lTxt = (SOMMELIER_LEVEL_META[cfg.level] || SOMMELIER_LEVEL_META.ais).prompt;
+                const pTxt = (SOMMELIER_PROF_META[cfg.prof] || SOMMELIER_PROF_META.schietto).prompt;
+                const sTxt = (SOMMELIER_SYMP_META[cfg.symp] || SOMMELIER_SYMP_META.cordiale).prompt;
+                return 'PERSONALITÀ DEL SOMMELIER (da rispettare fedelmente): ' + lTxt + ' ' + pTxt + ' ' + sTxt;
+            }
+
+            function syncActivePersonaBadges() {
+                const chatBadge = document.getElementById('sommelier-persona-badge');
+                if (chatBadge) {
+                    const eff = getEffectiveSommelierPersona('chat');
+                    chatBadge.textContent = '🎭 ' + formatPersonaShort(eff) + (eff.isCustom ? ' (Chat)' : '');
+                }
+                const profBadge = document.getElementById('profile-persona-badge');
+                if (profBadge) {
+                    const effP = getEffectiveSommelierPersona('profilo');
+                    profBadge.textContent = '🎭 ' + formatPersonaShort(effP) + (effP.isCustom ? ' (Profilo)' : '');
+                }
+            }
+
+            function renderSommelierPersonaSettingsUI() {
+                const gLevel = document.getElementById('persona-global-level');
+                const gProf = document.getElementById('persona-global-prof');
+                const gSymp = document.getElementById('persona-global-symp');
+                if (gLevel) gLevel.value = sommelierPersona.global.level;
+                if (gProf) gProf.value = sommelierPersona.global.prof;
+                if (gSymp) gSymp.value = sommelierPersona.global.symp;
+
+                const tabsEl = document.getElementById('persona-page-tabs');
+                if (tabsEl) {
+                    tabsEl.innerHTML = SOMMELIER_PAGES.map(function (p) {
+                        const isAct = p.key === activePersonaSettingsPage;
+                        const isCust = Boolean(sommelierPersona.pages[p.key] && sommelierPersona.pages[p.key].custom);
+                        return '<button type="button" class="persona-page-tab' + (isAct ? ' active' : '') + '" data-action="persona-select-page" data-page="' + p.key + '">' +
+                            '<span>' + p.icon + ' ' + escapeHtml(p.label) + '</span>' +
+                            (isCust ? '<span class="dot-custom" title="Personalizzato"></span>' : '') +
+                        '</button>';
+                    }).join('');
+                }
+
+                const curMeta = SOMMELIER_PAGES.find(function (x) { return x.key === activePersonaSettingsPage; }) || SOMMELIER_PAGES[0];
+                const curCfg = sommelierPersona.pages[curMeta.key] || { custom: false, level: sommelierPersona.global.level, prof: sommelierPersona.global.prof, symp: sommelierPersona.global.symp };
+                const titleEl = document.getElementById('persona-page-title');
+                const descEl = document.getElementById('persona-page-desc');
+                const chkEl = document.getElementById('persona-page-custom-toggle');
+                const fieldsEl = document.getElementById('persona-page-fields');
+                const inheritNote = document.getElementById('persona-page-inherit-note');
+                const pLevel = document.getElementById('persona-page-level');
+                const pProf = document.getElementById('persona-page-prof');
+                const pSymp = document.getElementById('persona-page-symp');
+
+                if (titleEl) titleEl.textContent = curMeta.icon + ' ' + curMeta.label;
+                if (descEl) descEl.textContent = curMeta.desc;
+                if (chkEl) chkEl.checked = Boolean(curCfg.custom);
+                if (fieldsEl) fieldsEl.classList.toggle('hidden', !curCfg.custom);
+                if (inheritNote) inheritNote.classList.toggle('hidden', Boolean(curCfg.custom));
+                if (pLevel) pLevel.value = curCfg.custom ? curCfg.level : sommelierPersona.global.level;
+                if (pProf) pProf.value = curCfg.custom ? curCfg.prof : sommelierPersona.global.prof;
+                if (pSymp) pSymp.value = curCfg.custom ? curCfg.symp : sommelierPersona.global.symp;
+
+                const sumEl = document.getElementById('persona-summary-list');
+                if (sumEl) {
+                    sumEl.innerHTML = SOMMELIER_PAGES.map(function (p) {
+                        const eff = getEffectiveSommelierPersona(p.key);
+                        const isAct = p.key === activePersonaSettingsPage;
+                        return '<div class="persona-summary-row' + (isAct ? ' active-row' : '') + '" data-action="persona-select-page" data-page="' + p.key + '">' +
+                            '<div style="min-width:0; flex:1;">' +
+                                '<strong>' + p.icon + ' ' + escapeHtml(p.label) + '</strong>' +
+                                '<div class="persona-summary-meta">' + escapeHtml(formatPersonaShort(eff)) + '</div>' +
+                            '</div>' +
+                            '<span class="persona-badge-tag ' + (eff.isCustom ? 'custom' : 'global') + '">' + (eff.isCustom ? 'Personalizzato' : 'Globale') + '</span>' +
+                        '</div>';
+                    }).join('');
+                }
+                syncActivePersonaBadges();
+            }
 
             let cellarNotes = [];
             let activeNotesFilter = 'tutte';
@@ -5564,7 +5988,7 @@
                         const listTxt = cellar.map(function (w) {
                             return '- ' + w.nome + ' ' + w.annata + ' (' + w.tipologia + ', ' + w.regione + ', ' + w.vitigni + ', fase: ' + getMaturationState(w).label + ')';
                         }).join('\n');
-                        const prompt = 'Sei un sommelier italiano. L\'utente vuole abbinare questo piatto: "' + dishTitle + '". Ecco le bottiglie disponibili nella sua cantina:\n' + listTxt + '\nScegli la MIGLIORE bottiglia della sua cantina (e una seconda alternativa se utile), spiega brevemente perché si abbina bene e indica la temperatura di servizio. Risposta breve, chiara e diretta in italiano.';
+                        const prompt = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('cibo') + ' L\'utente vuole abbinare questo piatto: "' + dishTitle + '". Ecco le bottiglie disponibili nella sua cantina:\n' + listTxt + '\nScegli la MIGLIORE bottiglia della sua cantina (e una seconda alternativa se utile), spiega brevemente perché si abbina bene e indica la temperatura di servizio. Rispondi in italiano.';
                         const chosenModel = (document.getElementById('food-gemini-model') && document.getElementById('food-gemini-model').value) || getSelectedModel();
                         setSelectedModel(chosenModel);
                         const res = await fetchGeminiWithFallback({ model: chosenModel, prompt: prompt, plainText: true });
@@ -5749,7 +6173,7 @@
                     btn.innerHTML = '<span class="spinner"></span> Analisi...';
                     fb.classList.add('hidden');
                     try {
-                        const prompt = 'Sei un sommelier AIS esperto. Compila la scheda tecnica completa in italiano per il vino: "' + w.nome + '" (produttore: "' + (w.produttore || '') + '", annata: ' + w.annata + ', tipologia: ' + w.tipologia + ', regione: "' + (w.regione || '') + '", vitigni: "' + (w.vitigni || '') + '"). Rispondi ESCLUSIVAMENTE con JSON valido: {"affinamento":"dettaglio botti/acciaio, mesi e affinamento in bottiglia","temperatura":"es. 16-18 °C","gradazione":"es. 14% vol","decantazione":"es. 1 ora prima","calice":"es. Ballon ampio / Tulipano","vinificazione":"terroir, suolo e fermentazione","caratteristiche":"colore, profumi al naso e gusto al palato"}.';
+                        const prompt = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('vini') + ' Compila la scheda tecnica completa in italiano per il vino: "' + w.nome + '" (produttore: "' + (w.produttore || '') + '", annata: ' + w.annata + ', tipologia: ' + w.tipologia + ', regione: "' + (w.regione || '') + '", vitigni: "' + (w.vitigni || '') + '"). Adatta il tono e la profondità delle descrizioni (specie in vinificazione e caratteristiche) alla personalità impostata. Rispondi ESCLUSIVAMENTE con JSON valido: {"affinamento":"dettaglio botti/acciaio, mesi e affinamento in bottiglia","temperatura":"es. 16-18 °C","gradazione":"es. 14% vol","decantazione":"es. 1 ora prima","calice":"es. Ballon ampio / Tulipano","vinificazione":"terroir, suolo e fermentazione","caratteristiche":"colore, profumi al naso e gusto al palato"}.';
                         const res = await fetchGeminiWithFallback({
                             model: chosenModel,
                             prompt: prompt,
@@ -5935,7 +6359,7 @@
                     const vintageRule = hasUserVintage
                         ? 'ATTENZIONE: l\'annata esatta è ' + userVintage + '. Usa vintage=' + userVintage + ' e calcola startYear, peakYear, endYear per il ' + userVintage + '.'
                         : 'Leggi l\'annata dall\'etichetta (o usa ' + CURRENT_YEAR + ' se assente).';
-                    const prompt = 'Sei un sommelier esperto. Analizza ' + (!recalcOnly && isValidDataUrl(currentFormPhoto) ? 'questa etichetta di vino ' : '') +
+                    const prompt = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('vini') + ' Analizza ' + (!recalcOnly && isValidDataUrl(currentFormPhoto) ? 'questa etichetta di vino ' : '') +
                         (nome ? '(nome: "' + nome + '", produttore: "' + producer + '") ' : '') + vintageRule +
                         ' Compila SEMPRE anche tutti i campi di "techSheet" in modo sintetico. Rispondi SOLO con JSON valido in italiano: {"name":"","producer":"","vintage":' + (hasUserVintage ? userVintage : CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,"startYear":2025,"peakYear":2028,"endYear":2032,"notes":"","pairings":"","techSheet":{"affinamento":"botti/acciaio e mesi","temperatura":"es. 16-18 °C","gradazione":"es. 14% vol","decantazione":"es. 30 min","calice":"es. Ballon","vinificazione":"terroir e fermentazione","caratteristiche":"colore, naso e palato"},"profile":{"body":65,"tannin":55,"dryness":15,"acidity":60,"bubbles":0}}.';
 
@@ -6203,7 +6627,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.48 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.49 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -6607,7 +7031,7 @@
                     updateScannerThumbBadge();
                     showToast('Scatto #' + scannerMultiQueue.length + ' in analisi...', 'success');
 
-                    const promptMulti = 'Sei un sommelier esperto. Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica. ' +
+                    const promptMulti = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('scansiona') + ' Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica (adatta stile e tono di reviewSummary e notes alla personalità impostata). ' +
                         'Rispondi SOLO con JSON valido in italiano: ' +
                         '{"name":"","producer":"","vintage":' + (CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,' +
                         '"estimatedScore":4.0,"reviewSummary":"2 frasi sintetiche su stile, punteggio medio tipico e rapporto qualità/prezzo",' +
@@ -6667,9 +7091,10 @@
                 try {
                     if (activeMode === 'elenco' || activeMode === 'scaffale') {
                         const tasteTxt = 'Profilo gusto utente (0-100): Corpo ' + tasteProfile.corpo + ', Tannino ' + tasteProfile.tannino + ', Secchezza ' + tasteProfile.secchezza + ', Acidità ' + tasteProfile.acidita + ', Bollicine ' + tasteProfile.bollicine + '.';
+                        const scanPersona = buildSommelierPersonaDirective('scansiona');
                         const promptCol = activeMode === 'elenco'
-                            ? ('Sei un sommelier AIS esperto. Analizza questa foto di una CARTA DEI VINI al ristorante. ' + tasteTxt + ' Estrai fino a 8 vini principali leggibili, valutali per qualità/prezzo e affinità col profilo dell\'utente, e indica le scelte migliori. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi dirette sui migliori vini da ordinare da questa lista","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":30,"estimatedScore":4.1,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Qualità/Prezzo | 👍 In linea col gusto","verdict":"1-2 frasi concrete sul perché sceglierlo o evitarlo"}]}.')
-                            : ('Sei un sommelier AIS esperto. Analizza questa foto di uno SCAFFALE DI VINI (enoteca o supermercato). ' + tasteTxt + ' Riconosci fino a 8 bottiglie chiaramente leggibili, stima punteggio e rapporto qualità/prezzo, segnalando le migliori da mettere nel carrello. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi dirette sulle migliori bottiglie presenti su questo scaffale","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":18,"estimatedScore":4.0,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Ottimo affare | 👍 Consigliato","verdict":"1-2 frasi concrete su stile e rapporto qualità/prezzo"}]}.');
+                            ? ('Sei un sommelier italiano. ' + scanPersona + ' Analizza questa foto di una CARTA DEI VINI al ristorante. ' + tasteTxt + ' Estrai fino a 8 vini principali leggibili, valutali per qualità/prezzo e affinità col profilo dell\'utente, e indica le scelte migliori. Adatta summary e verdict alla personalità impostata. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi sui migliori vini da ordinare da questa lista","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":30,"estimatedScore":4.1,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Qualità/Prezzo | 👍 In linea col gusto","verdict":"1-2 frasi sul perché sceglierlo o evitarlo"}]}.')
+                            : ('Sei un sommelier italiano. ' + scanPersona + ' Analizza questa foto di uno SCAFFALE DI VINI (enoteca o supermercato). ' + tasteTxt + ' Riconosci fino a 8 bottiglie chiaramente leggibili, stima punteggio e rapporto qualità/prezzo, segnalando le migliori da mettere nel carrello. Adatta summary e verdict alla personalità impostata. Rispondi SOLO con JSON valido in italiano: {"summary":"2-3 frasi sulle migliori bottiglie presenti su questo scaffale","wines":[{"name":"","producer":"","vintage":2022,"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":18,"estimatedScore":4.0,"topPick":true,"badge":"🏆 Miglior scelta | 💰 Ottimo affare | 👍 Consigliato","verdict":"1-2 frasi su stile e rapporto qualità/prezzo"}]}.');
 
                         const resCol = await fetchGeminiWithFallback({
                             model: getSelectedModel(),
@@ -6689,7 +7114,7 @@
                     }
 
                     // Modalità Etichetta singola
-                    const prompt = 'Sei un sommelier esperto. Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica. ' +
+                    const prompt = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('scansiona') + ' Riconosci con precisione il vino da questa etichetta per fornire una valutazione enologica (adatta reviewSummary e notes alla personalità impostata). ' +
                         'Rispondi SOLO con JSON valido in italiano: ' +
                         '{"name":"","producer":"","vintage":' + (CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,' +
                         '"estimatedScore":4.0,"reviewSummary":"2 frasi sintetiche su stile, punteggio medio tipico e rapporto qualità/prezzo",' +
@@ -7100,7 +7525,7 @@
                     const avoidRule = chefLastDishNames.length > 0
                         ? ('EVITA ASSOLUTAMENTE di riproporre questi piatti già mostrati prima: ' + chefLastDishNames.join(', ') + '. Proponi 3 ricette COMPLETAMENTE DIVERSE. ')
                         : '';
-                    const prompt = 'Sei uno chef italiano pratico e sommelier AIS. ' +
+                    const prompt = 'Sei uno chef italiano pratico e sommelier. ' + buildSommelierPersonaDirective('cibo') + ' ' +
                         siteRule +
                         avoidRule +
                         'INGREDIENTI DISPONIBILI IN CASA: ' + pantryItems.join(', ') + ' (puoi assumere sale, olio, pepe, aglio/cipolla base). ' +
@@ -7195,6 +7620,7 @@
                 document.getElementById('sommelier-input').value = '';
                 renderPantryTags();
                 setSommelierMode('chat');
+                syncActivePersonaBadges();
                 document.getElementById('sommelier-modal').classList.remove('hidden');
             }
 
@@ -7235,7 +7661,7 @@
                         ? 'La conversazione è già avviata: NON usare saluti, convenevoli o frasi tipo "è un piacere conversare con te", vai dritto alla risposta.'
                         : 'Sii concreto e diretto, evita convenevoli superflui o frasi tipo "è un piacere conversare con te".';
                     const dishRule = 'REGOLA PIATTI E DISPENSA: Se l\'utente chiede di creare o proporre piatti da abbinare a un vino (della cantina, dei preferiti o appena suggerito), usa SEMPRE i prodotti presenti in DISPENSA DELL\'UTENTE (più ingredienti base come sale, olio, pepe, aglio/cipolla), basati PRIMA su ricette reali di GialloZafferano (site:giallozafferano.it) e solo in ultima scelta elaborale con la tua conoscenza AI. Proponi ESATTAMENTE 3 TIPI DI PIATTI DIVERSI (1, 2, 3), indicando per ciascuno: nome del piatto, tempo stimato, ingredienti usati dalla dispensa, breve preparazione passo-passo e motivo dell\'abbinamento con temperatura di servizio.';
-                    const prompt = 'Sei un Sommelier AIS italiano concreto, schietto ed esperto. ' + styleRule + ' ' + dishRule + '\n' + contextStr + '\n\nDOMANDA DELL\'UTENTE: "' + q + '"\nRispondi in italiano in modo chiaro, pratico e ben strutturato (senza markdown complesso, usa elenchi semplici).';
+                    const prompt = 'Sei un Sommelier italiano. ' + buildSommelierPersonaDirective('chat') + ' ' + styleRule + ' ' + dishRule + '\n' + contextStr + '\n\nDOMANDA DELL\'UTENTE: "' + q + '"\nRispondi in italiano in modo chiaro, pratico e ben strutturato (senza markdown complesso, usa elenchi semplici).';
                     const wantSearch = Boolean(detectRecipeSiteInText(q)) || isDishOrRecipeRequest(q);
                     const res = await fetchGeminiWithFallback({ model: chosenModel, prompt: prompt, plainText: true, useSearch: wantSearch });
                     const metaInfo = (res.grounded ? '🟡 GialloZafferano · ' : '') + (MODEL_LABELS[res.usedModel] || res.usedModel);
@@ -8147,6 +8573,7 @@
                     }
                 }
                 setSelectedModel(getSelectedModel());
+                renderSommelierPersonaSettingsUI();
             }
 
             function loadSampleWines() {
@@ -8440,6 +8867,14 @@
                         }
                         if (action === 'open-settings') { requestSettingsAccess(); return; }
                         if (action === 'open-privacy') { document.getElementById('privacy-modal').classList.remove('hidden'); return; }
+                        if (action === 'persona-select-page') {
+                            const pk = actionEl.getAttribute('data-page');
+                            if (pk && sommelierPersona.pages[pk]) {
+                                activePersonaSettingsPage = pk;
+                                renderSommelierPersonaSettingsUI();
+                            }
+                            return;
+                        }
                         if (action === 'open-pantry') { renderPantryTags(); document.getElementById('pantry-modal').classList.remove('hidden'); return; }
                         if (action === 'open-notes') { openNotesModal(); return; }
                         if (action === 'note-quick-new') { openNoteEditor(null, actionEl.getAttribute('data-cat')); return; }
@@ -8928,12 +9363,12 @@
                     : '[]';
 
                 const modeInstructions = profileSommelierMode === 'formale'
-                    ? 'Registro: naturale, diretto e schietto da sommelier esperto (dai del "tu"). NON essere accondiscendente, adulatore o compiacente: se una scelta, un abbinamento o l\'equilibrio della cantina ha punti deboli, dillo chiaramente ma con garbo. Dai nozioni tecniche concrete e utili.'
+                    ? 'Obiettivo della sezione: dialogo libero da sommelier su vini, annate, territori, abbinamenti ed equilibrio della cantina.'
                     : (profileSommelierMode === 'info'
-                        ? 'Registro: chiaro, diretto e oggettivo (dai del "tu"), senza convenevoli né piaggeria, con riferimenti precisi a cantina, preferiti e recensioni.'
-                        : "Registro: naturale, diretto e schietto (dai del \"tu\"), mai accondiscendente. Focalizzati su consigli d'acquisto concreti e motivati (produttori, denominazioni, fasce di prezzo, pregi e limiti).");
+                        ? 'Obiettivo della sezione: fornire informazioni precise e chiare su giacenze, maturazioni, preferiti e coerenza con il profilo di gusto.'
+                        : "Obiettivo della sezione: consigli d'acquisto concreti e motivati (produttori, denominazioni, fasce di prezzo, pregi e limiti).");
 
-                return 'Sei un Sommelier AIS esperto integrato in EnikastWine. ' + modeInstructions + '\n' +
+                return 'Sei un Sommelier italiano integrato in EnikastWine. ' + buildSommelierPersonaDirective('profilo') + ' ' + modeInstructions + '\n' +
                     'PROFILO GUSTO (0-100): Corpo ' + tasteProfile.corpo + ', Tannino ' + tasteProfile.tannino + ', Secchezza ' + tasteProfile.secchezza + ', Acidità ' + tasteProfile.acidita + ', Bollicine ' + tasteProfile.bollicine + '.\n' +
                     (lastTasteAnalysisSummary ? 'ULTIMA ANALISI CANTINA/GUSTO: ' + lastTasteAnalysisSummary + '\n' : '') +
                     'CANTINA (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie):\n' + (cellarTxt || '(Vuota)') + '\n' +
@@ -9128,7 +9563,7 @@
                     const listTxt = cellar.slice(0, 45).map(function (w) {
                         return '- ' + w.nome + ' ' + w.annata + ' (' + w.tipologia + ', ' + (w.regione || 'N/D') + ', giacenza: x' + w.quantita + ', fase: ' + getMaturationState(w).label + ', entro ' + w.anno_fine + ')';
                     }).join('\n');
-                    const prompt = 'Sei un Sommelier AIS italiano. Esprimi un giudizio sintetico, concreto e diretto (max 6-7 righe, senza convenevoli o saluti) sulla cantina dell\'utente basandoti ESCLUSIVAMENTE sui vini presenti e sulle loro giacenze (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie totali):\n' + listTxt + '\nCommenta: stile prevalente della cantina, equilibrio tra tipologie/giacenze, punto di forza e un consiglio pratico sui prossimi acquisti o bevute.';
+                    const prompt = 'Sei un Sommelier italiano. ' + buildSommelierPersonaDirective('profilo') + ' Esprimi un giudizio sintetico (max 6-7 righe) sulla cantina dell\'utente basandoti ESCLUSIVAMENTE sui vini presenti e sulle loro giacenze (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie totali):\n' + listTxt + '\nCommenta: stile prevalente della cantina, equilibrio tra tipologie/giacenze, punto di forza e un consiglio pratico sui prossimi acquisti o bevute.';
                     const res = await fetchGeminiWithFallback({ model: getSelectedModel(), prompt: prompt, plainText: true });
                     const verdict = res.data;
                     try { localStorage.setItem(KEY_TASTE_AI_VERDICT, verdict); } catch (e) {}
@@ -9469,9 +9904,77 @@
                     localStorage.setItem(KEY_API, key);
                 } catch (e) {}
                 setSelectedModel(document.getElementById('settings-model').value);
+                saveSommelierPersona();
                 syncSettingsUI();
                 syncAppLockUI();
                 showToast('Impostazioni salvate ✓', 'success');
+            });
+
+            function updateGlobalPersonaFromUI() {
+                const gl = document.getElementById('persona-global-level');
+                const gp = document.getElementById('persona-global-prof');
+                const gs = document.getElementById('persona-global-symp');
+                sommelierPersona.global = sanitizePersonaTriple({
+                    level: gl ? gl.value : sommelierPersona.global.level,
+                    prof: gp ? gp.value : sommelierPersona.global.prof,
+                    symp: gs ? gs.value : sommelierPersona.global.symp
+                }, sommelierPersona.global);
+                saveSommelierPersona();
+                renderSommelierPersonaSettingsUI();
+            }
+
+            function updatePagePersonaFromUI() {
+                const pk = activePersonaSettingsPage;
+                if (!sommelierPersona.pages[pk]) return;
+                const chk = document.getElementById('persona-page-custom-toggle');
+                const pl = document.getElementById('persona-page-level');
+                const pp = document.getElementById('persona-page-prof');
+                const ps = document.getElementById('persona-page-symp');
+                const isCustom = Boolean(chk && chk.checked);
+                const prev = sommelierPersona.pages[pk];
+                if (isCustom && !prev.custom) {
+                    sommelierPersona.pages[pk] = {
+                        custom: true,
+                        level: sommelierPersona.global.level,
+                        prof: sommelierPersona.global.prof,
+                        symp: sommelierPersona.global.symp
+                    };
+                } else {
+                    const clean = sanitizePersonaTriple({
+                        level: pl ? pl.value : prev.level,
+                        prof: pp ? pp.value : prev.prof,
+                        symp: ps ? ps.value : prev.symp
+                    }, sommelierPersona.global);
+                    sommelierPersona.pages[pk] = {
+                        custom: isCustom,
+                        level: clean.level,
+                        prof: clean.prof,
+                        symp: clean.symp
+                    };
+                }
+                saveSommelierPersona();
+                renderSommelierPersonaSettingsUI();
+            }
+
+            safeOn('persona-global-level', 'change', updateGlobalPersonaFromUI);
+            safeOn('persona-global-prof', 'change', updateGlobalPersonaFromUI);
+            safeOn('persona-global-symp', 'change', updateGlobalPersonaFromUI);
+            safeOn('persona-page-custom-toggle', 'change', updatePagePersonaFromUI);
+            safeOn('persona-page-level', 'change', updatePagePersonaFromUI);
+            safeOn('persona-page-prof', 'change', updatePagePersonaFromUI);
+            safeOn('persona-page-symp', 'change', updatePagePersonaFromUI);
+            safeOn('persona-apply-all-btn', 'click', function () {
+                SOMMELIER_PAGES.forEach(function (p) {
+                    sommelierPersona.pages[p.key] = {
+                        custom: false,
+                        level: sommelierPersona.global.level,
+                        prof: sommelierPersona.global.prof,
+                        symp: sommelierPersona.global.symp
+                    };
+                });
+                saveSommelierPersona();
+                renderSommelierPersonaSettingsUI();
+                showToast('Impostazione globale applicata a tutte le pagine ✓', 'success');
             });
 
             safeOn('welcome-save-btn', 'click', function () {
@@ -9850,6 +10353,7 @@
             syncNoteAutoBulletUI();
             loadProfileSommelierSessions();
             loadCachedModels();
+            loadSommelierPersona();
             syncUserNameUI();
             syncTasteUI();
             syncSettingsUI();
