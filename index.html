@@ -2139,6 +2139,228 @@
             box-shadow: 0 8px 20px rgba(179, 114, 62, 0.38);
         }
         .scanned-hero-cta:active { transform: scale(0.97); }
+        /* =====================================================================
+           BLOCCO ATTIVAZIONE APP & PIN AMMINISTRATORE (v8.39)
+           ===================================================================== */
+        #settings-modal { z-index: 110; }
+        #privacy-modal { z-index: 115; }
+        #confirm-modal { z-index: 120; }
+        #admin-pin-modal { z-index: 125; align-items: center; padding: 18px; }
+        .toast { z-index: 140; }
+
+        .app-lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 102;
+            background: radial-gradient(circle at 50% 24%, #3A1D24 0%, #1C2026 52%, #13161B 100%);
+            color: #FFFFFF;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: max(48px, env(safe-area-inset-top, 32px)) 24px max(34px, env(safe-area-inset-bottom, 24px));
+            text-align: center;
+            overflow-y: auto;
+        }
+        .app-lock-center {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            max-width: 340px;
+            width: 100%;
+        }
+        .app-lock-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(239, 68, 68, 0.16);
+            border: 1px solid rgba(248, 113, 113, 0.42);
+            color: #FCA5A5;
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 18px;
+        }
+        .app-lock-title {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            color: #FFFFFF;
+            margin: 10px 0 8px;
+        }
+        .app-lock-desc {
+            font-size: 14.5px;
+            color: #CBD5E1;
+            line-height: 1.55;
+        }
+        .app-lock-admin-btn {
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(230, 176, 126, 0.36);
+            color: #F3D2B3;
+            border-radius: 999px;
+            padding: 12px 22px;
+            font-size: 14px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+        }
+        .app-lock-admin-btn:active { transform: scale(0.97); }
+
+        .pin-sheet {
+            background: #FFFFFF;
+            width: 100%;
+            max-width: 348px;
+            border-radius: 26px;
+            overflow: hidden;
+            box-shadow: 0 22px 50px rgba(0, 0, 0, 0.34);
+            display: flex;
+            flex-direction: column;
+        }
+        .pin-sheet-top {
+            background: linear-gradient(135deg, #1E2228 0%, #2D323B 62%, #47252B 100%);
+            color: #FFFFFF;
+            padding: 20px 18px 18px;
+            text-align: center;
+            position: relative;
+        }
+        .pin-close-btn {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pin-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 18px 0 6px;
+        }
+        .pin-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 999px;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            background: transparent;
+            transition: transform 0.12s ease, background-color 0.12s ease, border-color 0.12s ease;
+        }
+        .pin-dot.filled {
+            background: #E6B07E;
+            border-color: #E6B07E;
+            transform: scale(1.12);
+        }
+        .pin-dot.error {
+            background: #EF4444;
+            border-color: #EF4444;
+        }
+        .pin-error-msg {
+            min-height: 18px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: #FCA5A5;
+            margin-top: 6px;
+        }
+        @keyframes pinShake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+        .pin-dots.shake { animation: pinShake 0.32s ease; }
+
+        .pin-keypad {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 18px 20px 20px;
+            background: #FFFFFF;
+        }
+        .pin-key {
+            height: 56px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-soft-2);
+            color: var(--text-primary);
+            font-size: 22px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        .pin-key:active {
+            background: var(--caramel);
+            border-color: var(--caramel);
+            color: #FFFFFF;
+            transform: scale(0.95);
+        }
+        .pin-key.util {
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            background: #FFFFFF;
+        }
+        .pin-key:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .activation-card {
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 14px;
+            border: 1.5px solid var(--border);
+            background: var(--bg-soft-2);
+        }
+        .activation-card.is-active {
+            background: #F0FDF4;
+            border-color: #86EFAC;
+        }
+        .activation-card.is-inactive {
+            background: #FEF2F2;
+            border-color: #FECACA;
+        }
+        .btn-activate-app {
+            width: 100%;
+            border: none;
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            color: #FFFFFF;
+        }
+        .btn-activate-app.enable {
+            background: linear-gradient(135deg, #16A34A 0%, #15803D 100%);
+            box-shadow: 0 6px 16px rgba(22, 163, 74, 0.28);
+        }
+        .btn-activate-app.disable {
+            background: linear-gradient(135deg, #DC2626 0%, #B91C1C 100%);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.26);
+        }
+        .btn-activate-app:active { transform: scale(0.98); }
     </style>
 </head>
 <body>
@@ -2551,6 +2773,17 @@
                 <button type="button" class="icon-close-btn" data-close-modal="settings">✕</button>
             </div>
             <div class="modal-body">
+                <div id="app-activation-card" class="activation-card is-inactive">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                        <strong style="font-size:15px;">🔐 Attivazione Applicazione</strong>
+                        <span id="app-activation-badge" class="phase-pill past">Disattivata</span>
+                    </div>
+                    <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:12px; line-height:1.45;">
+                        L'applicazione è attualmente bloccata. Attivala per consentirne l'utilizzo su questo dispositivo.
+                    </p>
+                    <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">✓ Attiva applicazione</button>
+                </div>
+
                 <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
                     <strong style="font-size:15px; display:block; margin-bottom:10px;">Il tuo profilo</strong>
                     <div class="form-group" style="margin-bottom:0;">
@@ -2600,7 +2833,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.38 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.39 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -2980,6 +3213,71 @@
         </div>
     </div>
 
+    <!-- ===================================================================
+         SCHERMATA BLOCCO APPLICAZIONE (DISATTIVATA DI DEFAULT)
+         =================================================================== -->
+    <div id="app-lock-screen" class="app-lock-screen">
+        <div style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#E6B07E;">ENIKASTWINE</div>
+        <div class="app-lock-center">
+            <span class="app-lock-badge">● Applicazione non attiva</span>
+            <svg width="92" height="92" viewBox="0 0 92 92" fill="none" style="margin-bottom:8px;">
+                <circle cx="46" cy="46" r="42" fill="rgba(255,255,255,0.04)" stroke="rgba(230,176,126,0.45)" stroke-width="2"/>
+                <path d="M32 23H60C60 39 54 49 46 49C38 49 32 39 32 23Z" fill="rgba(158,42,43,0.42)" stroke="#F2D4AE" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M33.5 34.5H58.5C57.2 43 52.3 48.5 46 48.5C39.7 48.5 34.8 43 33.5 34.5Z" fill="#9E2A2B"/>
+                <path d="M46 49V67M36 67H56" stroke="#F2D4AE" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+            <div class="app-lock-title">In attesa di attivazione</div>
+            <p class="app-lock-desc">Questa applicazione è protetta e richiede l'attivazione personale dall'area Impostazioni prima di poter essere utilizzata.</p>
+        </div>
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
+            <button type="button" class="app-lock-admin-btn" data-action="open-settings">
+                <svg viewBox="0 0 24 24" style="width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
+                </svg>
+                <span>Impostazioni / Attivazione</span>
+            </button>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.39 · © Enikast</div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         MODALE PIN AMMINISTRATORE A 6 CIFRE (PROTEZIONE IMPOSTAZIONI)
+         =================================================================== -->
+    <div id="admin-pin-modal" class="modal-backdrop hidden">
+        <div class="pin-sheet">
+            <div class="pin-sheet-top">
+                <button type="button" class="pin-close-btn" data-close-modal="admin-pin" aria-label="Chiudi">✕</button>
+                <div style="font-size:26px; margin-bottom:4px;">🔒</div>
+                <div style="font-size:17px; font-weight:800;">Accesso Impostazioni</div>
+                <div style="font-size:12.5px; color:#CBD5E1; margin-top:2px;">Inserisci il codice numerico a 6 cifre</div>
+                <div id="pin-dots" class="pin-dots">
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                    <span class="pin-dot"></span>
+                </div>
+                <div id="pin-error-msg" class="pin-error-msg"></div>
+            </div>
+            <div class="pin-keypad" id="admin-pin-keypad">
+                <button type="button" class="pin-key" data-pin-digit="1">1</button>
+                <button type="button" class="pin-key" data-pin-digit="2">2</button>
+                <button type="button" class="pin-key" data-pin-digit="3">3</button>
+                <button type="button" class="pin-key" data-pin-digit="4">4</button>
+                <button type="button" class="pin-key" data-pin-digit="5">5</button>
+                <button type="button" class="pin-key" data-pin-digit="6">6</button>
+                <button type="button" class="pin-key" data-pin-digit="7">7</button>
+                <button type="button" class="pin-key" data-pin-digit="8">8</button>
+                <button type="button" class="pin-key" data-pin-digit="9">9</button>
+                <button type="button" class="pin-key util" data-pin-action="clear">C</button>
+                <button type="button" class="pin-key" data-pin-digit="0">0</button>
+                <button type="button" class="pin-key util" data-pin-action="back">⌫</button>
+            </div>
+        </div>
+    </div>
+
     <!-- TOAST -->
     <div id="toast" class="toast hidden"></div>
 
@@ -2992,7 +3290,7 @@
                     box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                     document.body.appendChild(box);
                 }
-                box.innerHTML = '<strong>Errore JS (v8.38):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+                box.innerHTML = '<strong>Errore JS (v8.39):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
             });
             document.addEventListener('DOMContentLoaded', function () {
             'use strict';
@@ -3022,6 +3320,14 @@
             const KEY_NAV_STATE = 'enikastwine_nav_state_v1';
             const KEY_TASTE_AI_VERDICT = 'enikastwine_taste_ai_verdict_v1';
             const KEY_PROFILE_CHATS = 'enikastwine_profile_sommelier_chats_v1';
+            const KEY_APP_ACTIVE = 'enikastwine_app_active_v1';
+            // Codice PIN a 6 cifre salvato come impronta cifrata SHA-256 (non in chiaro)
+            const ADMIN_PIN_SALT = 'EnikastWine#AdminPin#2026:';
+            const ADMIN_PIN_HASH = 'd0f332074d14c7964662908913f4f9d65d43ead9034f5ef5b6b1f906ddf3ad94';
+            let adminPinBuffer = '';
+            let adminPinFailCount = 0;
+            let adminPinLockUntil = 0;
+            let adminPinTimer = null;
 
             const KEY_MODELS_CACHE = 'enikastwine_available_models_v1';
             let DEFAULT_MODEL = 'gemini-2.5-flash-lite';
@@ -5772,6 +6078,212 @@
                 }
             }
 
+            /* =================================================================
+               PROTEZIONE IMPOSTAZIONI (PIN 6 CIFRE) & ATTIVAZIONE APP
+               ================================================================= */
+            function sha256Hex(str) {
+                const K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+                const H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+                const bytes = [];
+                for (let i = 0; i < str.length; i++) {
+                    const code = str.charCodeAt(i);
+                    if (code < 0x80) bytes.push(code);
+                    else if (code < 0x800) { bytes.push(0xc0 | (code >> 6), 0x80 | (code & 0x3f)); }
+                    else { bytes.push(0xe0 | (code >> 12), 0x80 | ((code >> 6) & 0x3f), 0x80 | (code & 0x3f)); }
+                }
+                const bitLen = bytes.length * 8;
+                bytes.push(0x80);
+                while ((bytes.length % 64) !== 56) bytes.push(0);
+                const hi = Math.floor(bitLen / 4294967296) >>> 0;
+                const lo = bitLen >>> 0;
+                bytes.push((hi >>> 24) & 255, (hi >>> 16) & 255, (hi >>> 8) & 255, hi & 255);
+                bytes.push((lo >>> 24) & 255, (lo >>> 16) & 255, (lo >>> 8) & 255, lo & 255);
+
+                function rrot(x, n) { return ((x >>> n) | (x << (32 - n))) >>> 0; }
+                const W = new Array(64);
+                for (let offset = 0; offset < bytes.length; offset += 64) {
+                    for (let i = 0; i < 16; i++) {
+                        const j = offset + i * 4;
+                        W[i] = ((bytes[j] << 24) | (bytes[j + 1] << 16) | (bytes[j + 2] << 8) | bytes[j + 3]) >>> 0;
+                    }
+                    for (let i = 16; i < 64; i++) {
+                        const s0 = (rrot(W[i - 15], 7) ^ rrot(W[i - 15], 18) ^ (W[i - 15] >>> 3)) >>> 0;
+                        const s1 = (rrot(W[i - 2], 17) ^ rrot(W[i - 2], 19) ^ (W[i - 2] >>> 10)) >>> 0;
+                        W[i] = (W[i - 16] + s0 + W[i - 7] + s1) >>> 0;
+                    }
+                    let a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+                    for (let i = 0; i < 64; i++) {
+                        const S1 = (rrot(e, 6) ^ rrot(e, 11) ^ rrot(e, 25)) >>> 0;
+                        const ch = ((e & f) ^ ((~e) & g)) >>> 0;
+                        const t1 = (h + S1 + ch + K[i] + W[i]) >>> 0;
+                        const S0 = (rrot(a, 2) ^ rrot(a, 13) ^ rrot(a, 22)) >>> 0;
+                        const maj = ((a & b) ^ (a & c) ^ (b & c)) >>> 0;
+                        const t2 = (S0 + maj) >>> 0;
+                        h = g; g = f; f = e; e = (d + t1) >>> 0;
+                        d = c; c = b; b = a; a = (t1 + t2) >>> 0;
+                    }
+                    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0; H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+                    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0; H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+                }
+                let out = '';
+                for (let i = 0; i < 8; i++) out += ('00000000' + H[i].toString(16)).slice(-8);
+                return out;
+            }
+
+            function isAppActive() {
+                try { return localStorage.getItem(KEY_APP_ACTIVE) === '1'; } catch (e) { return false; }
+            }
+
+            function syncAppLockUI() {
+                const active = isAppActive();
+                const lockEl = document.getElementById('app-lock-screen');
+                if (lockEl) lockEl.classList.toggle('hidden', active);
+
+                const card = document.getElementById('app-activation-card');
+                const badge = document.getElementById('app-activation-badge');
+                const desc = document.getElementById('app-activation-desc');
+                const btn = document.getElementById('toggle-app-active-btn');
+                if (card) {
+                    card.classList.toggle('is-active', active);
+                    card.classList.toggle('is-inactive', !active);
+                }
+                if (badge) {
+                    badge.textContent = active ? 'Attiva ✓' : 'Disattivata';
+                    badge.className = active ? 'phase-pill peak' : 'phase-pill past';
+                }
+                if (desc) {
+                    desc.textContent = active
+                        ? "L'applicazione è attiva e utilizzabile. Puoi disattivarla in qualsiasi momento per bloccarne l'accesso."
+                        : "L'applicazione è attualmente bloccata. Attivala per consentirne l'utilizzo su questo dispositivo.";
+                }
+                if (btn) {
+                    btn.className = 'btn-activate-app ' + (active ? 'disable' : 'enable');
+                    btn.textContent = active ? '⏻ Disattiva applicazione' : '✓ Attiva applicazione';
+                }
+            }
+
+            function setAppActive(active) {
+                try { localStorage.setItem(KEY_APP_ACTIVE, active ? '1' : '0'); } catch (e) {}
+                syncAppLockUI();
+                if (!active) {
+                    ['form-modal', 'detail-modal', 'taste-modal', 'picker-modal', 'pantry-modal', 'scanner-modal', 'sommelier-modal', 'welcome-modal', 'chef-fullscreen-modal'].forEach(function (mid) {
+                        const m = document.getElementById(mid);
+                        if (m) m.classList.add('hidden');
+                    });
+                    showToast('Applicazione disattivata e bloccata.', 'error');
+                } else {
+                    showToast('Applicazione attivata ✓', 'success');
+                }
+            }
+
+            function renderAdminPinDots(isErr) {
+                const dotsWrap = document.getElementById('pin-dots');
+                if (!dotsWrap) return;
+                const dots = dotsWrap.querySelectorAll('.pin-dot');
+                dots.forEach(function (dot, idx) {
+                    dot.classList.toggle('filled', !isErr && idx < adminPinBuffer.length);
+                    dot.classList.toggle('error', Boolean(isErr));
+                });
+            }
+
+            function updateAdminPinLockoutState() {
+                const errEl = document.getElementById('pin-error-msg');
+                const keys = document.querySelectorAll('#admin-pin-keypad .pin-key');
+                const remainMs = adminPinLockUntil - Date.now();
+                if (remainMs > 0) {
+                    const secs = Math.ceil(remainMs / 1000);
+                    if (errEl) errEl.textContent = 'Troppi tentativi errati. Riprova tra ' + secs + 's';
+                    keys.forEach(function (k) { k.disabled = true; });
+                    if (!adminPinTimer) {
+                        adminPinTimer = setInterval(function () {
+                            if (Date.now() >= adminPinLockUntil) {
+                                clearInterval(adminPinTimer);
+                                adminPinTimer = null;
+                                adminPinFailCount = 0;
+                                updateAdminPinLockoutState();
+                                const e2 = document.getElementById('pin-error-msg');
+                                if (e2) e2.textContent = '';
+                            } else {
+                                updateAdminPinLockoutState();
+                            }
+                        }, 500);
+                    }
+                    return true;
+                }
+                keys.forEach(function (k) { k.disabled = false; });
+                return false;
+            }
+
+            function openAdminPinModal() {
+                adminPinBuffer = '';
+                renderAdminPinDots(false);
+                const errEl = document.getElementById('pin-error-msg');
+                if (errEl) errEl.textContent = '';
+                updateAdminPinLockoutState();
+                document.getElementById('admin-pin-modal').classList.remove('hidden');
+            }
+
+            function closeAdminPinModal() {
+                adminPinBuffer = '';
+                renderAdminPinDots(false);
+                document.getElementById('admin-pin-modal').classList.add('hidden');
+            }
+
+            function closeSettingsModal() {
+                document.getElementById('settings-modal').classList.add('hidden');
+                syncAppLockUI();
+                try {
+                    if (isAppActive() && localStorage.getItem(KEY_USERNAME) === null) {
+                        document.getElementById('welcome-modal').classList.remove('hidden');
+                    }
+                } catch (e) {}
+            }
+
+            function handleAdminPinInput(digit) {
+                if (updateAdminPinLockoutState()) return;
+                if (adminPinBuffer.length >= 6) return;
+                adminPinBuffer += String(digit);
+                renderAdminPinDots(false);
+                const errEl = document.getElementById('pin-error-msg');
+                if (errEl) errEl.textContent = '';
+
+                if (adminPinBuffer.length === 6) {
+                    const enteredHash = sha256Hex(ADMIN_PIN_SALT + adminPinBuffer);
+                    if (enteredHash === ADMIN_PIN_HASH) {
+                        adminPinFailCount = 0;
+                        adminPinLockUntil = 0;
+                        closeAdminPinModal();
+                        syncSettingsUI();
+                        syncAppLockUI();
+                        document.getElementById('settings-modal').classList.remove('hidden');
+                    } else {
+                        adminPinFailCount += 1;
+                        renderAdminPinDots(true);
+                        const dotsWrap = document.getElementById('pin-dots');
+                        if (dotsWrap) {
+                            dotsWrap.classList.remove('shake');
+                            void dotsWrap.offsetWidth;
+                            dotsWrap.classList.add('shake');
+                        }
+                        if (navigator.vibrate) { try { navigator.vibrate([40, 40, 40]); } catch (e) {} }
+                        if (adminPinFailCount >= 5) {
+                            adminPinLockUntil = Date.now() + 30000;
+                            updateAdminPinLockoutState();
+                        } else if (errEl) {
+                            errEl.textContent = 'Codice errato (' + (5 - adminPinFailCount) + ' tentativi rimasti)';
+                        }
+                        setTimeout(function () {
+                            adminPinBuffer = '';
+                            renderAdminPinDots(false);
+                        }, 360);
+                    }
+                }
+            }
+
+            function requestSettingsAccess() {
+                openAdminPinModal();
+            }
+
             function syncSettingsUI() {
                 const nameInp = document.getElementById('settings-user-name');
                 if (nameInp) nameInp.value = getUserName();
@@ -5853,7 +6365,8 @@
                         const which = closeBtn.getAttribute('data-close-modal');
                         if (which === 'form') closeFormModal();
                         else if (which === 'detail') closeDetailModal();
-                        else if (which === 'settings') document.getElementById('settings-modal').classList.add('hidden');
+                        else if (which === 'settings') closeSettingsModal();
+                        else if (which === 'admin-pin') closeAdminPinModal();
                         else if (which === 'taste') document.getElementById('taste-modal').classList.add('hidden');
                         else if (which === 'picker') document.getElementById('picker-modal').classList.add('hidden');
                         else if (which === 'confirm') closeConfirmModal();
@@ -6038,10 +6551,10 @@
                             openDetailModal(id);
                             return;
                         }
-                        if (action === 'open-settings') { syncSettingsUI(); document.getElementById('settings-modal').classList.remove('hidden'); return; }
+                        if (action === 'open-settings') { requestSettingsAccess(); return; }
                         if (action === 'open-privacy') { document.getElementById('privacy-modal').classList.remove('hidden'); return; }
                         if (action === 'open-pantry') { renderPantryTags(); document.getElementById('pantry-modal').classList.remove('hidden'); return; }
-                        if (action === 'goto-settings') { closeFormModal(); syncSettingsUI(); document.getElementById('settings-modal').classList.remove('hidden'); return; }
+                        if (action === 'goto-settings') { closeFormModal(); requestSettingsAccess(); return; }
                         if (action === 'jump-stats') { switchTab('statistiche'); return; }
                         if (action === 'open-taste') { syncTasteUI(); document.getElementById('taste-modal').classList.remove('hidden'); return; }
                         if (action === 'open-favorites') { switchTab('preferiti'); return; }
@@ -7031,7 +7544,7 @@
 
             safeOn('load-samples-btn', 'click', function () {
                 loadSampleWines();
-                document.getElementById('settings-modal').classList.add('hidden');
+                closeSettingsModal();
             });
 
             safeOn('export-json-btn', 'click', function () {
@@ -7076,9 +7589,51 @@
                     wines = []; rackRows = [];
                     Object.keys(photoCache).forEach(function (k) { delete photoCache[k]; });
                     idbClearAllPhotos(); saveWines(); saveRack(); renderAll();
-                    document.getElementById('settings-modal').classList.add('hidden');
+                    closeSettingsModal();
                     showToast('Cantina svuotata.');
                 });
+            });
+
+            safeOn('toggle-app-active-btn', 'click', function () {
+                setAppActive(!isAppActive());
+            });
+
+            safeOn('admin-pin-keypad', 'click', function (e) {
+                const digitBtn = e.target.closest('[data-pin-digit]');
+                if (digitBtn) {
+                    handleAdminPinInput(digitBtn.getAttribute('data-pin-digit'));
+                    return;
+                }
+                const actBtn = e.target.closest('[data-pin-action]');
+                if (actBtn) {
+                    if (updateAdminPinLockoutState()) return;
+                    const act = actBtn.getAttribute('data-pin-action');
+                    if (act === 'clear') {
+                        adminPinBuffer = '';
+                        renderAdminPinDots(false);
+                    } else if (act === 'back') {
+                        adminPinBuffer = adminPinBuffer.slice(0, -1);
+                        renderAdminPinDots(false);
+                    }
+                }
+            });
+
+            document.addEventListener('keydown', function (e) {
+                const pinModal = document.getElementById('admin-pin-modal');
+                if (!pinModal || pinModal.classList.contains('hidden')) return;
+                if (e.key >= '0' && e.key <= '9') {
+                    e.preventDefault();
+                    handleAdminPinInput(e.key);
+                } else if (e.key === 'Backspace') {
+                    e.preventDefault();
+                    if (!updateAdminPinLockoutState()) {
+                        adminPinBuffer = adminPinBuffer.slice(0, -1);
+                        renderAdminPinDots(false);
+                    }
+                } else if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeAdminPinModal();
+                }
             });
 
             /* =================================================================
@@ -7119,10 +7674,11 @@
             syncUserNameUI();
             syncTasteUI();
             syncSettingsUI();
+            syncAppLockUI();
             switchTab(activeTab, true);
             loadPhotosInBackground();
             try {
-                if (localStorage.getItem(KEY_USERNAME) === null) {
+                if (isAppActive() && localStorage.getItem(KEY_USERNAME) === null) {
                     document.getElementById('welcome-modal').classList.remove('hidden');
                 }
             } catch (e) {}
