@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.50 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.51 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.50 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.51 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.50)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.51)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.50)
+           INDICATORE GESTURE SWIPE-BACK (v8.51)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3345,6 +3345,51 @@
             background: var(--caramel);
             color: #FFFFFF;
             border-color: #FFFFFF;
+        }
+
+
+        /* =====================================================================
+           UH EDITION POLISH (v8.51 — Editorial Glass & Typography)
+           ===================================================================== */
+        .home-banner {
+            background:
+                radial-gradient(circle at 85% 15%, rgba(197, 136, 85, 0.28), transparent 48%),
+                linear-gradient(135deg, #16191F 0%, #262B34 55%, #4A1F28 100%);
+            border-bottom: 1px solid rgba(230, 176, 126, 0.22);
+        }
+        .home-sheet {
+            box-shadow: 0 -10px 28px rgba(0, 0, 0, 0.14);
+        }
+        .home-kpi-card {
+            border: 1px solid rgba(197, 136, 85, 0.18);
+            box-shadow: 0 10px 26px rgba(20, 20, 22, 0.06);
+        }
+        .v-wine-card, .h-wine-card {
+            background: linear-gradient(165deg, #242830 0%, #2E282E 100%);
+            border-color: rgba(230, 176, 126, 0.26);
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.20);
+        }
+        .stat-card {
+            border-color: rgba(197, 136, 85, 0.16);
+            box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
+        }
+        .bottom-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-top: 1px solid rgba(197, 136, 85, 0.18);
+        }
+        .sommelier-fab {
+            background: linear-gradient(135deg, #5E1E28 0%, #9E2A2B 58%, #C58855 150%);
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            box-shadow: 0 10px 26px rgba(94, 30, 40, 0.42);
+        }
+        .vintage-comp-card {
+            background: var(--caramel-soft);
+            border: 1px solid var(--caramel-border);
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 14px;
         }
 
     </style>
@@ -3911,8 +3956,10 @@
                         <button type="button" id="clear-cellar-btn" class="btn-danger" style="width:100%;">🗑️ Svuota tutta la cantina</button>
                     </div>
                 </div>
+                <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
+                <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.50 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.51 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4474,7 +4521,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.50 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.51 · © Enikast</div>
         </div>
     </div>
 
@@ -4530,7 +4577,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.50):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.51):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -6091,6 +6138,20 @@
                 const showBubbles = w.tipologia === 'Bollicine' || w.bollicine > 0;
                 const trend = getValueTrend(w);
 
+                const sameNameDrunk = wines.filter(function (x) {
+                    return x.status === 'history' && String(x.id) !== String(w.id) &&
+                        String(x.nome || '').trim().toLowerCase() === String(w.nome || '').trim().toLowerCase();
+                });
+                const vintageCompHtml = sameNameDrunk.length > 0
+                    ? '<div class="vintage-comp-card"><strong style="font-size:13.5px; color:var(--caramel-dark); display:block; margin-bottom:6px;">🥂 Altre annate già stappate</strong>' +
+                        sameNameDrunk.slice(0, 4).map(function (d) {
+                            return '<div style="font-size:12.5px; color:var(--text-primary); display:flex; justify-content:space-between; padding:3px 0;">' +
+                                '<span>Annata ' + d.annata + (d.drunkNote ? ' · ' + escapeHtml(d.drunkNote) : '') + '</span>' +
+                                '<strong>' + (d.userRating != null ? ('★ ' + Number(d.userRating).toFixed(1) + '/5') : 'Bevuto') + '</strong>' +
+                            '</div>';
+                        }).join('') + '</div>'
+                    : '';
+
                 let html =
                     '<div class="detail-hero-box' + (hasPhoto ? ' zoomable' : '') + '" style="border-color:' + getTypeThinBorderColor(w.tipologia) + ';"' + (hasPhoto ? ' data-action="open-lightbox"' : '') + '>' +
                         '<div class="detail-hero-circle" style="background:' + getTypeCircleGradient(w.tipologia) + ';"></div>' +
@@ -6115,6 +6176,7 @@
                             '<span class="phase-pill">' + (match.score != null ? (match.score + '% Gusto') : 'Gusto: valuta vini bevuti') + '</span>' +
                         '</div>' +
                     '</div>' +
+                    vintageCompHtml +
                     '<div class="home-kpi-card" style="box-shadow:none; border:1px solid var(--border); margin-bottom:14px;">' +
                         '<div class="home-kpi-box"><div class="home-kpi-label">Scaffale · Valore attuale</div><div style="font-size:15px; font-weight:800;">€' + Math.round(w.prezzo) + ' · <span class="' + trend.cls + '">€' + Math.round(trend.current / Math.max(1, w.quantita)) + trend.arrow + '</span></div></div>' +
                         '<div class="home-kpi-box"><div class="home-kpi-label">Vitigni</div><div style="font-size:15px; font-weight:800;">' + escapeHtml(w.vitigni || '—') + '</div></div>' +
@@ -6663,7 +6725,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.50 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.51 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -10219,37 +10281,88 @@
             });
 
             safeOn('export-json-btn', 'click', function () {
-                const payload = wines.map(function (w) { return Object.assign({}, w, { photo: getWinePhoto(w) }); });
-                const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url; a.download = 'cantina_enikastwine_' + CURRENT_YEAR + '.json';
-                document.body.appendChild(a); a.click(); document.body.removeChild(a);
-                URL.revokeObjectURL(url);
-                showToast('Backup JSON esportato ✓', 'success');
+                const fullPhotos = Object.assign({}, photoCache);
+                wines.forEach(function (w) {
+                    if (w && w.id && isValidDataUrl(w.thumb) && !fullPhotos[String(w.id)]) {
+                        fullPhotos[String(w.id)] = w.thumb;
+                    }
+                });
+                const payload = {
+                    app: 'EnikastWine',
+                    version: '8.51',
+                    exportedAt: new Date().toISOString(),
+                    userName: getUserName(),
+                    tasteProfile: tasteProfile,
+                    wines: wines,
+                    rackRows: rackRows,
+                    scannedWines: scannedWines,
+                    cellarNotes: cellarNotes,
+                    pantryItems: pantryItems,
+                    sommelierPersona: sommelierPersona,
+                    photos: fullPhotos
+                };
+                try {
+                    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'backup_completo_enikastwine_v851_' + new Date().toISOString().slice(0, 10) + '.json';
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+                    showToast('Backup completo esportato (vini, foto, note, dispensa, AI) ✓', 'success');
+                } catch (e) {
+                    showToast('Errore durante l\'esportazione JSON.', 'error');
+                }
             });
 
             safeOn('import-json-input', 'change', function (e) {
                 const file = e.target.files && e.target.files[0];
                 if (!file) return;
                 const reader = new FileReader();
-                reader.onload = function (ev) {
+                reader.onload = async function (ev) {
                     try {
-                        const arr = JSON.parse(ev.target.result);
-                        if (!Array.isArray(arr)) throw new Error('Invalid');
-                        let count = 0;
-                        arr.forEach(function (item) {
-                            if (!item || !(item.nome || item.name)) return;
-                            const norm = normalizeWine(item);
-                            if (isValidDataUrl(item.photo)) { photoCache[norm.id] = item.photo; idbSetPhoto(norm.id, item.photo); }
-                            const idx = wines.findIndex(function (x) { return String(x.id) === norm.id; });
-                            if (idx >= 0) wines[idx] = norm; else wines.push(norm);
-                            count++;
+                        const parsed = JSON.parse(ev.target.result);
+                        const list = Array.isArray(parsed) ? parsed : (parsed && Array.isArray(parsed.wines) ? parsed.wines : null);
+                        if (!list) { showToast('File JSON non valido.', 'error'); return; }
+                        const photosMap = (parsed && parsed.photos && typeof parsed.photos === 'object') ? parsed.photos : {};
+                        wines = list.map(function (raw) {
+                            const w = normalizeWine(raw);
+                            const pUrl = photosMap[String(w.id)];
+                            if (isValidDataUrl(pUrl)) {
+                                photoCache[String(w.id)] = pUrl;
+                                idbSetPhoto(w.id, pUrl);
+                                if (!w.thumb) w.thumb = pUrl;
+                            }
+                            return w;
                         });
-                        saveWines(); renderAll();
-                        showToast('Importati ' + count + ' vini ✓', 'success');
-                    } catch (err) { showToast('File JSON non valido.', 'error'); }
-                    finally { e.target.value = ''; }
+                        saveWines();
+
+                        if (parsed && Array.isArray(parsed.rackRows)) { rackRows = parsed.rackRows; saveRack(); }
+                        if (parsed && Array.isArray(parsed.scannedWines)) { scannedWines = parsed.scannedWines; saveScannedWines(); renderRack3D(); }
+                        if (parsed && Array.isArray(parsed.cellarNotes)) { cellarNotes = parsed.cellarNotes; saveCellarNotes(); renderNotesList(); }
+                        if (parsed && Array.isArray(parsed.pantryItems)) { pantryItems = parsed.pantryItems; savePantry(); renderPantryTags(); }
+                        if (parsed && parsed.sommelierPersona && typeof parsed.sommelierPersona === 'object') {
+                            loadSommelierPersonaFromObj(parsed.sommelierPersona);
+                            saveSommelierPersona();
+                            renderSommelierPersonaSettingsUI();
+                        }
+                        if (parsed && typeof parsed.userName === 'string' && parsed.userName.trim()) {
+                            setUserName(parsed.userName.trim());
+                        }
+                        if (parsed && parsed.tasteProfile && typeof parsed.tasteProfile === 'object') {
+                            tasteProfile = Object.assign({}, tasteProfile, parsed.tasteProfile);
+                            saveTasteProfile();
+                        }
+
+                        renderAll();
+                        showToast('Backup completo importato (' + wines.length + ' vini) ✓', 'success');
+                    } catch (err) {
+                        showToast('Errore lettura file JSON.', 'error');
+                    } finally {
+                        e.target.value = '';
+                    }
                 };
                 reader.readAsText(file);
             });
@@ -10576,7 +10689,53 @@
             syncTasteUI();
             syncSettingsUI();
             syncAppLockUI();
-            initBackNavigationGuard();
+            function loadSommelierPersonaFromObj(raw) {
+                const def = defaultSommelierPersonaConfig();
+                if (raw && typeof raw === 'object') {
+                    def.global = sanitizePersonaTriple(raw.global, def.global);
+                    if (raw.pages && typeof raw.pages === 'object') {
+                        SOMMELIER_PAGES.forEach(function (p) {
+                            const rp = raw.pages[p.key];
+                            if (rp && typeof rp === 'object') {
+                                const clean = sanitizePersonaTriple(rp, def.global);
+                                def.pages[p.key] = { custom: Boolean(rp.custom), level: clean.level, prof: clean.prof, symp: clean.symp };
+                            }
+                        });
+                    }
+                }
+                sommelierPersona = def;
+            }
+
+            safeOn('check-update-btn', 'click', async function () {
+                const btn = document.getElementById('check-update-btn');
+                const fb = document.getElementById('check-update-feedback');
+                if (!fb) return;
+                if (btn) btn.disabled = true;
+                fb.className = 'gemini-feedback info';
+                fb.textContent = 'Controllo versione su enikast.github.io/enikastwine/...';
+                fb.classList.remove('hidden');
+                try {
+                    const res = await fetch('https://enikast.github.io/enikastwine/index.html?t=' + Date.now(), { cache: 'no-store' });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const txt = await res.text();
+                    const m = txt.match(/v(8\.\d+)/i);
+                    const remoteVer = m ? m[1] : 'sconosciuta';
+                    if (remoteVer === '8.51') {
+                        fb.className = 'gemini-feedback success';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.51) su GitHub Pages.';
+                    } else {
+                        fb.className = 'gemini-feedback info';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.51).';
+                    }
+                } catch (err) {
+                    fb.className = 'gemini-feedback error';
+                    fb.textContent = 'Impossibile verificare ora (' + (err.message || 'offline') + ').';
+                } finally {
+                    if (btn) btn.disabled = false;
+                }
+            });
+
+                        initBackNavigationGuard();
             switchTab(activeTab, true);
             loadPhotosInBackground();
             try {
