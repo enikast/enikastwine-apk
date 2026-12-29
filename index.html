@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.51 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.52 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.51 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.52 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.51)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.52)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.51)
+           INDICATORE GESTURE SWIPE-BACK (v8.52)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.51 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.52 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3390,6 +3390,53 @@
             border-radius: 14px;
             padding: 12px;
             margin-bottom: 14px;
+        }
+
+
+        /* =====================================================================
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.52)
+           ===================================================================== */
+        .serata-box {
+            background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
+            border: 1px solid rgba(230, 176, 126, 0.35);
+            border-radius: 18px;
+            padding: 14px;
+            color: #FFFFFF;
+            margin-bottom: 12px;
+        }
+        .serata-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .serata-action-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(230, 176, 126, 0.34);
+            border-radius: 14px;
+            padding: 10px 8px;
+            color: #FFFFFF;
+            font-size: 12px;
+            font-weight: 800;
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+        .serata-action-btn:active { transform: scale(0.96); background: rgba(197, 136, 85, 0.25); }
+        .note-ready-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            font-size: 10.5px;
+            font-weight: 800;
+            background: rgba(16, 185, 129, 0.20);
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            color: #A7F3D0;
         }
 
     </style>
@@ -3959,7 +4006,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.51 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.52 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4441,9 +4488,10 @@
                 <button type="button" class="icon-close-btn" data-close-modal="sommelier">✕</button>
             </div>
             <div class="modal-body" style="display:flex; flex-direction:column; overflow:hidden; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));">
-                <div class="seg-bar" style="grid-template-columns: 1fr 1fr; margin-bottom:10px; flex-shrink:0;">
-                    <button type="button" class="seg-btn active" data-sommelier-mode="chat">💬 Chat Sommelier</button>
-                    <button type="button" class="seg-btn" data-sommelier-mode="chef">🍳 Crea Piatto &amp; Abbina</button>
+                <div class="seg-bar" style="grid-template-columns: repeat(3, 1fr); margin-bottom:10px; flex-shrink:0;">
+                    <button type="button" class="seg-btn active" data-sommelier-mode="chat">💬 Chat</button>
+                    <button type="button" class="seg-btn" data-sommelier-mode="chef">🍳 Chef &amp; Abbina</button>
+                    <button type="button" class="seg-btn" data-sommelier-mode="serata">🍽️ Serata / Rist.</button>
                 </div>
 
                 <div class="form-group" style="margin-bottom:8px; flex-shrink:0;">
@@ -4493,6 +4541,19 @@
                     <div id="chef-feedback" class="gemini-feedback hidden"></div>
                     <div id="chef-result" class="hidden"></div>
                 </div>
+
+                <div id="sommelier-panel-serata" class="hidden" style="display:flex; flex-direction:column; flex:1; min-height:0; overflow-y:auto;">
+                    <div class="serata-box">
+                        <strong style="font-size:15px; color:#F6D8B8; display:block;">🍽️ Modalità Serata / Ristorante</strong>
+                        <div style="font-size:12.5px; color:#E5E7EB; margin-top:4px; line-height:1.45;">Tutto quello che ti serve in fretta: scansiona la carta dei vini, abbina i piatti o controlla la dispensa.</div>
+                        <div class="serata-actions-grid">
+                            <button type="button" class="serata-action-btn" data-action="serata-scan-menu"><span>📄</span><span>Carta vini</span></button>
+                            <button type="button" class="serata-action-btn" data-action="serata-food"><span>🍷</span><span>Cibo &amp; vino</span></button>
+                            <button type="button" class="serata-action-btn" data-action="serata-pantry"><span>🧺</span><span>Dispensa</span></button>
+                        </div>
+                    </div>
+                    <div id="serata-summary-box" class="stat-card" style="box-shadow:none; padding:12px; margin-bottom:10px;"></div>
+                </div>
             </div>
         </div>
     </div>
@@ -4521,7 +4582,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.51 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.52 · © Enikast</div>
         </div>
     </div>
 
@@ -4577,7 +4638,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.51):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.52):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -6725,7 +6786,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.51 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.52 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7413,16 +7474,37 @@
                 }
             }
 
+            function renderSerataSummary() {
+                const box = document.getElementById('serata-summary-box');
+                if (!box) return;
+                const cellar = getActiveCellarWines();
+                const ready = cellar.filter(function (w) {
+                    const c = getMaturationState(w).code;
+                    return c === 'peak' || c === 'ready';
+                });
+                const topReady = ready.slice(0, 4).map(function (w) {
+                    return '• <strong>' + escapeHtml(w.nome) + ' (' + w.annata + ')</strong> · ' + getMaturationState(w).label + ' (x' + w.quantita + ')';
+                }).join('<br>') || 'Nessun vino pronto da bere in cantina.';
+                const pantryTxt = pantryItems.length > 0 ? pantryItems.join(', ') : 'Dispensa vuota';
+                box.innerHTML =
+                    '<div style="font-size:13px; font-weight:800; margin-bottom:6px;">🥂 Pronti da bere ora (' + ready.length + ')</div>' +
+                    '<div style="font-size:12.5px; color:var(--text-primary); line-height:1.5; margin-bottom:10px;">' + topReady + '</div>' +
+                    '<div style="font-size:12px; color:var(--text-secondary);"><strong>Dispensa:</strong> ' + escapeHtml(pantryTxt) + '</div>';
+            }
+
             function setSommelierMode(mode) {
-                sommelierMode = mode === 'chef' ? 'chef' : 'chat';
+                sommelierMode = (mode === 'chef' || mode === 'serata') ? mode : 'chat';
                 document.querySelectorAll('[data-sommelier-mode]').forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-sommelier-mode') === sommelierMode);
                 });
                 const chatPanel = document.getElementById('sommelier-panel-chat');
                 const chefPanel = document.getElementById('sommelier-panel-chef');
+                const serataPanel = document.getElementById('sommelier-panel-serata');
                 if (chatPanel) chatPanel.classList.toggle('hidden', sommelierMode !== 'chat');
                 if (chefPanel) chefPanel.classList.toggle('hidden', sommelierMode !== 'chef');
+                if (serataPanel) serataPanel.classList.toggle('hidden', sommelierMode !== 'serata');
                 if (sommelierMode === 'chef') renderPantryTags();
+                if (sommelierMode === 'serata') renderSerataSummary();
             }
 
             const RECIPE_SITES = {
@@ -8282,6 +8364,86 @@
                 badge.classList.toggle('hidden', cellarNotes.length === 0);
             }
 
+            function isNoteReadyInBox(note) {
+                const linked = Array.isArray(note.wineIds) ? note.wineIds : [];
+                const hasReadyLinked = linked.some(function (wid) {
+                    const w = wines.find(function (x) { return String(x.id) === String(wid); });
+                    if (!w || w.status !== 'cellar' || w.quantita <= 0) return false;
+                    const c = getMaturationState(w).code;
+                    return c === 'peak' || c === 'ready';
+                });
+                if (hasReadyLinked) return true;
+                const txt = String((note.title || '') + ' ' + (note.body || '')).toLowerCase();
+                return getActiveCellarWines().some(function (w) {
+                    const c = getMaturationState(w).code;
+                    if (c !== 'peak' && c !== 'ready') return false;
+                    return w.nome && txt.indexOf(String(w.nome).toLowerCase()) !== -1;
+                });
+            }
+
+            function renderCellarNotes() {
+                const filterRow = document.getElementById('notes-filter-row');
+                const listEl = document.getElementById('notes-list');
+                if (!listEl) return;
+
+                const cats = [
+                    { key: 'tutte', label: 'Tutte' },
+                    { key: 'pronti', label: '🥂 Pronti nella scatola' },
+                    { key: 'scaffale', label: '🪵 Scaffale' },
+                    { key: 'scatola', label: '📦 Scatole' },
+                    { key: 'speciale', label: '⭐ Speciale' },
+                    { key: 'promemoria', label: '🌡️ Promemoria' },
+                    { key: 'generica', label: '📝 Nota' }
+                ];
+                if (filterRow) {
+                    filterRow.innerHTML = cats.map(function (c) {
+                        return '<button type="button" class="pill-btn' + (activeNotesFilter === c.key ? ' active' : '') + '" data-notes-filter="' + c.key + '">' + c.label + '</button>';
+                    }).join('');
+                }
+
+                const q = notesSearchQuery.trim().toLowerCase();
+                const filtered = cellarNotes.filter(function (n) {
+                    if (activeNotesFilter === 'pronti' && !isNoteReadyInBox(n)) return false;
+                    if (activeNotesFilter !== 'tutte' && activeNotesFilter !== 'pronti' && (n.category || 'generica') !== activeNotesFilter) return false;
+                    if (!q) return true;
+                    return ((n.location || '') + ' ' + (n.title || '') + ' ' + (n.body || '')).toLowerCase().indexOf(q) !== -1;
+                }).sort(function (a, b) {
+                    if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+                    return (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0);
+                });
+
+                if (filtered.length === 0) {
+                    listEl.innerHTML = '<div class="empty-state"><h3>Nessuna annotazione</h3><p>Crea una nota per scaffali, scatole o bottiglie speciali.</p></div>';
+                    return;
+                }
+
+                const catLabels = { scaffale: '🪵 Scaffale', scatola: '📦 Scatole', speciale: '⭐ Speciale', promemoria: '🌡️ Promemoria', generica: '📝 Nota' };
+                listEl.innerHTML = filtered.map(function (n) {
+                    const cat = n.category || 'generica';
+                    const readyBox = isNoteReadyInBox(n);
+                    const linked = Array.isArray(n.wineIds) ? n.wineIds : [];
+                    const linkedHtml = linked.map(function (wid) {
+                        const w = wines.find(function (x) { return String(x.id) === String(wid); });
+                        if (!w) return '';
+                        return '<button type="button" class="note-linked-wine-btn" data-action="open-detail" data-id="' + escapeHtml(w.id) + '">🍷 ' + escapeHtml(w.nome + ' (' + w.annata + ')') + '</button>';
+                    }).join('');
+                    return '<div class="note-card' + (n.pinned ? ' pinned' : '') + '" data-note-id="' + escapeHtml(n.id) + '">' +
+                        '<div class="note-card-top">' +
+                            '<div class="note-card-badges">' +
+                                (n.pinned ? '<span class="note-cat-pill">📌</span>' : '') +
+                                '<span class="note-cat-pill ' + escapeHtml(cat) + '">' + (catLabels[cat] || '📝 Nota') + '</span>' +
+                                (n.location ? '<span class="note-loc-pill">📍 ' + escapeHtml(n.location) + '</span>' : '') +
+                                (readyBox ? '<span class="note-ready-pill">🥂 Pronti</span>' : '') +
+                            '</div>' +
+                            '<button type="button" class="note-dup-btn" data-action="duplicate-note" data-note-id="' + escapeHtml(n.id) + '" title="Duplica nota">⧉ Duplica</button>' +
+                        '</div>' +
+                        (n.title ? '<div class="note-card-title">' + escapeHtml(n.title) + '</div>' : '') +
+                        '<div class="note-card-body">' + escapeHtml(n.body || '') + '</div>' +
+                        (linkedHtml ? '<div class="note-linked-wines-wrap">' + linkedHtml + '</div>' : '') +
+                    '</div>';
+                }).join('');
+            }
+
             function setNoteWineDropdownOpen(open) {
                 const panel = document.getElementById('note-wine-dropdown-panel');
                 const btn = document.getElementById('note-wine-dropdown-btn');
@@ -9112,6 +9274,26 @@
                             return;
                         }
                         if (action === 'open-sommelier') { openSommelierModal(null); return; }
+                        if (action === 'serata-scan-menu') { document.getElementById('sommelier-modal').classList.add('hidden'); openScannerModal(); setScannerMode('elenco'); return; }
+                        if (action === 'serata-food') { document.getElementById('sommelier-modal').classList.add('hidden'); switchTab('cibo'); renderFoodGrid(); return; }
+                        if (action === 'serata-pantry') { document.getElementById('pantry-modal').classList.remove('hidden'); renderPantryTags(); return; }
+                        if (action === 'duplicate-note') {
+                            const nid = actionEl.getAttribute('data-note-id');
+                            const src = cellarNotes.find(function (x) { return String(x.id) === String(nid); });
+                            if (src) {
+                                const copy = Object.assign({}, src, {
+                                    id: 'note_' + Date.now(),
+                                    title: (src.title ? src.title + ' (copia)' : 'Copia nota'),
+                                    createdAt: Date.now(),
+                                    updatedAt: Date.now()
+                                });
+                                cellarNotes.unshift(copy);
+                                saveCellarNotes();
+                                renderCellarNotes();
+                                showToast('Nota duplicata ✓', 'success');
+                            }
+                            return;
+                        }
                         if (action === 'open-sommelier-wine') { closeDetailModal(); openSommelierModal(id); return; }
                         if (action === 'sommelier-chip') { sendSommelierQuestion(actionEl.getAttribute('data-q')); return; }
                         if (action === 'chef-remove-ing') {
@@ -10306,7 +10488,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v851_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v852_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10722,10 +10904,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.51) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.52) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.51).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.52).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
