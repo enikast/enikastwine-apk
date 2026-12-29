@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.49 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.50 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.49 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.50 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.49)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.50)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3312,6 +3312,39 @@
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
+        }
+
+
+        /* =====================================================================
+           INDICATORE GESTURE SWIPE-BACK (v8.50)
+           ===================================================================== */
+        .swipe-back-pill {
+            position: fixed;
+            left: 0;
+            top: 50%;
+            transform: translate(-100%, -50%);
+            z-index: 135;
+            width: 44px;
+            height: 54px;
+            border-radius: 0 28px 28px 0;
+            background: rgba(20, 22, 27, 0.88);
+            border: 1.5px solid rgba(230, 176, 126, 0.72);
+            border-left: none;
+            color: #F6D8B8;
+            font-size: 20px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 4px 0 18px rgba(0, 0, 0, 0.28);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.14s ease, background-color 0.14s ease;
+        }
+        .swipe-back-pill.ready {
+            background: var(--caramel);
+            color: #FFFFFF;
+            border-color: #FFFFFF;
         }
 
     </style>
@@ -3879,7 +3912,7 @@
                     </div>
                 </div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.49 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.50 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4441,7 +4474,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.49 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.50 · © Enikast</div>
         </div>
     </div>
 
@@ -4482,6 +4515,9 @@
         </div>
     </div>
 
+    <!-- INDICATORE GESTURE INDIETRO -->
+    <div id="swipe-back-pill" class="swipe-back-pill" aria-hidden="true">←</div>
+
     <!-- TOAST -->
     <div id="toast" class="toast hidden"></div>
 
@@ -4494,7 +4530,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.49):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.50):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -6627,7 +6663,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.49 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.50 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7699,12 +7735,32 @@
 
             let navTabHistory = [];
             let isApplyingPopstate = false;
+            let histSeq = 1;
+            let historyGuardArmedByUser = false;
+            let lastBackHandledAt = 0;
+            let ignoreHashUntil = 0;
 
             function pushHistoryStep(tag) {
                 if (isApplyingPopstate) return;
+                histSeq += 1;
+                const hash = '#ew-' + histSeq;
+                ignoreHashUntil = Date.now() + 180;
                 try {
-                    history.pushState({ ew: tag || 'step', ts: Date.now() }, '');
+                    history.pushState({ ew: tag || 'step', seq: histSeq, ts: Date.now() }, '', hash);
+                    return;
                 } catch (e) {}
+                try {
+                    window.location.hash = hash;
+                } catch (e2) {}
+            }
+
+            function ensureBackGuardEntry() {
+                if (isApplyingPopstate) return;
+                const st = history.state;
+                const onRoot = !st || st.ew === 'root' || !window.location.hash || window.location.hash === '#ew-root';
+                if (onRoot) {
+                    pushHistoryStep('guard');
+                }
             }
 
             function recordCurrentTabSnapshot() {
@@ -7715,6 +7771,24 @@
                     if (navTabHistory.length > 40) navTabHistory.shift();
                     return true;
                 }
+                return false;
+            }
+
+            function hasPreviousPageToReturn() {
+                const isVis = function (id) {
+                    const el = document.getElementById(id);
+                    return Boolean(el && !el.classList.contains('hidden'));
+                };
+                const overlayIds = [
+                    'confirm-modal', 'admin-pin-modal', 'privacy-modal', 'settings-modal',
+                    'lightbox-modal', 'chef-fullscreen-modal', 'stappati-delete-modal',
+                    'remove-wine-modal', 'scanner-modal', 'notes-modal', 'sommelier-modal',
+                    'pantry-modal', 'picker-modal', 'taste-modal', 'form-modal',
+                    'detail-modal', 'welcome-modal'
+                ];
+                if (overlayIds.some(isVis)) return true;
+                if (navTabHistory.length > 1) return true;
+                if (activeTab !== 'home') return true;
                 return false;
             }
 
@@ -7808,11 +7882,148 @@
                 return false;
             }
 
+            function triggerSystemBack(source) {
+                const now = Date.now();
+                if (now - lastBackHandledAt < 140) return true;
+                lastBackHandledAt = now;
+
+                isApplyingPopstate = true;
+                let handled = false;
+                try {
+                    handled = handleBackNavigation();
+                } finally {
+                    setTimeout(function () {
+                        isApplyingPopstate = false;
+                        if (source === 'popstate' || source === 'hashchange') {
+                            ensureBackGuardEntry();
+                        }
+                    }, 30);
+                }
+                return handled;
+            }
+
+            // Hook globali richiamabili direttamente da MainActivity Android (WebView)
+            window.enikastCanGoBack = hasPreviousPageToReturn;
+            window.enikastHandleBack = function () {
+                const handled = triggerSystemBack('native');
+                return handled;
+            };
+
+            function bindCapacitorBackListener() {
+                if (window.__ewCapBackBound) return true;
+                try {
+                    const cap = window.Capacitor;
+                    const appPlugin = cap && cap.Plugins && cap.Plugins.App;
+                    if (appPlugin && typeof appPlugin.addListener === 'function') {
+                        appPlugin.addListener('backButton', function () {
+                            triggerSystemBack('capacitor');
+                        });
+                        window.__ewCapBackBound = true;
+                        return true;
+                    }
+                } catch (e) {}
+                return false;
+            }
+
+            function initInAppSwipeBackGesture() {
+                const pill = document.getElementById('swipe-back-pill');
+                let tracking = false;
+                let startX = 0;
+                let startY = 0;
+                let lastDx = 0;
+
+                function isInsideHorizontalControl(target) {
+                    if (!target || !target.closest) return false;
+                    if (target.closest('input[type="range"], input, textarea, select')) return true;
+                    let node = target;
+                    while (node && node !== document.body) {
+                        if (node.classList && (
+                            node.classList.contains('h-carousel') ||
+                            node.classList.contains('filter-row') ||
+                            node.classList.contains('sommelier-chips') ||
+                            node.classList.contains('notes-cat-row') ||
+                            node.classList.contains('persona-page-tabs')
+                        )) {
+                            if (node.scrollWidth > node.clientWidth + 4 && node.scrollLeft > 2) return true;
+                        }
+                        node = node.parentElement;
+                    }
+                    return false;
+                }
+
+                function resetPill() {
+                    tracking = false;
+                    lastDx = 0;
+                    if (pill) {
+                        pill.style.opacity = '0';
+                        pill.style.transform = 'translate(-100%, -50%)';
+                        pill.classList.remove('ready');
+                    }
+                }
+
+                document.addEventListener('touchstart', function (e) {
+                    if (!e.touches || e.touches.length !== 1) { resetPill(); return; }
+                    if (!hasPreviousPageToReturn()) { resetPill(); return; }
+                    const t = e.touches[0];
+                    // Attivo vicino al bordo sinistro (0..84px) per non interferire con altri gesti
+                    if (t.clientX > 84) { resetPill(); return; }
+                    if (isInsideHorizontalControl(e.target)) { resetPill(); return; }
+                    tracking = true;
+                    startX = t.clientX;
+                    startY = t.clientY;
+                    lastDx = 0;
+                }, { passive: true });
+
+                document.addEventListener('touchmove', function (e) {
+                    if (!tracking || !e.touches || e.touches.length !== 1) return;
+                    const t = e.touches[0];
+                    const dx = t.clientX - startX;
+                    const dy = t.clientY - startY;
+                    if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx)) {
+                        resetPill();
+                        return;
+                    }
+                    if (dx <= 10) return;
+                    lastDx = dx;
+                    if (pill) {
+                        const progress = Math.min(1, dx / 72);
+                        pill.style.opacity = String(Math.min(1, progress * 1.15));
+                        pill.style.transform = 'translate(' + Math.round(-100 + progress * 100) + '%, -50%)';
+                        pill.classList.toggle('ready', dx >= 72);
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchend', function () {
+                    if (!tracking) return;
+                    const triggered = lastDx >= 72;
+                    resetPill();
+                    if (triggered) {
+                        if (navigator.vibrate) { try { navigator.vibrate(15); } catch (err) {} }
+                        triggerSystemBack('swipe');
+                    }
+                }, { passive: true });
+
+                document.addEventListener('touchcancel', resetPill, { passive: true });
+            }
+
             function initBackNavigationGuard() {
                 try {
-                    history.replaceState({ ew: 'root', depth: 0 }, '');
-                    history.pushState({ ew: 'guard', depth: 1 }, '');
-                } catch (e) {}
+                    history.replaceState({ ew: 'root', seq: 0 }, '', '#ew-root');
+                    history.pushState({ ew: 'guard', seq: histSeq }, '', '#ew-' + histSeq);
+                } catch (e) {
+                    try { window.location.hash = 'ew-root'; } catch (e2) {}
+                }
+
+                // Chromium History Manipulation Intervention:
+                // arma lo stato guard alla prima interazione reale dell'utente così la gesture Indietro non salta mai via dall'app
+                function armOnFirstUserGesture() {
+                    if (historyGuardArmedByUser) return;
+                    historyGuardArmedByUser = true;
+                    pushHistoryStep('user-guard');
+                }
+                document.addEventListener('pointerdown', armOnFirstUserGesture, { capture: true, once: true, passive: true });
+                document.addEventListener('touchstart', armOnFirstUserGesture, { capture: true, once: true, passive: true });
+                document.addEventListener('click', armOnFirstUserGesture, { capture: true, once: true, passive: true });
 
                 // Intercetta automaticamente l'apertura di qualsiasi modale o sottopagina per registrare lo step Indietro
                 const watchedIds = [
@@ -7845,28 +8056,35 @@
                 }
 
                 window.addEventListener('popstate', function () {
-                    isApplyingPopstate = true;
-                    try {
-                        const handled = handleBackNavigation();
-                        if (!handled || !history.state || history.state.ew === 'root') {
-                            try { history.pushState({ ew: 'guard', ts: Date.now() }, ''); } catch (e) {}
-                        }
-                    } finally {
-                        setTimeout(function () { isApplyingPopstate = false; }, 0);
+                    triggerSystemBack('popstate');
+                });
+
+                window.addEventListener('hashchange', function () {
+                    if (Date.now() < ignoreHashUntil || isApplyingPopstate) return;
+                    triggerSystemBack('hashchange');
+                });
+
+                // Supporto tasto/gesture Indietro nativo su Cordova WebView
+                document.addEventListener('backbutton', function (e) {
+                    if (e && typeof e.preventDefault === 'function') e.preventDefault();
+                    triggerSystemBack('cordova');
+                }, false);
+
+                // Supporto tasto/gesture Indietro nativo su Capacitor (@capacitor/app)
+                if (!bindCapacitorBackListener()) {
+                    setTimeout(bindCapacitorBackListener, 400);
+                    setTimeout(bindCapacitorBackListener, 1500);
+                }
+
+                // Tasti Indietro hardware/tastiera
+                document.addEventListener('keydown', function (e) {
+                    if (e.key === 'BrowserBack' || e.key === 'GoBack') {
+                        e.preventDefault();
+                        triggerSystemBack('key');
                     }
                 });
 
-                // Supporto tasto Indietro nativo su APK (Cordova / Capacitor WebView)
-                document.addEventListener('backbutton', function (e) {
-                    if (e && typeof e.preventDefault === 'function') e.preventDefault();
-                    isApplyingPopstate = true;
-                    try {
-                        handleBackNavigation();
-                    } finally {
-                        setTimeout(function () { isApplyingPopstate = false; }, 0);
-                    }
-                }, false);
-
+                initInAppSwipeBackGesture();
                 window.addEventListener('pagehide', stopScannerCamera);
             }
 
