@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.61 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.62 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.61 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.62 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -2855,7 +2855,7 @@
             position: absolute;
             width: 44px;
             height: 44px;
-            border-color: #F0C667;
+            border-color: #C58855;
             border-style: solid;
             border-width: 0;
             filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45));
@@ -2893,9 +2893,9 @@
             flex-shrink: 0;
         }
         .cam-circle-btn.flash-on {
-            background: rgba(240, 198, 103, 0.92);
-            color: #141416;
-            border-color: #F0C667;
+            background: #C58855;
+            color: #FFFFFF;
+            border-color: #E6B07E;
         }
         .cam-circle-btn:active { transform: scale(0.93); }
 
@@ -2926,8 +2926,8 @@
         .cam-search-go {
             border: none;
             border-radius: 999px;
-            background: rgba(240, 198, 103, 0.92);
-            color: #141416;
+            background: #C58855;
+            color: #FFFFFF;
             font-size: 12px;
             font-weight: 800;
             padding: 7px 12px;
@@ -2944,7 +2944,7 @@
             z-index: 6;
             background: rgba(18, 20, 25, 0.64);
             backdrop-filter: blur(6px);
-            border: 1px solid rgba(240, 198, 103, 0.34);
+            border: 1px solid rgba(197, 136, 85, 0.45);
             color: #F9FAFB;
             font-size: 12px;
             font-weight: 700;
@@ -3028,11 +3028,11 @@
             width: 100%;
             height: 100%;
             border-radius: 999px;
-            background: #F4CE6A;
+            background: linear-gradient(135deg, #D59864 0%, #AE713F 100%);
             display: block;
             transition: transform 0.1s ease, background-color 0.15s ease;
         }
-        .cam-shutter-btn:active .cam-shutter-inner { transform: scale(0.90); background: #E3B84E; }
+        .cam-shutter-btn:active .cam-shutter-inner { transform: scale(0.90); background: #9A5F31; }
         .cam-shutter-btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
         .cam-thumb-btn {
@@ -3090,7 +3090,7 @@
             height: 22px;
             padding: 0 5px;
             border-radius: 999px;
-            background: #D62839;
+            background: #C58855;
             border: 2px solid #000000;
             color: #FFFFFF;
             font-size: 11px;
@@ -3133,7 +3133,7 @@
             transition: background-color 0.16s ease;
         }
         .cam-mode-btn.active .cam-mode-icon {
-            background: #A51C30;
+            background: #C58855;
         }
         .cam-mode-btn.active {
             color: #FFFFFF;
@@ -3154,8 +3154,8 @@
             position: absolute;
             top: -3px;
             right: 4px;
-            background: #F4A6A6;
-            color: #4A0E17;
+            background: #FBF4EE;
+            color: #AE713F;
             font-size: 8.5px;
             font-weight: 900;
             letter-spacing: 0.03em;
@@ -3199,13 +3199,13 @@
             margin-bottom: 12px;
         }
         .cam-multi-item.top-pick {
-            border-color: #F0C667;
+            border-color: #C58855;
             box-shadow: 0 6px 18px rgba(240, 198, 103, 0.16);
         }
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.61)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.62)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.61)
+           INDICATORE GESTURE SWIPE-BACK (v8.62)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.61 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.62 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.61)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.62)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3465,7 +3465,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.61)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.62)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -3752,13 +3752,13 @@
                 <svg viewBox="0 0 24 24"><path d="M7 3h2v3l1.5 2.5V21h-5V8.5L7 6V3Z"/><path d="M15 3h2v3l1.5 2.5V21h-5V8.5L15 6V3Z"/></svg>
                 <span>I miei vini</span>
             </button>
-            <button type="button" class="nav-btn" data-action="open-scanner" title="Scansiona etichetta e recensioni" style="color:#8B1E2E; position:relative; overflow:visible; padding-top:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
-                <span style="width:56px; height:56px; border-radius:999px; background:#FFFFFF; border:3.5px solid #8B1E2E; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(139,30,46,0.34); position:relative; top:-24px; margin-bottom:-20px;">
-                    <svg viewBox="0 0 24 24" style="width:26px; height:26px; fill:#8B1E2E; stroke:none;">
+            <button type="button" class="nav-btn" data-action="open-scanner" title="Scansiona etichetta e recensioni" style="color:#AE713F; position:relative; overflow:visible; padding-top:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
+                <span style="width:56px; height:56px; border-radius:999px; background:#FFFFFF; border:3.5px solid #C58855; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(174,113,63,0.34); position:relative; top:-24px; margin-bottom:-20px;">
+                    <svg viewBox="0 0 24 24" style="width:26px; height:26px; fill:#AE713F; stroke:none;">
                         <path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v8.5A2.5 2.5 0 0 0 5 20h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.25a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/>
                     </svg>
                 </span>
-                <span style="color:#8B1E2E; font-weight:800;">Scansiona</span>
+                <span style="color:#AE713F; font-weight:800;">Scansiona</span>
             </button>
             <button type="button" class="nav-btn" data-action="open-taste" title="Profilo e Il mio Gusto">
                 <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -3855,7 +3855,7 @@
                     </div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label class="form-label" for="wine-vivino">Punteggio Vivino (1.0 – 5.0)</label>
+                            <label class="form-label" for="wine-vivino">Valutazione AI (1.0 – 5.0)</label>
                             <input type="number" id="wine-vivino" class="form-input" placeholder="es. 4.2" min="1" max="5" step="0.1">
                         </div>
                         <div class="form-group">
@@ -4108,7 +4108,7 @@
                             <span>↑ Importa Backup JSON</span>
                             <input type="file" id="import-json-input" accept=".json,application/json">
                         </div>
-                        <button type="button" id="batch-vivino-btn" class="btn-secondary" style="width:100%;">🍷 Stima punteggi Vivino mancanti (AI)</button>
+                        <button type="button" id="batch-vivino-btn" class="btn-secondary" style="width:100%;">⭐ Stima valutazioni AI mancanti</button>
                         <button type="button" id="load-samples-btn" class="btn-secondary" style="width:100%;">🍷 Carica 3 vini di esempio</button>
                         <button type="button" id="clear-cellar-btn" class="btn-danger" style="width:100%;">🗑️ Svuota tutta la cantina</button>
                     </div>
@@ -4117,7 +4117,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.61) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.62) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4128,7 +4128,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.61 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.62 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4704,7 +4704,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.61 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.62 · © Enikast</div>
         </div>
     </div>
 
@@ -4760,7 +4760,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.61):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.62):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5271,9 +5271,9 @@
                     ? Number(w.vivinoScore)
                     : ((w && w.estimatedScore != null && !isNaN(Number(w.estimatedScore))) ? Number(w.estimatedScore) : null);
                 if (raw != null && raw > 0) {
-                    return '<span class="vivino-score-inline">🍷 Vivino: ' + raw.toFixed(1) + '/5</span>';
+                    return '<span class="vivino-score-inline">⭐ Voto: ' + raw.toFixed(1) + '/5</span>';
                 }
-                return '<span style="color:#D1D5DB; font-weight:700;">🍷 Vivino: N/D</span>';
+                return '<span style="color:#D1D5DB; font-weight:700;">⭐ Voto: N/D</span>';
             }
 
             function getActiveCellarWines() {
@@ -6987,7 +6987,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.61 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.62 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -10769,7 +10769,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v861_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v862_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -11185,10 +11185,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.61) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.62) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.61).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.62).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -11201,16 +11201,16 @@
                         safeOn('batch-vivino-btn', 'click', async function () {
                 const missing = wines.filter(function (w) { return w.vivinoScore == null || isNaN(Number(w.vivinoScore)) || Number(w.vivinoScore) <= 0; });
                 if (missing.length === 0) {
-                    showToast('Tutti i tuoi vini hanno già un punteggio Vivino ✓', 'success');
+                    showToast('Tutti i tuoi vini hanno già una valutazione ✓', 'success');
                     return;
                 }
                 const btn = document.getElementById('batch-vivino-btn');
-                if (btn) { btn.disabled = true; btn.textContent = '⏳ Stima Vivino AI in corso (' + missing.length + ' vini)...'; }
+                if (btn) { btn.disabled = true; btn.textContent = '⏳ Stima valutazioni AI in corso (' + missing.length + ' vini)...'; }
                 try {
                     const listTxt = missing.slice(0, 40).map(function (w) {
                         return '- [ID:' + w.id + '] ' + w.nome + ' ' + w.annata + ' (' + (w.produttore || '') + ', ' + (w.regione || '') + ')';
                     }).join('\n');
-                    const prompt = 'Sei un sommelier. Per ciascuno dei seguenti vini fornisci il punteggio medio realistico su Vivino (scala 1.0 - 5.0 con 1 decimale, es. 4.1). Rispondi SOLO con JSON valido: {"scores":{"ID_VINO":4.1,...}}.\n' + listTxt;
+                    const prompt = 'Sei un sommelier. Per ciascuno dei seguenti vini fornisci una valutazione enologica media realistica (scala 1.0 - 5.0 con 1 decimale, es. 4.1). Rispondi SOLO con JSON valido: {"scores":{"ID_VINO":4.1,...}}.\n' + listTxt;
                     const res = await fetchGeminiWithFallback({ model: getSelectedModel(), prompt: prompt });
                     const scores = (res && res.data && res.data.scores) || (res && res.data) || {};
                     let updated = 0;
@@ -11224,19 +11224,19 @@
                     if (updated > 0) {
                         saveWines();
                         renderAll();
-                        showToast('Aggiornati ' + updated + ' punteggi Vivino ✓', 'success');
+                        showToast('Aggiornate ' + updated + ' valutazioni ✓', 'success');
                     } else {
                         showToast('Nessun punteggio rilevato. Riprova.', 'error');
                     }
                 } catch (err) {
                     showToast(err.message === 'NO_API_KEY' ? 'Configura prima la chiave API Gemini.' : ('Errore: ' + err.message), 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '🍷 Stima punteggi Vivino mancanti (AI)'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '⭐ Stima valutazioni AI mancanti'; }
                 }
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.61)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.62)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -11273,7 +11273,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.61)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.62)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -11363,7 +11363,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.61.html',
+                        name: 'index-v8.62.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -11374,7 +11374,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.61) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.62) in archivio'; }
                 }
             });
 
