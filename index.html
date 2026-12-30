@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.56 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.57 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.56 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.57 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.56)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.57)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.56)
+           INDICATORE GESTURE SWIPE-BACK (v8.57)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.56 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.57 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.56)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.57)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3552,9 +3552,18 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                         <input type="search" id="search-input" class="search-input" placeholder="Cerca un vino nella tua cantina" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
                     </div>
+                    <button type="button" id="wishlist-offer-go-btn" class="icon-square-btn active hidden" title="Cerca vini in offerta">🛒</button>
                     <button type="button" id="toggle-filters-btn" class="icon-square-btn" title="Filtri">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                     </button>
+                </div>
+
+                <div class="filter-row hidden" id="wishlist-offer-bar" style="margin-bottom:8px;">
+                    <button type="button" class="pill-btn active" data-offer-store="all">🛒 Tutti</button>
+                    <button type="button" class="pill-btn" data-offer-store="esselunga">Esselunga</button>
+                    <button type="button" class="pill-btn" data-offer-store="pam">Pam</button>
+                    <button type="button" class="pill-btn" data-offer-store="bennet">Bennet</button>
+                    <button type="button" class="pill-btn" data-offer-store="coop">Coop</button>
                 </div>
 
                 <div class="filter-row hidden" id="filter-row"></div>
@@ -3993,7 +4002,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.56 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.57 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4569,7 +4578,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.56 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.57 · © Enikast</div>
         </div>
     </div>
 
@@ -4625,7 +4634,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.56):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.57):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5698,6 +5707,18 @@
                 document.querySelectorAll('[data-wine-subtab]').forEach(function (btn) {
                     btn.classList.toggle('active', btn.getAttribute('data-wine-subtab') === activeWineSubtab);
                 });
+
+                const isWishlistTab = activeWineSubtab === 'wishlist';
+                const sInpEl = document.getElementById('search-input');
+                if (sInpEl) {
+                    sInpEl.placeholder = isWishlistTab
+                        ? 'Cerca vini in offerta (Esselunga, Pam, Bennet, Coop)'
+                        : 'Cerca un vino nella tua cantina';
+                }
+                const offerGoBtn = document.getElementById('wishlist-offer-go-btn');
+                if (offerGoBtn) offerGoBtn.classList.toggle('hidden', !isWishlistTab);
+                const offerBar = document.getElementById('wishlist-offer-bar');
+                if (offerBar) offerBar.classList.toggle('hidden', !isWishlistTab);
 
                 const filters = [
                     { key: 'Tutti', label: 'Tutti' },
@@ -6791,7 +6812,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.56 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.57 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -10103,7 +10124,34 @@
                 document.getElementById('toggle-filters-btn').classList.toggle('active', !row.classList.contains('hidden'));
             });
 
+            function openSupermarketOfferSearch(storeKey) {
+                const inp = document.getElementById('search-input');
+                const rawQ = (inp && inp.value ? inp.value : searchQuery || '').trim();
+                const wineTerm = rawQ ? (rawQ + ' vino') : 'vini';
+                let queryStr = wineTerm + ' in offerta (Esselunga OR Pam OR Bennet OR Coop)';
+                if (storeKey === 'esselunga') queryStr = wineTerm + ' offerta (site:esselungaacasa.it OR site:esselunga.it OR Esselunga)';
+                else if (storeKey === 'pam') queryStr = wineTerm + ' offerta (site:pampanorama.it OR site:pamacasa.pampanorama.it OR "Pam Panorama")';
+                else if (storeKey === 'bennet') queryStr = wineTerm + ' offerta (site:bennet.com OR Bennet)';
+                else if (storeKey === 'coop') queryStr = wineTerm + ' offerta (site:coopshop.it OR site:e-coop.it OR Coop)';
+                const url = 'https://www.google.com/search?q=' + encodeURIComponent(queryStr);
+                window.open(url, '_blank', 'noopener');
+            }
+
             safeOn('search-input', 'input', function (e) { searchQuery = e.target.value; renderVini(); });
+            safeOn('search-input', 'keydown', function (e) {
+                if (e.key === 'Enter' && activeWineSubtab === 'wishlist') {
+                    e.preventDefault();
+                    openSupermarketOfferSearch('all');
+                }
+            });
+            safeOn('wishlist-offer-go-btn', 'click', function () {
+                openSupermarketOfferSearch('all');
+            });
+            safeOn('wishlist-offer-bar', 'click', function (e) {
+                const btn = e.target.closest('[data-offer-store]');
+                if (!btn) return;
+                openSupermarketOfferSearch(btn.getAttribute('data-offer-store') || 'all');
+            });
             safeOn('food-search-input', 'input', function (e) { foodSearchQuery = e.target.value; renderFoodGrid(); });
             safeOn('food-search-go', 'click', function () {
                 if (foodSearchQuery.trim()) openFoodPairingModal(foodSearchQuery.trim(), [], [foodSearchQuery.trim()]);
@@ -10527,7 +10575,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v856_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v857_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10943,10 +10991,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.56) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.57) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.56).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.57).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
