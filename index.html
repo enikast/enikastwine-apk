@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.60 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.61 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.60 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.61 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.60)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.61)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.60)
+           INDICATORE GESTURE SWIPE-BACK (v8.61)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.60 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.61 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.60)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.61)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3465,22 +3465,42 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.60)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.61)
            ===================================================================== */
         .app-status-bar {
-            position: sticky;
+            position: fixed;
             top: 0;
+            left: 0;
+            right: 0;
             z-index: 48;
-            background: #16191F;
+            background: transparent;
             color: #F3F4F6;
-            padding: calc(6px + env(safe-area-inset-top, 0px)) 16px 6px;
+            padding: calc(6px + env(safe-area-inset-top, 0px)) 16px 4px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             font-size: 12px;
             font-weight: 700;
             letter-spacing: 0.02em;
-            border-bottom: 1px solid rgba(230, 176, 126, 0.14);
+            pointer-events: none;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+            transition: color 0.18s ease;
+        }
+        .app-status-bar.light-mode {
+            color: #141416;
+            text-shadow: none;
+        }
+        .app-status-bar.light-mode .status-battery-icon {
+            border-color: #141416;
+        }
+        .app-status-bar.light-mode .status-battery-icon::after {
+            background: #141416;
+        }
+        .home-banner {
+            padding-top: calc(34px + env(safe-area-inset-top, 0px)) !important;
+        }
+        .page-header {
+            padding-top: calc(34px + env(safe-area-inset-top, 0px)) !important;
         }
         .status-battery-wrap {
             display: inline-flex;
@@ -3557,7 +3577,6 @@
 
     <div id="app-status-bar" class="app-status-bar" aria-label="Stato dispositivo">
         <span id="status-clock">--:--</span>
-        <span style="font-size:10.5px; color:#E6B07E; font-weight:800; letter-spacing:0.10em;">ENIKASTWINE</span>
         <span id="status-battery-wrap" class="status-battery-wrap hidden">
             <span id="status-battery-text">--%</span>
             <span class="status-battery-icon"><span id="status-battery-fill" class="status-battery-fill" style="width:100%;"></span></span>
@@ -4098,7 +4117,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.60) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.61) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4109,7 +4128,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.60 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.61 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4685,7 +4704,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.60 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.61 · © Enikast</div>
         </div>
     </div>
 
@@ -4741,7 +4760,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.60):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.61):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -6968,7 +6987,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.60 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.61 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7719,7 +7738,7 @@
             }
 
             function isDishOrRecipeRequest(text) {
-                return /(piatt[oi]|ricett[ae]|cucinar|preparar|preparazion|procediment|come\s+si\s+fa|come\s+faccio|ingredient|dispensa|mangiar|abbinar|abbinament|men[uù]|cen[ae]|pranz|primo|secondo|antipast|dolc[ei]|cosa.*abbino|cosa.*mangio|cosa.*cucino)/i.test(String(text || ''));
+                return /(piatt[oi]|ricett[ae]|cucinar|preparar|ingredient|dispensa|mangiar|abbinar|abbinament|men[uù]|cosa.*abbino|cosa.*mangio|cosa.*cucino|s[iì][,!\s]+(abbin|vol|fai|propon|certo|grazie))/i.test(String(text || ''));
             }
 
             let chefDishes = [];
@@ -8024,7 +8043,7 @@
                         ? 'La conversazione è già avviata: NON usare saluti, convenevoli o frasi tipo "è un piacere conversare con te", vai dritto alla risposta.'
                         : 'Sii concreto e diretto, evita convenevoli superflui o frasi tipo "è un piacere conversare con te".';
                     const dishRule = !wantsFoodNow
-                        ? 'REGOLA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né ricette. NON inserire abbinamenti col cibo, piatti o riferimenti alla dispensa nella risposta: concentrati solo sulle informazioni sul vino richieste. L\'abbinamento cibo/dispensa va dato solo se richiesto esplicitamente in un secondo momento.'
+                        ? 'REGOLA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né ricette. NON inserire abbinamenti col cibo, piatti o riferimenti alla dispensa nella risposta: concentrati solo sulle informazioni sul vino richieste. Solo alla fine, chiudi con una breve domanda chiedendo se desidera anche un abbinamento gastronomico.'
                         : 'REGOLA PIATTI E DISPENSA: Se l\'utente chiede di creare o proporre piatti da abbinare a un vino (della cantina, dei preferiti o appena suggerito), usa SEMPRE i prodotti presenti in DISPENSA DELL\'UTENTE (più ingredienti base come sale, olio, pepe, aglio/cipolla), basati PRIMA su ricette reali di GialloZafferano (site:giallozafferano.it) e solo in ultima scelta elaborale con la tua conoscenza AI. Proponi ESATTAMENTE 3 TIPI DI PIATTI DIVERSI (1, 2, 3), indicando per ciascuno: nome del piatto, tempo stimato, ingredienti usati dalla dispensa, breve preparazione passo-passo e motivo dell\'abbinamento con temperatura di servizio.';
                     const prompt = 'Sei un Sommelier italiano. ' + buildSommelierPersonaDirective('chat') + ' ' + styleRule + ' ' + dishRule + '\n' + contextStr + '\n\nDOMANDA DELL\'UTENTE: "' + q + '"\nRispondi in italiano in modo chiaro, pratico e ben strutturato (senza markdown complesso, usa elenchi semplici).';
                     const wantSearch = Boolean(detectRecipeSiteInText(q)) || isDishOrRecipeRequest(q);
@@ -8423,8 +8442,12 @@
                 if (requested === 'preferiti') {
                     activeTab = 'vini';
                     activeWineSubtab = 'wishlist';
+                    const sbElP = document.getElementById('app-status-bar');
+                    if (sbElP) sbElP.classList.add('light-mode');
                 } else {
                     activeTab = requested;
+                const sbEl = document.getElementById('app-status-bar');
+                if (sbEl) sbEl.classList.toggle('light-mode', activeTab !== 'home');
                     if (requested === 'vini' && activeWineSubtab === 'wishlist') {
                         activeWineSubtab = 'cellar';
                     }
@@ -10060,7 +10083,7 @@
                     'CANTINA (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie):\n' + (cellarTxt || '(Vuota)') + '\n' +
                     'PREFERITI (' + favorites.length + '):\n' + (favTxt || '(Nessuno)') + '\n' +
                     'STAPPATI VALUTATI (' + rated.length + '):\n' + (ratedTxt || '(Nessuno)') + '\n' +
-                    (isDishOrRecipeRequest(userQuestion) ? ('DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)') + '\n') : 'NOTA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né piatti dalla dispensa. NON inserire abbinamenti col cibo né ricette nella risposta; concentrati solo sulle informazioni richieste sul vino.\n') +
+                    (isDishOrRecipeRequest(userQuestion) ? ('DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)') + '\n') : 'NOTA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né piatti dalla dispensa. NON inserire abbinamenti col cibo né ricette nella risposta e lascia "recommendedDishes": []. Concentrati solo sulle informazioni richieste sul vino e alla fine chiedi brevemente se desidera fare un abbinamento gastronomico.\n') +
                     'VINI PROPOSTI NEL TURNO PRECEDENTE (JSON): ' + lastRecsTxt + '\n' +
                     'DIALOGO PRECEDENTE:\n' + (recentHistory || '(Inizio)') + '\n' +
                     'DOMANDA ATTUALE: "' + userQuestion + '"\n\n' +
@@ -10746,7 +10769,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v860_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v861_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -11162,10 +11185,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.60) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.61) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.60).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.61).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -11213,7 +11236,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.60)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.61)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -11250,7 +11273,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.60)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.61)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -11340,7 +11363,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.60.html',
+                        name: 'index-v8.61.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -11351,7 +11374,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.60) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.61) in archivio'; }
                 }
             });
 
