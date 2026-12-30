@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       app_version:
-        description: 'Versione visualizzata (es. 8.61)'
+        description: 'Versione visualizzata (es. 8.65)'
         required: false
-        default: '8.61'
+        default: '8.65'
         type: string
       generate_keystore:
         description: 'Spunta SOLO la prima volta per creare una chiave di firma permanente (poi disattiva)'
@@ -101,7 +101,7 @@ jobs:
       - name: Configura permessi, schermo intero, gesture Indietro e versione
         if: ${{ !inputs.generate_keystore }}
         env:
-          APP_VER: ${{ inputs.app_version || '8.61' }}
+          APP_VER: ${{ inputs.app_version || '8.65' }}
           RUN_NUM: ${{ github.run_number }}
         run: |
           python3 - <<'PYEOF'
@@ -152,7 +152,7 @@ jobs:
           with open(gradle_path, 'r', encoding='utf-8') as f:
               g = f.read()
 
-          app_ver = os.environ.get('APP_VER', '8.61').strip() or '8.61'
+          app_ver = os.environ.get('APP_VER', '8.65').strip() or '8.65'
           run_num = os.environ.get('RUN_NUM', '1').strip() or '1'
           g = re.sub(r'versionCode\s+\d+', f'versionCode {run_num}', g)
           g = re.sub(r'versionName\s+"[^"]+"', f'versionName "{app_ver}"', g)
@@ -329,7 +329,7 @@ jobs:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          APP_VER: ${{ inputs.app_version || '8.61' }}
+          APP_VER: ${{ inputs.app_version || '8.65' }}
         run: |
           cd android
           chmod +x gradlew
