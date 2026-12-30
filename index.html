@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.56 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.59 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.56 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.59 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.56)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.59)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.56)
+           INDICATORE GESTURE SWIPE-BACK (v8.59)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.56 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.59 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.56)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.59)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3552,9 +3552,17 @@
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
                         <input type="search" id="search-input" class="search-input" placeholder="Cerca un vino nella tua cantina" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
                     </div>
+                    <button type="button" id="wishlist-offer-go-btn" class="icon-square-btn active hidden" title="Cerca vini in offerta">🛒</button>
                     <button type="button" id="toggle-filters-btn" class="icon-square-btn" title="Filtri">
                         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
                     </button>
+                </div>
+
+                <div class="filter-row hidden" id="wishlist-offer-bar" style="margin-bottom:8px;">
+                    <button type="button" class="pill-btn active" data-offer-store="esselunga">🍷 Enoteca Esselunga ↗</button>
+                    <button type="button" class="pill-btn" data-offer-store="bennet">🛒 Bennet ↗</button>
+                    <button type="button" class="pill-btn" data-offer-store="pam">🛒 Pam ↗</button>
+                    <button type="button" class="pill-btn" data-offer-store="svinando">🍾 Svinando ↗</button>
                 </div>
 
                 <div class="filter-row hidden" id="filter-row"></div>
@@ -3993,7 +4001,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.56 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.59 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4569,7 +4577,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.56 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.59 · © Enikast</div>
         </div>
     </div>
 
@@ -4625,7 +4633,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.56):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.59):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5552,11 +5560,14 @@
                     const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
 
                     try {
-                        const bodyObj = { contents: [{ parts: parts }] };
+                        const bodyObj = {
+                            contents: [{ role: 'user', parts: parts }],
+                            generationConfig: { maxOutputTokens: 8192 }
+                        };
                         if (options.useSearch) {
                             bodyObj.tools = [{ google_search: {} }];
                         } else if (!options.plainText) {
-                            bodyObj.generationConfig = { responseMimeType: 'application/json' };
+                            bodyObj.generationConfig.responseMimeType = 'application/json';
                         }
                         const res = await fetch(url, {
                             method: 'POST',
@@ -5580,9 +5591,45 @@
                             throw new Error(errMsg);
                         }
 
-                        let txt = json.candidates && json.candidates[0] && json.candidates[0].content && json.candidates[0].content.parts && json.candidates[0].content.parts[0] && json.candidates[0].content.parts[0].text;
+                        const cand0 = json.candidates && json.candidates[0];
+                        let txt = cand0 && cand0.content && cand0.content.parts
+                            ? cand0.content.parts.map(function (pt) { return pt && pt.text ? pt.text : ''; }).join('')
+                            : '';
                         if (!txt) throw new Error('Risposta vuota da Gemini');
-                        if (options.plainText) return { data: txt.trim(), usedModel: model, grounded: Boolean(options.useSearch) };
+
+                        if (options.plainText) {
+                            let fullTxt = txt.trim();
+                            let finishReason = cand0 && cand0.finishReason;
+                            let contStep = 0;
+                            while (finishReason === 'MAX_TOKENS' && contStep < 2) {
+                                contStep++;
+                                try {
+                                    const contBody = {
+                                        contents: [
+                                            { role: 'user', parts: parts },
+                                            { role: 'model', parts: [{ text: fullTxt }] },
+                                            { role: 'user', parts: [{ text: 'Continua esattamente da dove ti sei interrotto, completando la risposta in modo fluido senza ripetere nulla di già scritto.' }] }
+                                        ],
+                                        generationConfig: { maxOutputTokens: 8192 }
+                                    };
+                                    const contRes = await fetch(url, {
+                                        method: 'POST',
+                                        headers: { 'Content-Type': 'application/json' },
+                                        body: JSON.stringify(contBody)
+                                    });
+                                    if (!contRes.ok) break;
+                                    const contJson = await contRes.json();
+                                    const contCand = contJson.candidates && contJson.candidates[0];
+                                    const contTxt = contCand && contCand.content && contCand.content.parts
+                                        ? contCand.content.parts.map(function (pt) { return pt && pt.text ? pt.text : ''; }).join('')
+                                        : '';
+                                    if (!contTxt) break;
+                                    fullTxt += (fullTxt.endsWith(' ') || contTxt.startsWith(' ') || /^[.,;:!?\n]/.test(contTxt) ? '' : ' ') + contTxt.trim();
+                                    finishReason = contCand && contCand.finishReason;
+                                } catch (eCont) { break; }
+                            }
+                            return { data: fullTxt, usedModel: model, grounded: Boolean(options.useSearch) };
+                        }
                         txt = txt.replace(/```json|```/g, '').trim();
                         const firstBrace = txt.indexOf('{');
                         const lastBrace = txt.lastIndexOf('}');
@@ -5699,6 +5746,18 @@
                     btn.classList.toggle('active', btn.getAttribute('data-wine-subtab') === activeWineSubtab);
                 });
 
+                const isWishlistTab = activeWineSubtab === 'wishlist';
+                const sInpEl = document.getElementById('search-input');
+                if (sInpEl) {
+                    sInpEl.placeholder = isWishlistTab
+                        ? 'Cerca vini in offerta (Enoteca Esselunga, Bennet, Pam, Svinando)'
+                        : 'Cerca un vino nella tua cantina';
+                }
+                const offerGoBtn = document.getElementById('wishlist-offer-go-btn');
+                if (offerGoBtn) offerGoBtn.classList.toggle('hidden', !isWishlistTab);
+                const offerBar = document.getElementById('wishlist-offer-bar');
+                if (offerBar) offerBar.classList.toggle('hidden', !isWishlistTab);
+
                 const filters = [
                     { key: 'Tutti', label: 'Tutti' },
                     { key: 'Rosso', label: 'Rossi' },
@@ -5782,6 +5841,14 @@
                                 '</div>' +
                             '</div>' +
                         '</div>' +
+                        (w.status === 'wishlist'
+                            ? '<div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:-2px;">' +
+                                '<button type="button" class="pill-btn" style="padding:4px 9px; font-size:11.5px; background:#3A3F47; border-color:#5A6270; color:#F6D8B8;" data-action="wishlist-open-site" data-store="esselunga" data-wine="' + escapeHtml(w.nome) + '">Esselunga ↗</button>' +
+                                '<button type="button" class="pill-btn" style="padding:4px 9px; font-size:11.5px; background:#3A3F47; border-color:#5A6270; color:#F6D8B8;" data-action="wishlist-open-site" data-store="bennet" data-wine="' + escapeHtml(w.nome) + '">Bennet ↗</button>' +
+                                '<button type="button" class="pill-btn" style="padding:4px 9px; font-size:11.5px; background:#3A3F47; border-color:#5A6270; color:#F6D8B8;" data-action="wishlist-open-site" data-store="pam" data-wine="' + escapeHtml(w.nome) + '">Pam ↗</button>' +
+                                '<button type="button" class="pill-btn" style="padding:4px 9px; font-size:11.5px; background:#3A3F47; border-color:#5A6270; color:#F6D8B8;" data-action="wishlist-open-site" data-store="svinando" data-wine="' + escapeHtml(w.nome) + '">Svinando ↗</button>' +
+                              '</div>'
+                            : '') +
                         '<div class="h-wine-footer">' +
                             '<div class="h-price-line">Prezzo: <strong>€' + Math.round(w.prezzo) + '</strong> · ' + getVivinoScoreHtml(w) + '</div>' +
                             '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
@@ -6791,7 +6858,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.56 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.59 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7823,6 +7890,7 @@
                 btn.innerHTML = '<span class="spinner"></span>';
 
                 try {
+                    const wantsFoodNow = isDishOrRecipeRequest(msg);
                     const pantryTxt = pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)';
                     const favList = wines.filter(function (w) { return w.status === 'wishlist'; });
                     const favTxt = favList.slice(0, 20).map(function (w) {
@@ -7832,20 +7900,22 @@
                     let contextStr = '';
                     if (sommelierWineContext) {
                         const w = sommelierWineContext;
-                        contextStr = 'VINO IN ESAME: ' + w.nome + ' ' + w.annata + ' (produttore: ' + w.produttore + ', tipologia: ' + w.tipologia + ', regione: ' + w.regione + ', vitigni: ' + w.vitigni + ', finestra: ' + w.anno_inizio + '-' + w.anno_apice + '-' + w.anno_fine + ', note: ' + w.note + ').\nDISPENSA DELL\'UTENTE: ' + pantryTxt + '.';
+                        contextStr = 'VINO IN ESAME: ' + w.nome + ' ' + w.annata + ' (produttore: ' + w.produttore + ', tipologia: ' + w.tipologia + ', regione: ' + w.regione + ', vitigni: ' + w.vitigni + ', finestra: ' + w.anno_inizio + '-' + w.anno_apice + '-' + w.anno_fine + ', note: ' + w.note + ').' + (wantsFoodNow ? ('\nDISPENSA DELL\'UTENTE: ' + pantryTxt + '.') : '');
                     } else {
                         const cellar = getActiveCellarWines();
                         const listTxt = cellar.slice(0, 40).map(function (w) {
                             return '- ' + w.nome + ' ' + w.annata + ' (' + w.tipologia + ', ' + w.regione + ', x' + w.quantita + ', fase: ' + getMaturationState(w).label + ', entro ' + w.anno_fine + ')';
                         }).join('\n');
-                        contextStr = 'CANTINA DELL\'UTENTE (' + cellar.length + ' etichette):\n' + (listTxt || '(Cantina vuota)') + '\nPREFERITI DELL\'UTENTE (' + favList.length + '):\n' + (favTxt || '(Nessuno)') + '\nDISPENSA DELL\'UTENTE: ' + pantryTxt + '\nPROFILO GUSTO UTENTE (0-100): Corpo ' + tasteProfile.corpo + ', Tannino ' + tasteProfile.tannino + ', Secchezza ' + tasteProfile.secchezza + ', Acidità ' + tasteProfile.acidita + ', Bollicine ' + tasteProfile.bollicine + '.';
+                        contextStr = 'CANTINA DELL\'UTENTE (' + cellar.length + ' etichette):\n' + (listTxt || '(Cantina vuota)') + '\nPREFERITI DELL\'UTENTE (' + favList.length + '):\n' + (favTxt || '(Nessuno)') + (wantsFoodNow ? ('\nDISPENSA DELL\'UTENTE: ' + pantryTxt) : '') + '\nPROFILO GUSTO UTENTE (0-100): Corpo ' + tasteProfile.corpo + ', Tannino ' + tasteProfile.tannino + ', Secchezza ' + tasteProfile.secchezza + ', Acidità ' + tasteProfile.acidita + ', Bollicine ' + tasteProfile.bollicine + '.';
                     }
 
                     const isContinuing = document.querySelectorAll('#sommelier-chat-log .chat-bubble').length > 1;
                     const styleRule = isContinuing
                         ? 'La conversazione è già avviata: NON usare saluti, convenevoli o frasi tipo "è un piacere conversare con te", vai dritto alla risposta.'
                         : 'Sii concreto e diretto, evita convenevoli superflui o frasi tipo "è un piacere conversare con te".';
-                    const dishRule = 'REGOLA PIATTI E DISPENSA: Se l\'utente chiede di creare o proporre piatti da abbinare a un vino (della cantina, dei preferiti o appena suggerito), usa SEMPRE i prodotti presenti in DISPENSA DELL\'UTENTE (più ingredienti base come sale, olio, pepe, aglio/cipolla), basati PRIMA su ricette reali di GialloZafferano (site:giallozafferano.it) e solo in ultima scelta elaborale con la tua conoscenza AI. Proponi ESATTAMENTE 3 TIPI DI PIATTI DIVERSI (1, 2, 3), indicando per ciascuno: nome del piatto, tempo stimato, ingredienti usati dalla dispensa, breve preparazione passo-passo e motivo dell\'abbinamento con temperatura di servizio.';
+                    const dishRule = !wantsFoodNow
+                        ? 'REGOLA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né ricette. NON inserire abbinamenti col cibo, piatti o riferimenti alla dispensa nella risposta: concentrati solo sulle informazioni sul vino richieste. L\'abbinamento cibo/dispensa va dato solo se richiesto esplicitamente in un secondo momento.'
+                        : 'REGOLA PIATTI E DISPENSA: Se l\'utente chiede di creare o proporre piatti da abbinare a un vino (della cantina, dei preferiti o appena suggerito), usa SEMPRE i prodotti presenti in DISPENSA DELL\'UTENTE (più ingredienti base come sale, olio, pepe, aglio/cipolla), basati PRIMA su ricette reali di GialloZafferano (site:giallozafferano.it) e solo in ultima scelta elaborale con la tua conoscenza AI. Proponi ESATTAMENTE 3 TIPI DI PIATTI DIVERSI (1, 2, 3), indicando per ciascuno: nome del piatto, tempo stimato, ingredienti usati dalla dispensa, breve preparazione passo-passo e motivo dell\'abbinamento con temperatura di servizio.';
                     const prompt = 'Sei un Sommelier italiano. ' + buildSommelierPersonaDirective('chat') + ' ' + styleRule + ' ' + dishRule + '\n' + contextStr + '\n\nDOMANDA DELL\'UTENTE: "' + q + '"\nRispondi in italiano in modo chiaro, pratico e ben strutturato (senza markdown complesso, usa elenchi semplici).';
                     const wantSearch = Boolean(detectRecipeSiteInText(q)) || isDishOrRecipeRequest(q);
                     const res = await fetchGeminiWithFallback({ model: chosenModel, prompt: prompt, plainText: true, useSearch: wantSearch });
@@ -9451,6 +9521,11 @@
                         }
                         if (action === 'open-quick-drink') { openQuickDrinkPicker(); return; }
                         if (action === 'quick-drink-confirm') { document.getElementById('picker-modal').classList.add('hidden'); openRemoveWineModal(id); return; }
+                        if (action === 'wishlist-open-site') {
+                            e.stopPropagation();
+                            openSupermarketOfferSearch(actionEl.getAttribute('data-store') || 'esselunga', actionEl.getAttribute('data-wine') || '');
+                            return;
+                        }
                         if (action === 'open-detail') { if (Date.now() < suppressNextClickUntil) return; openDetailModal(id); return; }
                         if (action === 'open-detail-from-picker') { document.getElementById('picker-modal').classList.add('hidden'); openDetailModal(id); return; }
                         if (action === 'load-samples') { loadSampleWines(); return; }
@@ -9875,7 +9950,7 @@
                     'CANTINA (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie):\n' + (cellarTxt || '(Vuota)') + '\n' +
                     'PREFERITI (' + favorites.length + '):\n' + (favTxt || '(Nessuno)') + '\n' +
                     'STAPPATI VALUTATI (' + rated.length + '):\n' + (ratedTxt || '(Nessuno)') + '\n' +
-                    'DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)') + '\n' +
+                    (isDishOrRecipeRequest(userQuestion) ? ('DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)') + '\n') : 'NOTA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né piatti dalla dispensa. NON inserire abbinamenti col cibo né ricette nella risposta; concentrati solo sulle informazioni richieste sul vino.\n') +
                     'VINI PROPOSTI NEL TURNO PRECEDENTE (JSON): ' + lastRecsTxt + '\n' +
                     'DIALOGO PRECEDENTE:\n' + (recentHistory || '(Inizio)') + '\n' +
                     'DOMANDA ATTUALE: "' + userQuestion + '"\n\n' +
@@ -10103,7 +10178,41 @@
                 document.getElementById('toggle-filters-btn').classList.toggle('active', !row.classList.contains('hidden'));
             });
 
+            function openSupermarketOfferSearch(storeKey, customWineName) {
+                const inp = document.getElementById('search-input');
+                const rawQ = (customWineName != null ? String(customWineName) : (inp && inp.value ? inp.value : searchQuery || '')).trim();
+                const enc = encodeURIComponent(rawQ);
+                let url = 'https://enoteca.esselunga.it/';
+                if (storeKey === 'esselunga') {
+                    url = rawQ ? ('https://enoteca.esselunga.it/it-it/ricerca.html?q=' + enc) : 'https://enoteca.esselunga.it/';
+                } else if (storeKey === 'bennet') {
+                    url = rawQ ? ('https://www.bennet.com/search?q=' + enc) : 'https://www.bennet.com/spesa-online/vini-e-birre/vini';
+                } else if (storeKey === 'pam') {
+                    url = rawQ ? ('https://pamacasa.pampanorama.it/ricerca?q=' + enc) : 'https://pamacasa.pampanorama.it/';
+                } else if (storeKey === 'svinando') {
+                    url = rawQ ? ('https://www.svinando.com/catalogsearch/result/?q=' + enc) : 'https://www.svinando.com/';
+                } else {
+                    const wineTerm = rawQ ? (rawQ + ' vino') : 'vini';
+                    url = 'https://www.google.com/search?q=' + encodeURIComponent(wineTerm + ' in offerta (Enoteca Esselunga OR Bennet OR Pam OR Svinando)');
+                }
+                window.open(url, '_blank', 'noopener');
+            }
+
             safeOn('search-input', 'input', function (e) { searchQuery = e.target.value; renderVini(); });
+            safeOn('search-input', 'keydown', function (e) {
+                if (e.key === 'Enter' && activeWineSubtab === 'wishlist') {
+                    e.preventDefault();
+                    openSupermarketOfferSearch('all');
+                }
+            });
+            safeOn('wishlist-offer-go-btn', 'click', function () {
+                openSupermarketOfferSearch('all');
+            });
+            safeOn('wishlist-offer-bar', 'click', function (e) {
+                const btn = e.target.closest('[data-offer-store]');
+                if (!btn) return;
+                openSupermarketOfferSearch(btn.getAttribute('data-offer-store') || 'all');
+            });
             safeOn('food-search-input', 'input', function (e) { foodSearchQuery = e.target.value; renderFoodGrid(); });
             safeOn('food-search-go', 'click', function () {
                 if (foodSearchQuery.trim()) openFoodPairingModal(foodSearchQuery.trim(), [], [foodSearchQuery.trim()]);
@@ -10527,7 +10636,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v856_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v859_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10943,10 +11052,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.56) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.59) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.56).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.59).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
