@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#1F2329">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.59 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.60 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.59 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.60 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.59)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.60)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.59)
+           INDICATORE GESTURE SWIPE-BACK (v8.60)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.59 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.60 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.59)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.60)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3464,9 +3464,105 @@
         }
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
+        /* =====================================================================
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.60)
+           ===================================================================== */
+        .app-status-bar {
+            position: sticky;
+            top: 0;
+            z-index: 48;
+            background: #16191F;
+            color: #F3F4F6;
+            padding: calc(6px + env(safe-area-inset-top, 0px)) 16px 6px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            border-bottom: 1px solid rgba(230, 176, 126, 0.14);
+        }
+        .status-battery-wrap {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .status-battery-icon {
+            width: 22px;
+            height: 11px;
+            border: 1.5px solid #E5E7EB;
+            border-radius: 3px;
+            padding: 1.5px;
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+        }
+        .status-battery-icon::after {
+            content: '';
+            position: absolute;
+            right: -3.5px;
+            top: 2px;
+            width: 2px;
+            height: 5px;
+            border-radius: 0 1px 1px 0;
+            background: #E5E7EB;
+        }
+        .status-battery-fill {
+            height: 100%;
+            background: #34D399;
+            border-radius: 1px;
+            transition: width 0.3s ease;
+        }
+        .status-battery-fill.low { background: #F87171; }
+        .status-battery-fill.mid { background: #FBBF24; }
+
+        .index-archive-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 12px;
+            background: var(--bg-soft-2);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-top: 8px;
+        }
+        .index-archive-meta {
+            min-width: 0;
+            flex: 1;
+        }
+        .index-archive-name {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .index-archive-sub {
+            font-size: 11.5px;
+            color: var(--text-secondary);
+            margin-top: 2px;
+        }
+        .index-archive-actions {
+            display: flex;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+
     </style>
 </head>
 <body>
+
+    <div id="app-status-bar" class="app-status-bar" aria-label="Stato dispositivo">
+        <span id="status-clock">--:--</span>
+        <span style="font-size:10.5px; color:#E6B07E; font-weight:800; letter-spacing:0.10em;">ENIKASTWINE</span>
+        <span id="status-battery-wrap" class="status-battery-wrap hidden">
+            <span id="status-battery-text">--%</span>
+            <span class="status-battery-icon"><span id="status-battery-fill" class="status-battery-fill" style="width:100%;"></span></span>
+        </span>
+    </div>
 
     <div class="app-shell">
         <!-- ===============================================================
@@ -3998,10 +4094,22 @@
                         <button type="button" id="clear-cellar-btn" class="btn-danger" style="width:100%;">🗑️ Svuota tutta la cantina</button>
                     </div>
                 </div>
+                <div class="stat-card" style="box-shadow:none; margin-top:14px; margin-bottom:0;">
+                    <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
+                    <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.60) in archivio</button>
+                        <div class="file-btn-wrap" style="width:100%;">
+                            <span>↑ Archivia un file index.html dal dispositivo</span>
+                            <input type="file" id="upload-index-archive-input" accept=".html,text/html">
+                        </div>
+                    </div>
+                    <div id="index-archive-list" style="margin-top:10px;"></div>
+                </div>
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.59 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.60 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4577,7 +4685,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.59 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.60 · © Enikast</div>
         </div>
     </div>
 
@@ -4633,7 +4741,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.59):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.60):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -4908,8 +5016,9 @@
             };
 
             const DB_NAME = 'EnikastWineMediaDB';
-            const DB_VERSION = 1;
+            const DB_VERSION = 2;
             const PHOTO_STORE = 'photos';
+            const INDEX_STORE = 'index_archives';
             const photoCache = Object.create(null);
 
             const FOOD_SVG_ICONS = {
@@ -5255,6 +5364,7 @@
                     req.onupgradeneeded = function (e) {
                         const db = e.target.result;
                         if (!db.objectStoreNames.contains(PHOTO_STORE)) db.createObjectStore(PHOTO_STORE, { keyPath: 'id' });
+                        if (!db.objectStoreNames.contains(INDEX_STORE)) db.createObjectStore(INDEX_STORE, { keyPath: 'id' });
                     };
                     req.onsuccess = function (e) { resolve(e.target.result); };
                     req.onerror = function (e) { reject(e.target.error); };
@@ -6858,7 +6968,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.59 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.60 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7890,7 +8000,7 @@
                 btn.innerHTML = '<span class="spinner"></span>';
 
                 try {
-                    const wantsFoodNow = isDishOrRecipeRequest(msg);
+                    const wantsFoodNow = isDishOrRecipeRequest(q);
                     const pantryTxt = pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)';
                     const favList = wines.filter(function (w) { return w.status === 'wishlist'; });
                     const favTxt = favList.slice(0, 20).map(function (w) {
@@ -10636,7 +10746,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v859_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v860_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -11052,10 +11162,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.59) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.60) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.59).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.60).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -11101,6 +11211,209 @@
                     if (btn) { btn.disabled = false; btn.textContent = '🍷 Stima punteggi Vivino mancanti (AI)'; }
                 }
             });
+
+                        /* =================================================================
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.60)
+               ================================================================= */
+            function initIntegratedStatusBar() {
+                const clockEl = document.getElementById('status-clock');
+                function updateClock() {
+                    if (!clockEl) return;
+                    const now = new Date();
+                    const hh = String(now.getHours()).padStart(2, '0');
+                    const mm = String(now.getMinutes()).padStart(2, '0');
+                    clockEl.textContent = hh + ':' + mm;
+                }
+                updateClock();
+                setInterval(updateClock, 15000);
+
+                const batWrap = document.getElementById('status-battery-wrap');
+                const batTxt = document.getElementById('status-battery-text');
+                const batFill = document.getElementById('status-battery-fill');
+                if (batWrap && navigator.getBattery) {
+                    navigator.getBattery().then(function (bat) {
+                        function updateBat() {
+                            const pct = Math.round((bat.level || 0) * 100);
+                            batWrap.classList.remove('hidden');
+                            if (batTxt) batTxt.textContent = (bat.charging ? '⚡ ' : '') + pct + '%';
+                            if (batFill) {
+                                batFill.style.width = Math.max(4, Math.min(100, pct)) + '%';
+                                batFill.classList.toggle('low', pct <= 20 && !bat.charging);
+                                batFill.classList.toggle('mid', pct > 20 && pct <= 45 && !bat.charging);
+                            }
+                        }
+                        updateBat();
+                        bat.addEventListener('levelchange', updateBat);
+                        bat.addEventListener('chargingchange', updateBat);
+                    }).catch(function () {});
+                }
+            }
+
+            /* =================================================================
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.60)
+               ================================================================= */
+            async function idbGetAllIndexArchives() {
+                try {
+                    const db = await openMediaDB();
+                    return await new Promise(function (resolve, reject) {
+                        const tx = db.transaction(INDEX_STORE, 'readonly');
+                        const req = tx.objectStore(INDEX_STORE).getAll();
+                        req.onsuccess = function () {
+                            const list = (req.result || []).sort(function (a, b) { return (b.savedAt || 0) - (a.savedAt || 0); });
+                            resolve(list);
+                        };
+                        req.onerror = function (e) { reject(e.target.error); };
+                    });
+                } catch (e) { return []; }
+            }
+
+            async function idbSaveIndexArchive(entry) {
+                const db = await openMediaDB();
+                await new Promise(function (resolve, reject) {
+                    const tx = db.transaction(INDEX_STORE, 'readwrite');
+                    tx.objectStore(INDEX_STORE).put(entry);
+                    tx.oncomplete = resolve;
+                    tx.onerror = function (e) { reject(e.target.error); };
+                });
+            }
+
+            async function idbDeleteIndexArchive(id) {
+                const db = await openMediaDB();
+                await new Promise(function (resolve, reject) {
+                    const tx = db.transaction(INDEX_STORE, 'readwrite');
+                    tx.objectStore(INDEX_STORE).delete(String(id));
+                    tx.oncomplete = resolve;
+                    tx.onerror = function (e) { reject(e.target.error); };
+                });
+            }
+
+            function triggerHtmlDownload(filename, content) {
+                const blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename || 'index.html';
+                document.body.appendChild(a);
+                a.click();
+                setTimeout(function () {
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                }, 400);
+            }
+
+            async function renderIndexArchiveList() {
+                const wrap = document.getElementById('index-archive-list');
+                if (!wrap) return;
+                const list = await idbGetAllIndexArchives();
+                if (list.length === 0) {
+                    wrap.innerHTML = '<div style="font-size:12px; color:var(--text-secondary); text-align:center; padding:8px 0;">Nessuna versione archiviata al momento.</div>';
+                    return;
+                }
+                wrap.innerHTML = list.map(function (item) {
+                    const kb = Math.round((item.size || (item.content ? item.content.length : 0)) / 1024);
+                    const dt = item.savedAt ? new Date(item.savedAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+                    return '<div class="index-archive-item">' +
+                        '<div class="index-archive-meta">' +
+                            '<div class="index-archive-name">' + escapeHtml(item.name || 'index.html') + '</div>' +
+                            '<div class="index-archive-sub">' + escapeHtml(dt) + ' · ' + kb + ' KB</div>' +
+                        '</div>' +
+                        '<div class="index-archive-actions">' +
+                            '<button type="button" class="btn-secondary" style="padding:6px 9px; font-size:12px;" data-action="index-archive-download" data-id="' + escapeHtml(item.id) + '" title="Scarica">↓</button>' +
+                            '<button type="button" class="btn-secondary" style="padding:6px 9px; font-size:12px;" data-action="index-archive-share" data-id="' + escapeHtml(item.id) + '" title="Condividi">↗</button>' +
+                            '<button type="button" class="btn-danger" style="padding:6px 9px; font-size:12px;" data-action="index-archive-delete" data-id="' + escapeHtml(item.id) + '" title="Elimina">🗑️</button>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
+            safeOn('save-current-index-btn', 'click', async function () {
+                const btn = document.getElementById('save-current-index-btn');
+                if (btn) { btn.disabled = true; btn.textContent = '⏳ Salvataggio in corso...'; }
+                try {
+                    let htmlText = '';
+                    try {
+                        const resp = await fetch('./index.html', { cache: 'no-store' });
+                        if (resp.ok) htmlText = await resp.text();
+                    } catch (eFetch) {}
+                    if (!htmlText || htmlText.length < 1000) {
+                        htmlText = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                    }
+                    const entry = {
+                        id: 'idx_' + Date.now(),
+                        name: 'index-v8.60.html',
+                        savedAt: Date.now(),
+                        size: htmlText.length,
+                        content: htmlText
+                    };
+                    await idbSaveIndexArchive(entry);
+                    await renderIndexArchiveList();
+                    showToast('Versione attuale salvata in archivio ✓', 'success');
+                } catch (err) {
+                    showToast('Errore salvataggio archivio: ' + err.message, 'error');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.60) in archivio'; }
+                }
+            });
+
+            safeOn('upload-index-archive-input', 'change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = async function (ev) {
+                    try {
+                        const content = String(ev.target.result || '');
+                        if (content.length < 500) { showToast('File HTML non valido.', 'error'); return; }
+                        await idbSaveIndexArchive({
+                            id: 'idx_' + Date.now(),
+                            name: file.name || 'index.html',
+                            savedAt: Date.now(),
+                            size: content.length,
+                            content: content
+                        });
+                        await renderIndexArchiveList();
+                        showToast('File "' + file.name + '" archiviato ✓', 'success');
+                    } catch (err) {
+                        showToast('Errore archiviazione: ' + err.message, 'error');
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = '';
+            });
+
+            safeOn('index-archive-list', 'click', async function (e) {
+                const btn = e.target.closest('[data-action]');
+                if (!btn) return;
+                const act = btn.getAttribute('data-action');
+                const id = btn.getAttribute('data-id');
+                if (!id) return;
+                const list = await idbGetAllIndexArchives();
+                const item = list.find(function (x) { return String(x.id) === String(id); });
+                if (!item) return;
+
+                if (act === 'index-archive-download') {
+                    triggerHtmlDownload(item.name || 'index.html', item.content || '');
+                    showToast('Download avviato ✓', 'success');
+                } else if (act === 'index-archive-share') {
+                    try {
+                        const fileObj = new File([item.content || ''], item.name || 'index.html', { type: 'text/html' });
+                        if (navigator.canShare && navigator.canShare({ files: [fileObj] })) {
+                            await navigator.share({ title: item.name || 'index.html', files: [fileObj] });
+                        } else {
+                            triggerHtmlDownload(item.name || 'index.html', item.content || '');
+                            showToast('Condivisione diretta non supportata: avviato download.', 'success');
+                        }
+                    } catch (err) {
+                        if (err && err.name !== 'AbortError') triggerHtmlDownload(item.name || 'index.html', item.content || '');
+                    }
+                } else if (act === 'index-archive-delete') {
+                    await idbDeleteIndexArchive(id);
+                    await renderIndexArchiveList();
+                    showToast('Copia rimossa dall\'archivio.');
+                }
+            });
+
+            initIntegratedStatusBar();
+            renderIndexArchiveList();
 
                         initBackNavigationGuard();
             switchTab(activeTab, true);
