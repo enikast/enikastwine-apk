@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.64 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.65 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.64 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.65 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.64)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.65)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.64)
+           INDICATORE GESTURE SWIPE-BACK (v8.65)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.64 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.65 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3374,7 +3374,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.64)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.65)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3604,16 +3604,113 @@
         .owner-panel-box .form-helper { color: #9CA3AF; }
         .owner-code-display {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 900;
-            letter-spacing: 0.22em;
+            letter-spacing: 0.20em;
             text-align: center;
-            padding: 10px 8px;
+            padding: 9px 8px;
             border-radius: 12px;
             background: rgba(255, 255, 255, 0.08);
             border: 1px dashed rgba(230, 176, 126, 0.55);
             color: #FDE68A;
-            margin: 8px 0;
+            margin: 6px 0 8px;
+        }
+        .owner-code-display.perm {
+            border-color: rgba(134, 239, 172, 0.60);
+            color: #86EFAC;
+            background: rgba(22, 163, 74, 0.14);
+        }
+        .lock-device-card {
+            width: 100%;
+            margin-top: 18px;
+            padding: 14px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(230, 176, 126, 0.36);
+            backdrop-filter: blur(8px);
+        }
+        .lock-device-id {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            color: #FDE68A;
+            background: rgba(0, 0, 0, 0.32);
+            border: 1px dashed rgba(230, 176, 126, 0.45);
+            border-radius: 12px;
+            padding: 9px 10px;
+            margin: 6px 0 10px;
+            user-select: all;
+            -webkit-user-select: all;
+        }
+        .lock-primary-btn {
+            width: 100%;
+            margin-top: 12px;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 18px;
+            font-size: 15px;
+            font-weight: 800;
+            color: #FFFFFF;
+            background: linear-gradient(135deg, #D59864 0%, #AE713F 100%);
+            box-shadow: 0 10px 24px rgba(174, 113, 63, 0.38);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .lock-primary-btn:active { transform: scale(0.97); }
+        .lock-wa-btn {
+            flex: 1;
+            border: 1px solid rgba(74, 222, 128, 0.45);
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #DCFCE7;
+            background: rgba(22, 163, 74, 0.25);
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .lock-copy-btn {
+            flex: 1;
+            border: 1px solid rgba(255, 255, 255, 0.24);
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            font-weight: 800;
+            color: #F3F4F6;
+            background: rgba(255, 255, 255, 0.10);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+        .settings-device-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 8px 10px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.05);
+            border: 1px dashed var(--border-strong);
+            margin-bottom: 10px;
+        }
+        .settings-device-code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--text-primary);
+            user-select: all;
+            -webkit-user-select: all;
         }
         .sommelier-fab {
             background: linear-gradient(135deg, #5E1E28 0%, #9E2A2B 58%, #C58855 150%);
@@ -3630,7 +3727,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.64)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.65)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3701,7 +3798,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.64)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.65)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4199,60 +4296,59 @@
                         <strong style="font-size:15px;">🔐 Attivazione &amp; Licenza</strong>
                         <span id="app-activation-badge" class="phase-pill past">Disattivata</span>
                     </div>
+                    <div class="settings-device-row">
+                        <div>
+                            <div style="font-size:10.5px; font-weight:800; text-transform:uppercase; color:var(--text-secondary);">ID di questo dispositivo</div>
+                            <div id="settings-device-id" class="settings-device-code">EW-0000-0000</div>
+                        </div>
+                        <button type="button" id="settings-copy-device-id-btn" class="btn-secondary" style="padding:6px 10px; font-size:12px;">📋 Copia</button>
+                    </div>
                     <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
-                        L'applicazione è bloccata. Inserisci un codice prova di 7 giorni oppure il codice definitivo a 6 cifre.
+                        L'applicazione è bloccata. Inserisci il codice a 6 cifre legato al tuo ID Dispositivo.
                     </p>
                     <div style="display:flex; flex-direction:column; gap:8px;">
                         <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">🔑 Inserisci codice di attivazione (6 cifre)</button>
-                        <button type="button" id="upgrade-permanent-btn" class="btn-secondary hidden" style="width:100%; border-color:#86EFAC; color:#15803D; background:#F0FDF4;">🔓 Passa a licenza definitiva (Codice Master)</button>
-                        <button type="button" id="open-owner-panel-btn" class="btn-secondary" style="width:100%; font-size:12.5px;">👑 Area Proprietario (Genera / Imposta codice prova 7 giorni)</button>
+                        <button type="button" id="upgrade-permanent-btn" class="btn-secondary hidden" style="width:100%; border-color:#86EFAC; color:#15803D; background:#F0FDF4;">🔓 Attiva licenza definitiva (Codice 6 cifre)</button>
+                        <button type="button" id="open-owner-panel-btn" class="btn-secondary" style="width:100%; font-size:12.5px;">👑 Area Proprietario (Genera codici per ID Dispositivo)</button>
                     </div>
 
                     <div id="owner-license-panel" class="owner-panel-box hidden">
-                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                            <strong style="font-size:13.5px; color:#F6D8B8;">👑 Gestione Codici Prova (7 giorni)</strong>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <strong style="font-size:13.5px; color:#F6D8B8;">👑 Generatore Codici Remoti (Offline)</strong>
                             <button type="button" id="close-owner-panel-btn" class="btn-secondary" style="padding:4px 8px; font-size:11px; background:#2A2E35; color:#FFF; border-color:#4B525C;">Chiudi</button>
                         </div>
 
-                        <div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12);">
-                            <label class="form-label" style="margin-bottom:4px;">1. Codice Prova 7g a distanza (per altri telefoni)</label>
-                            <div class="form-grid" style="gap:8px; margin-bottom:6px;">
-                                <div>
-                                    <label class="form-label" for="owner-trial-slot" style="font-size:11px; color:#D1D5DB;">Variante codice</label>
-                                    <select id="owner-trial-slot" class="form-select" style="padding:7px 8px; font-size:13px; background:#2A2E35; color:#FFF; border-color:#4B525C;">
-                                        <option value="1">Codice #1</option>
-                                        <option value="2">Codice #2</option>
-                                        <option value="3">Codice #3</option>
-                                        <option value="4">Codice #4</option>
-                                        <option value="5">Codice #5</option>
-                                        <option value="6">Codice #6</option>
-                                        <option value="7">Codice #7</option>
-                                        <option value="8">Codice #8</option>
-                                        <option value="9">Codice #9</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="form-label" for="owner-trial-date" style="font-size:11px; color:#D1D5DB;">Valido da data</label>
-                                    <input type="date" id="owner-trial-date" class="form-input" style="padding:7px 8px; font-size:13px; background:#2A2E35; color:#FFF; border-color:#4B525C;">
-                                </div>
-                            </div>
-                            <div id="owner-daily-code" class="owner-code-display">------</div>
-                            <div class="form-helper" style="margin-bottom:8px;">Invia queste 6 cifre a chi prova l'app: una volta inserito sblocca l'app per 7 giorni esatti, poi si blocca e servirà il tuo Codice Master.</div>
-                            <button type="button" id="owner-copy-daily-btn" class="btn-primary" style="width:100%; padding:9px 14px; font-size:13px;">📋 Copia codice prova 7 giorni</button>
-                        </div>
-
-                        <div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12);">
-                            <label class="form-label" for="owner-custom-trial-input">2. Decidi un codice prova libero (6 cifre su questo telefono)</label>
+                        <div style="margin-bottom:12px;">
+                            <label class="form-label" for="owner-target-device-id">ID Dispositivo ricevuto su WhatsApp</label>
                             <div style="display:flex; gap:6px; margin-top:4px;">
-                                <input type="tel" id="owner-custom-trial-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" class="form-input" style="flex:1; padding:8px 10px; font-size:14px; background:#2A2E35; color:#FFF; border-color:#4B525C; letter-spacing:0.15em;" placeholder="es. 482910">
-                                <button type="button" id="owner-save-custom-trial-btn" class="btn-primary" style="padding:8px 12px; font-size:12.5px; border-radius:10px;">Salva</button>
+                                <input type="text" id="owner-target-device-id" class="form-input" style="flex:1; padding:8px 10px; font-size:13.5px; background:#2A2E35; color:#FFF; border-color:#4B525C; text-transform:uppercase; font-family:ui-monospace,monospace;" placeholder="Incolla EW-XXXX-XXXX o messaggio" autocomplete="off">
+                                <button type="button" id="owner-use-my-id-btn" class="btn-secondary" style="padding:8px 10px; font-size:11.5px; background:#2A2E35; color:#E6B07E; border-color:#5A6270;" title="Usa ID di questo telefono">Mio ID</button>
                             </div>
-                            <div id="owner-custom-trial-status" class="form-helper">Imposta qualsiasi codice di 6 cifre a tua scelta: chi lo inserisce attiva 7 giorni di prova (utilizzabile una sola volta).</div>
+                            <div id="owner-parsed-id-hint" class="form-helper">Incolla l'ID (o tutto il messaggio WhatsApp) dell'amico: entrambi i codici sotto funzioneranno SOLO sul suo telefono.</div>
                         </div>
 
-                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                            <button type="button" id="owner-start-trial-now-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#FDE68A; border-color:#5A6270;">⏱️ Avvia prova 7g ora</button>
-                            <button type="button" id="owner-reset-trial-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#D1D5DB; border-color:#5A6270;">♻️ Resetta prova</button>
+                        <div style="margin-bottom:12px; padding:10px; border-radius:12px; background:rgba(255,255,255,0.04); border:1px solid rgba(230,176,126,0.28);">
+                            <div style="font-size:11.5px; font-weight:800; color:#FDE68A;">1. ⏱️ Codice Prova 7 giorni (monouso per quell'ID)</div>
+                            <div id="owner-device-trial-code" class="owner-code-display">------</div>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" id="owner-copy-trial-btn" class="btn-primary" style="flex:1; padding:8px 10px; font-size:12.5px;">📋 Copia</button>
+                                <button type="button" id="owner-wa-trial-btn" class="lock-wa-btn" style="flex:1; border-radius:999px;">💬 WhatsApp</button>
+                            </div>
+                        </div>
+
+                        <div style="margin-bottom:12px; padding:10px; border-radius:12px; background:rgba(22,163,74,0.08); border:1px solid rgba(134,239,172,0.30);">
+                            <div style="font-size:11.5px; font-weight:800; color:#86EFAC;">2. 🔓 Codice Licenza Definitiva (per sempre, solo quell'ID)</div>
+                            <div id="owner-device-perm-code" class="owner-code-display perm">------</div>
+                            <div class="form-helper" style="margin:0 0 8px;">Non è il tuo Codice Master: sblocca per sempre solo quel telefono e non permette di aprire l'Area Proprietario.</div>
+                            <div style="display:flex; gap:6px;">
+                                <button type="button" id="owner-copy-perm-btn" class="btn-primary" style="flex:1; padding:8px 10px; font-size:12.5px; background:#16A34A;">📋 Copia</button>
+                                <button type="button" id="owner-wa-perm-btn" class="lock-wa-btn" style="flex:1; border-radius:999px;">💬 WhatsApp</button>
+                            </div>
+                        </div>
+
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; padding-top:10px; border-top:1px solid rgba(255,255,255,0.12);">
+                            <button type="button" id="owner-start-trial-now-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#FDE68A; border-color:#5A6270;">⏱️ Prova 7g qui</button>
+                            <button type="button" id="owner-reset-trial-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#D1D5DB; border-color:#5A6270;">♻️ Resetta prova qui</button>
                         </div>
                     </div>
                 </div>
@@ -4443,7 +4539,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.64) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.65) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4454,7 +4550,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.64 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.65 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -5013,24 +5109,35 @@
         <div style="font-size:12px; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#E6B07E;">ENIKASTWINE</div>
         <div class="app-lock-center">
             <span id="app-lock-badge" class="app-lock-badge">● Applicazione non attiva</span>
-            <svg width="92" height="92" viewBox="0 0 92 92" fill="none" style="margin-bottom:8px;">
+            <svg width="84" height="84" viewBox="0 0 92 92" fill="none" style="margin-bottom:6px;">
                 <circle cx="46" cy="46" r="42" fill="rgba(255,255,255,0.04)" stroke="rgba(230,176,126,0.45)" stroke-width="2"/>
                 <path d="M32 23H60C60 39 54 49 46 49C38 49 32 39 32 23Z" fill="rgba(158,42,43,0.42)" stroke="#F2D4AE" stroke-width="2.6" stroke-linejoin="round"/>
                 <path d="M33.5 34.5H58.5C57.2 43 52.3 48.5 46 48.5C39.7 48.5 34.8 43 33.5 34.5Z" fill="#9E2A2B"/>
                 <path d="M46 49V67M36 67H56" stroke="#F2D4AE" stroke-width="2.6" stroke-linecap="round"/>
             </svg>
             <div id="app-lock-title" class="app-lock-title">In attesa di attivazione</div>
-            <p id="app-lock-desc" class="app-lock-desc">Questa applicazione è protetta e richiede l'attivazione locale dall'area Impostazioni.</p>
+            <p id="app-lock-desc" class="app-lock-desc">Invia il tuo ID Dispositivo su WhatsApp per ricevere il codice personale a 6 cifre (prova 7 giorni o licenza definitiva).</p>
+
+            <div class="lock-device-card">
+                <div style="font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; color:#E6B07E;">Il tuo ID Dispositivo</div>
+                <div id="lock-device-id" class="lock-device-id">EW-0000-0000</div>
+                <div style="display:flex; gap:8px;">
+                    <button type="button" id="lock-copy-id-btn" class="lock-copy-btn">📋 Copia ID</button>
+                    <button type="button" id="lock-wa-id-btn" class="lock-wa-btn">💬 Invia su WhatsApp</button>
+                </div>
+            </div>
+
+            <button type="button" id="lock-enter-code-btn" class="lock-primary-btn">🔑 Inserisci codice di attivazione (6 cifre)</button>
         </div>
-        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%;">
+        <div style="display:flex; flex-direction:column; align-items:center; gap:10px; width:100%; margin-top:16px;">
             <button type="button" class="app-lock-admin-btn" data-action="open-settings">
-                <svg viewBox="0 0 24 24" style="width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
+                <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round;">
                     <circle cx="12" cy="12" r="3"/>
                     <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/>
                 </svg>
-                <span>Impostazioni / Attivazione</span>
+                <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.64 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.65 · © Enikast</div>
         </div>
     </div>
 
@@ -5086,7 +5193,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.64):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.65):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5118,6 +5225,7 @@
             const KEY_CELLAR_NOTES = 'enikastwine_cellar_notes_v1';
             const KEY_SOMMELIER_PERSONA = 'enikastwine_sommelier_persona_v1';
             const KEY_LICENSE_DATA = 'enikastwine_license_v1';
+            const KEY_DEVICE_ID = 'enikastwine_device_id_v1';
             const KEY_NAV_STYLE = 'enikastwine_nav_style_v1';
 
             const SOMMELIER_PAGES = [
@@ -5350,7 +5458,8 @@
             const ADMIN_PIN_HASH = 'd0f332074d14c7964662908913f4f9d65d43ead9034f5ef5b6b1f906ddf3ad94';
             const MASTER_PIN_SALT = 'EnikastWine#MasterLicense#2026:';
             const MASTER_PIN_HASH = 'e17649c758ce82f87c439ee00058dd8a9196701b2f07b9d207feab3fb788929a';
-            const TRIAL_TOKEN_SALT = 'EnikastWine#Trial7d#2026:';
+            const TRIAL_DEVICE_SALT = 'EnikastWine#DeviceTrial7d#2026:';
+            const PERM_DEVICE_SALT = 'EnikastWine#DevicePerm#2026:';
             const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
             let adminPinBuffer = '';
             let adminPinFailCount = 0;
@@ -7322,7 +7431,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.64 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.65 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -9380,35 +9489,74 @@
                 return out;
             }
 
-            function formatDateKeyLocal(dt) {
-                const d = dt instanceof Date ? dt : new Date();
-                const y = d.getFullYear();
-                const m = String(d.getMonth() + 1).padStart(2, '0');
-                const day = String(d.getDate()).padStart(2, '0');
-                return y + '-' + m + '-' + day;
+            function normalizeDeviceId(raw) {
+                const upper = String(raw || '').toUpperCase();
+                const direct = upper.match(/EW[-\s]?([A-Z0-9]{4})[-\s]?([A-Z0-9]{4})/);
+                if (direct) return 'EW-' + direct[1] + '-' + direct[2];
+                const clean = upper.replace(/[^A-Z0-9]/g, '');
+                if (clean.length === 8) return 'EW-' + clean.slice(0, 4) + '-' + clean.slice(4, 8);
+                if (clean.length === 10 && clean.startsWith('EW')) return 'EW-' + clean.slice(2, 6) + '-' + clean.slice(6, 10);
+                return '';
             }
 
-            function computeDailyTrialCode(dateKey, slot) {
-                const rawHash = sha256Hex(TRIAL_TOKEN_SALT + String(dateKey || '') + '#' + String(slot || 1));
-                const num = parseInt(rawHash.slice(0, 8), 16) % 1000000;
-                return String(num).padStart(6, '0');
-            }
-
-            function isValidDailyTrialCode(code6) {
-                if (!/^\d{6}$/.test(String(code6 || ''))) return false;
-                const now = new Date();
-                const offsets = [0, -1, 1];
-                for (let oi = 0; oi < offsets.length; oi++) {
-                    const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offsets[oi]);
-                    const dk = formatDateKeyLocal(dt);
-                    for (let slot = 1; slot <= 9; slot++) {
-                        if (computeDailyTrialCode(dk, slot) === code6) return true;
+            function generateRandomDeviceId() {
+                const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+                let chars = '';
+                try {
+                    if (window.crypto && window.crypto.getRandomValues) {
+                        const arr = new Uint32Array(8);
+                        window.crypto.getRandomValues(arr);
+                        for (let i = 0; i < 8; i++) chars += alphabet[arr[i] % alphabet.length];
                     }
+                } catch (e) {}
+                while (chars.length < 8) {
+                    chars += alphabet[Math.floor(Math.random() * alphabet.length)];
                 }
-                return false;
+                return 'EW-' + chars.slice(0, 4) + '-' + chars.slice(4, 8);
+            }
+
+            function getOrCreateDeviceId() {
+                let id = '';
+                try { id = normalizeDeviceId(localStorage.getItem(KEY_DEVICE_ID) || ''); } catch (e) {}
+                if (!id) {
+                    try {
+                        const rawLic = JSON.parse(localStorage.getItem(KEY_LICENSE_DATA) || 'null');
+                        if (rawLic && rawLic.deviceId) id = normalizeDeviceId(rawLic.deviceId);
+                    } catch (e) {}
+                }
+                if (!id) id = generateRandomDeviceId();
+                try { localStorage.setItem(KEY_DEVICE_ID, id); } catch (e) {}
+                return id;
+            }
+
+            function computeDeviceTrialCode(deviceId) {
+                const norm = normalizeDeviceId(deviceId);
+                if (!norm) return '';
+                const rawHash = sha256Hex(TRIAL_DEVICE_SALT + norm);
+                let num = parseInt(rawHash.slice(0, 8), 16) % 1000000;
+                let code = String(num).padStart(6, '0');
+                if (sha256Hex(MASTER_PIN_SALT + code) === MASTER_PIN_HASH) {
+                    code = String((num + 7) % 1000000).padStart(6, '0');
+                }
+                return code;
+            }
+
+            function computeDevicePermanentCode(deviceId) {
+                const norm = normalizeDeviceId(deviceId);
+                if (!norm) return '';
+                const trialCode = computeDeviceTrialCode(norm);
+                const rawHash = sha256Hex(PERM_DEVICE_SALT + norm);
+                let num = parseInt(rawHash.slice(0, 8), 16) % 1000000;
+                let code = String(num).padStart(6, '0');
+                while (code === trialCode || sha256Hex(MASTER_PIN_SALT + code) === MASTER_PIN_HASH) {
+                    num = (num + 13) % 1000000;
+                    code = String(num).padStart(6, '0');
+                }
+                return code;
             }
 
             function loadLicenseData() {
+                const devId = getOrCreateDeviceId();
                 let data = null;
                 try {
                     data = JSON.parse(localStorage.getItem(KEY_LICENSE_DATA) || 'null');
@@ -9417,14 +9565,16 @@
                     let legacyActive = false;
                     try { legacyActive = localStorage.getItem(KEY_APP_ACTIVE) === '1'; } catch (e) {}
                     data = {
+                        deviceId: devId,
                         mode: legacyActive ? 'permanent' : 'none',
                         activatedAt: legacyActive ? Date.now() : null,
                         expiresAt: null,
                         lastSeenAt: legacyActive ? Date.now() : null,
-                        trialUsed: false,
-                        customTrialHash: null,
-                        customTrialSetAt: null
+                        trialUsed: false
                     };
+                    saveLicenseData(data);
+                } else if (!data.deviceId) {
+                    data.deviceId = devId;
                     saveLicenseData(data);
                 }
                 return data;
@@ -9432,6 +9582,7 @@
 
             function saveLicenseData(data) {
                 try {
+                    if (!data.deviceId) data.deviceId = getOrCreateDeviceId();
                     localStorage.setItem(KEY_LICENSE_DATA, JSON.stringify(data));
                     localStorage.setItem(KEY_APP_ACTIVE, (data.mode === 'permanent' || data.mode === 'trial') ? '1' : '0');
                 } catch (e) {}
@@ -9482,6 +9633,41 @@
                 });
             }
 
+            function copyTextWithFallback(text, okMsg) {
+                if (!text) return;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(function () {
+                        showToast(okMsg || 'Copiato ✓', 'success');
+                    }).catch(function () {
+                        showToast(text, 'success');
+                    });
+                } else {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        ta.style.cssText = 'position:fixed;opacity:0;pointer-events:none;';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        ta.remove();
+                        showToast(okMsg || 'Copiato ✓', 'success');
+                    } catch (e) {
+                        showToast(text, 'success');
+                    }
+                }
+            }
+
+            function shareViaWhatsApp(text) {
+                if (!text) return;
+                const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+                try {
+                    const w = window.open(url, '_blank', 'noopener');
+                    if (!w) window.location.href = url;
+                } catch (e) {
+                    copyTextWithFallback(text, 'Messaggio copiato per WhatsApp ✓');
+                }
+            }
+
             function syncOwnerPanelUI() {
                 const panel = document.getElementById('owner-license-panel');
                 const openBtn = document.getElementById('open-owner-panel-btn');
@@ -9489,24 +9675,38 @@
                 if (openBtn) openBtn.classList.toggle('hidden', ownerPanelUnlocked);
                 if (!ownerPanelUnlocked) return;
 
-                const dateInp = document.getElementById('owner-trial-date');
-                if (dateInp && !dateInp.value) dateInp.value = formatDateKeyLocal(new Date());
-                const slotSel = document.getElementById('owner-trial-slot');
-                const slot = slotSel ? slotSel.value : '1';
-                const dk = (dateInp && dateInp.value) || formatDateKeyLocal(new Date());
-                const codeEl = document.getElementById('owner-daily-code');
-                if (codeEl) codeEl.textContent = computeDailyTrialCode(dk, slot);
+                const inp = document.getElementById('owner-target-device-id');
+                const hint = document.getElementById('owner-parsed-id-hint');
+                const trialEl = document.getElementById('owner-device-trial-code');
+                const permEl = document.getElementById('owner-device-perm-code');
 
-                const lic = loadLicenseData();
-                const customStatus = document.getElementById('owner-custom-trial-status');
-                if (customStatus) {
-                    customStatus.textContent = lic.customTrialHash
-                        ? '✓ Codice prova personalizzato salvato e pronto per attivare 7 giorni su questo telefono.'
-                        : 'Imposta qualsiasi codice di 6 cifre a tua scelta: chi lo inserisce attiva 7 giorni di prova (utilizzabile una sola volta).';
+                const rawVal = inp ? inp.value : '';
+                const norm = normalizeDeviceId(rawVal);
+
+                if (norm) {
+                    const tCode = computeDeviceTrialCode(norm);
+                    const pCode = computeDevicePermanentCode(norm);
+                    if (trialEl) trialEl.textContent = tCode;
+                    if (permEl) permEl.textContent = pCode;
+                    if (hint) hint.textContent = '✓ ID riconosciuto: ' + norm + ' · I codici generati funzionano SOLO su quel dispositivo.';
+                } else {
+                    if (trialEl) trialEl.textContent = '------';
+                    if (permEl) permEl.textContent = '------';
+                    if (hint) {
+                        hint.textContent = rawVal.trim()
+                            ? '⚠️ ID non valido. Formato richiesto: EW-XXXX-XXXX (puoi incollare l\'intero messaggio WhatsApp).'
+                            : 'Incolla l\'ID (o tutto il messaggio WhatsApp) dell\'amico: entrambi i codici sotto funzioneranno SOLO sul suo telefono.';
+                    }
                 }
             }
 
             function syncAppLockUI() {
+                const myId = getOrCreateDeviceId();
+                const lockIdEl = document.getElementById('lock-device-id');
+                if (lockIdEl) lockIdEl.textContent = myId;
+                const setIdEl = document.getElementById('settings-device-id');
+                if (setIdEl) setIdEl.textContent = myId;
+
                 const st = evaluateLicenseStatus();
                 const active = st.active;
                 const isExpired = st.mode === 'expired' || (!active && st.lic && st.lic.trialUsed);
@@ -9517,12 +9717,18 @@
                 const lockBadge = document.getElementById('app-lock-badge');
                 const lockTitle = document.getElementById('app-lock-title');
                 const lockDesc = document.getElementById('app-lock-desc');
+                const lockBtn = document.getElementById('lock-enter-code-btn');
                 if (lockBadge) lockBadge.textContent = isExpired ? '● Prova di 7 giorni scaduta' : '● Applicazione non attiva';
                 if (lockTitle) lockTitle.textContent = isExpired ? 'Periodo di prova terminato' : 'In attesa di attivazione';
                 if (lockDesc) {
                     lockDesc.textContent = isExpired
-                        ? 'La prova gratuita di una settimana è scaduta. Per riattivare l\'applicazione inserisci il codice definitivo nelle Impostazioni.'
-                        : 'Questa applicazione è protetta e richiede l\'attivazione locale tramite codice a 6 cifre dall\'area Impostazioni.';
+                        ? 'La prova gratuita di una settimana è terminata. Invia il tuo ID Dispositivo su WhatsApp per ricevere il codice definitivo a 6 cifre.'
+                        : 'Invia il tuo ID Dispositivo su WhatsApp per ricevere il codice personale a 6 cifre (prova 7 giorni o licenza definitiva).';
+                }
+                if (lockBtn) {
+                    lockBtn.textContent = isExpired
+                        ? '🔓 Inserisci codice definitivo (6 cifre)'
+                        : '🔑 Inserisci codice di attivazione (6 cifre)';
                 }
 
                 const card = document.getElementById('app-activation-card');
@@ -9552,16 +9758,16 @@
                 }
                 if (desc) {
                     if (st.mode === 'permanent') {
-                        desc.textContent = 'Dispositivo attivato in modo definitivo (senza scadenza). Per disattivare serve il Codice Master a 6 cifre.';
+                        desc.textContent = 'Dispositivo attivato in modo definitivo (senza scadenza).';
                     } else if (st.mode === 'trial') {
                         const expStr = st.lic.expiresAt
                             ? new Date(st.lic.expiresAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
                             : '';
-                        desc.textContent = 'Prova di 7 giorni attiva (tempo rimasto: ' + formatRemainingTrial(st.remainMs) + ', scade il ' + expStr + '). Al termine si bloccherà fino all\'inserimento del Codice Master.';
+                        desc.textContent = 'Prova di 7 giorni attiva (rimangono ' + formatRemainingTrial(st.remainMs) + ', scade il ' + expStr + '). Per sbloccarla per sempre inserisci il codice definitivo legato al tuo ID.';
                     } else if (isExpired) {
-                        desc.textContent = 'La prova di 7 giorni su questo dispositivo è scaduta e non è riattivabile con codici prova. Inserisci il Codice Master definitivo a 6 cifre.';
+                        desc.textContent = 'La prova di 7 giorni su questo dispositivo è scaduta. Inserisci il codice definitivo legato a questo ID Dispositivo.';
                     } else {
-                        desc.textContent = 'Applicazione bloccata. Premi sotto e inserisci un codice prova di 7 giorni oppure il Codice Master definitivo a 6 cifre.';
+                        desc.textContent = 'Applicazione bloccata. Inserisci il codice prova (7 giorni) o il codice definitivo legato a questo ID Dispositivo.';
                     }
                 }
                 if (btn) {
@@ -9570,7 +9776,7 @@
                         btn.textContent = '⏻ Blocca / Disattiva (Codice Master)';
                     } else {
                         btn.className = 'btn-activate-app enable';
-                        btn.textContent = isExpired ? '🔑 Sblocca con Codice Master (6 cifre)' : '🔑 Inserisci codice di attivazione (6 cifre)';
+                        btn.textContent = isExpired ? '🔓 Inserisci codice definitivo (6 cifre)' : '🔑 Inserisci codice di attivazione (6 cifre)';
                     }
                 }
                 if (upgBtn) {
@@ -9588,6 +9794,11 @@
                 saveLicenseData(lic);
                 syncAppLockUI();
                 showToast('Licenza definitiva attivata ✓', 'success');
+                try {
+                    if (localStorage.getItem(KEY_USERNAME) === null) {
+                        document.getElementById('welcome-modal').classList.remove('hidden');
+                    }
+                } catch (e) {}
             }
 
             function activateAppTrial7Days() {
@@ -9598,10 +9809,14 @@
                 lic.expiresAt = now + TRIAL_DURATION_MS;
                 lic.lastSeenAt = now;
                 lic.trialUsed = true;
-                lic.customTrialHash = null;
                 saveLicenseData(lic);
                 syncAppLockUI();
                 showToast('Prova di 7 giorni attivata ✓', 'success');
+                try {
+                    if (localStorage.getItem(KEY_USERNAME) === null) {
+                        document.getElementById('welcome-modal').classList.remove('hidden');
+                    }
+                } catch (e) {}
             }
 
             function deactivateAppNow() {
@@ -9662,28 +9877,32 @@
                 const iconEl = document.getElementById('pin-modal-icon');
                 const titleEl = document.getElementById('pin-modal-title');
                 const subEl = document.getElementById('pin-modal-subtitle');
+                const myId = getOrCreateDeviceId();
+
                 if (adminPinMode === 'activate') {
                     const st = evaluateLicenseStatus();
                     const expired = st.mode === 'expired' || (st.lic && st.lic.trialUsed);
                     if (iconEl) iconEl.textContent = '🔑';
                     if (titleEl) titleEl.textContent = expired ? 'Sblocco Definitivo' : 'Attivazione Applicazione';
-                    if (subEl) subEl.textContent = expired ? 'Prova scaduta: inserisci il Codice Master (6 cifre)' : 'Inserisci il codice prova (7g) o il Codice Master (6 cifre)';
-                } else if (adminPinMode === 'activate-master') {
+                    if (subEl) subEl.textContent = expired
+                        ? ('Prova scaduta (' + myId + '): inserisci il codice definitivo')
+                        : ('Inserisci il codice a 6 cifre ricevuto per ' + myId);
+                } else if (adminPinMode === 'activate-permanent') {
                     if (iconEl) iconEl.textContent = '🔓';
                     if (titleEl) titleEl.textContent = 'Licenza Definitiva';
-                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
+                    if (subEl) subEl.textContent = 'Inserisci il codice definitivo a 6 cifre per ' + myId;
                 } else if (adminPinMode === 'deactivate') {
                     if (iconEl) iconEl.textContent = '⏻';
                     if (titleEl) titleEl.textContent = 'Blocca Applicazione';
-                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre per confermare';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
                 } else if (adminPinMode === 'owner') {
                     if (iconEl) iconEl.textContent = '👑';
                     if (titleEl) titleEl.textContent = 'Area Proprietario';
                     if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
                 } else {
                     if (iconEl) iconEl.textContent = '🔒';
-                    if (titleEl) titleEl.textContent = 'Accesso Impostazioni';
-                    if (subEl) subEl.textContent = 'Inserisci il codice Impostazioni a 6 cifre';
+                    if (titleEl) titleEl.textContent = 'Accesso Proprietario';
+                    if (subEl) subEl.textContent = 'Inserisci il codice Impostazioni o Codice Master (6 cifre)';
                 }
 
                 updateAdminPinLockoutState();
@@ -9743,13 +9962,15 @@
                 if (adminPinBuffer.length === 6) {
                     const code = adminPinBuffer;
                     const mode = adminPinMode;
+                    const masterHash = sha256Hex(MASTER_PIN_SALT + code);
+                    const isMaster = (masterHash === MASTER_PIN_HASH);
 
                     if (mode === 'settings') {
                         const enteredHash = sha256Hex(ADMIN_PIN_SALT + code);
-                        if (enteredHash === ADMIN_PIN_HASH) {
+                        if (enteredHash === ADMIN_PIN_HASH || isMaster) {
                             adminPinFailCount = 0;
                             adminPinLockUntil = 0;
-                            ownerPanelUnlocked = false;
+                            ownerPanelUnlocked = isMaster;
                             closeAdminPinModal();
                             syncSettingsUI();
                             syncAppLockUI();
@@ -9760,9 +9981,6 @@
                         return;
                     }
 
-                    const masterHash = sha256Hex(MASTER_PIN_SALT + code);
-                    const isMaster = (masterHash === MASTER_PIN_HASH);
-
                     if (mode === 'owner') {
                         if (isMaster) {
                             adminPinFailCount = 0;
@@ -9771,18 +9989,6 @@
                             closeAdminPinModal();
                             syncOwnerPanelUI();
                             showToast('Area Proprietario sbloccata ✓', 'success');
-                        } else {
-                            triggerPinReject();
-                        }
-                        return;
-                    }
-
-                    if (mode === 'activate-master') {
-                        if (isMaster) {
-                            adminPinFailCount = 0;
-                            adminPinLockUntil = 0;
-                            closeAdminPinModal();
-                            activateAppPermanent();
                         } else {
                             triggerPinReject();
                         }
@@ -9801,20 +10007,34 @@
                         return;
                     }
 
+                    const myId = getOrCreateDeviceId();
+                    const expectedPerm = computeDevicePermanentCode(myId);
+                    const expectedTrial = computeDeviceTrialCode(myId);
+
+                    if (mode === 'activate-permanent') {
+                        if (isMaster || code === expectedPerm) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            closeAdminPinModal();
+                            activateAppPermanent();
+                        } else {
+                            triggerPinReject('Codice definitivo non valido per questo dispositivo.');
+                        }
+                        return;
+                    }
+
                     if (mode === 'activate') {
-                        if (isMaster) {
+                        if (isMaster || code === expectedPerm) {
                             adminPinFailCount = 0;
                             adminPinLockUntil = 0;
                             closeAdminPinModal();
                             activateAppPermanent();
                             return;
                         }
-                        const lic = loadLicenseData();
-                        const customHashMatch = lic.customTrialHash && (sha256Hex(TRIAL_TOKEN_SALT + 'CUSTOM:' + code) === lic.customTrialHash);
-                        const dailyMatch = isValidDailyTrialCode(code);
-                        if (customHashMatch || dailyMatch) {
+                        if (code === expectedTrial) {
+                            const lic = loadLicenseData();
                             if (lic.trialUsed) {
-                                triggerPinReject('Prova di 7g già usata. Serve il Codice Master.');
+                                triggerPinReject('Prova 7g già usata su questo telefono. Serve il codice definitivo.');
                                 return;
                             }
                             adminPinFailCount = 0;
@@ -9823,13 +10043,20 @@
                             activateAppTrial7Days();
                             return;
                         }
-                        triggerPinReject();
+                        triggerPinReject('Codice non valido per questo dispositivo (' + myId + ').');
                     }
                 }
             }
 
             function requestSettingsAccess() {
-                openAdminPinModal('settings');
+                if (isAppActive()) {
+                    ownerPanelUnlocked = false;
+                    syncSettingsUI();
+                    syncAppLockUI();
+                    document.getElementById('settings-modal').classList.remove('hidden');
+                } else {
+                    openAdminPinModal('settings');
+                }
             }
 
             /* =================================================================
@@ -11501,7 +11728,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v864_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v865_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -11573,6 +11800,26 @@
                 });
             });
 
+            safeOn('lock-enter-code-btn', 'click', function () {
+                openAdminPinModal('activate');
+            });
+
+            safeOn('lock-copy-id-btn', 'click', function () {
+                const myId = getOrCreateDeviceId();
+                copyTextWithFallback(myId, 'ID ' + myId + ' copiato ✓');
+            });
+
+            safeOn('lock-wa-id-btn', 'click', function () {
+                const myId = getOrCreateDeviceId();
+                const msg = 'Ciao! Ecco il mio ID Dispositivo EnikastWine per attivare l\'app: ' + myId;
+                shareViaWhatsApp(msg);
+            });
+
+            safeOn('settings-copy-device-id-btn', 'click', function () {
+                const myId = getOrCreateDeviceId();
+                copyTextWithFallback(myId, 'ID ' + myId + ' copiato ✓');
+            });
+
             safeOn('toggle-app-active-btn', 'click', function () {
                 if (isAppActive()) {
                     openAdminPinModal('deactivate');
@@ -11582,7 +11829,7 @@
             });
 
             safeOn('upgrade-permanent-btn', 'click', function () {
-                openAdminPinModal('activate-master');
+                openAdminPinModal('activate-permanent');
             });
 
             safeOn('open-owner-panel-btn', 'click', function () {
@@ -11594,44 +11841,46 @@
                 syncOwnerPanelUI();
             });
 
-            safeOn('owner-trial-slot', 'change', syncOwnerPanelUI);
-            safeOn('owner-trial-date', 'change', syncOwnerPanelUI);
+            safeOn('owner-target-device-id', 'input', syncOwnerPanelUI);
 
-            safeOn('owner-copy-daily-btn', 'click', function () {
-                const codeEl = document.getElementById('owner-daily-code');
-                const code = codeEl ? codeEl.textContent.trim() : '';
-                if (!/^\d{6}$/.test(code)) return;
-                const msg = 'Codice prova EnikastWine (valido 7 giorni): ' + code;
-                if (navigator.clipboard && navigator.clipboard.writeText) {
-                    navigator.clipboard.writeText(code).then(function () {
-                        showToast('Codice ' + code + ' copiato ✓', 'success');
-                    }).catch(function () {
-                        showToast(msg, 'success');
-                    });
-                } else {
-                    showToast(msg, 'success');
-                }
+            safeOn('owner-use-my-id-btn', 'click', function () {
+                const inp = document.getElementById('owner-target-device-id');
+                if (inp) inp.value = getOrCreateDeviceId();
+                syncOwnerPanelUI();
             });
 
-            safeOn('owner-save-custom-trial-btn', 'click', function () {
-                const inp = document.getElementById('owner-custom-trial-input');
-                const val = (inp ? inp.value : '').replace(/\D/g, '').trim();
-                if (!/^\d{6}$/.test(val)) {
-                    showToast('Inserisci esattamente 6 cifre numeriche.', 'error');
-                    return;
-                }
-                if (sha256Hex(MASTER_PIN_SALT + val) === MASTER_PIN_HASH) {
-                    showToast('Scegli un codice diverso dal Codice Master.', 'error');
-                    return;
-                }
-                const lic = loadLicenseData();
-                lic.customTrialHash = sha256Hex(TRIAL_TOKEN_SALT + 'CUSTOM:' + val);
-                lic.customTrialSetAt = Date.now();
-                lic.trialUsed = false;
-                saveLicenseData(lic);
-                if (inp) inp.value = '';
-                syncOwnerPanelUI();
-                showToast('Codice prova personalizzato (' + val + ') salvato ✓', 'success');
+            safeOn('owner-copy-trial-btn', 'click', function () {
+                const inp = document.getElementById('owner-target-device-id');
+                const norm = normalizeDeviceId(inp ? inp.value : '');
+                if (!norm) { showToast('Inserisci prima un ID Dispositivo valido.', 'error'); return; }
+                const code = computeDeviceTrialCode(norm);
+                copyTextWithFallback(code, 'Codice prova ' + code + ' copiato ✓');
+            });
+
+            safeOn('owner-wa-trial-btn', 'click', function () {
+                const inp = document.getElementById('owner-target-device-id');
+                const norm = normalizeDeviceId(inp ? inp.value : '');
+                if (!norm) { showToast('Inserisci prima un ID Dispositivo valido.', 'error'); return; }
+                const code = computeDeviceTrialCode(norm);
+                const msg = 'Ecco il tuo codice di prova EnikastWine (valido 7 giorni solo sul tuo telefono ' + norm + '): ' + code;
+                shareViaWhatsApp(msg);
+            });
+
+            safeOn('owner-copy-perm-btn', 'click', function () {
+                const inp = document.getElementById('owner-target-device-id');
+                const norm = normalizeDeviceId(inp ? inp.value : '');
+                if (!norm) { showToast('Inserisci prima un ID Dispositivo valido.', 'error'); return; }
+                const code = computeDevicePermanentCode(norm);
+                copyTextWithFallback(code, 'Codice definitivo ' + code + ' copiato ✓');
+            });
+
+            safeOn('owner-wa-perm-btn', 'click', function () {
+                const inp = document.getElementById('owner-target-device-id');
+                const norm = normalizeDeviceId(inp ? inp.value : '');
+                if (!norm) { showToast('Inserisci prima un ID Dispositivo valido.', 'error'); return; }
+                const code = computeDevicePermanentCode(norm);
+                const msg = 'Ecco il tuo codice definitivo EnikastWine (licenza permanente solo per il tuo telefono ' + norm + '): ' + code;
+                shareViaWhatsApp(msg);
             });
 
             safeOn('owner-start-trial-now-btn', 'click', function () {
@@ -11641,7 +11890,6 @@
             safeOn('owner-reset-trial-btn', 'click', function () {
                 const lic = loadLicenseData();
                 lic.trialUsed = false;
-                lic.customTrialHash = null;
                 if (lic.mode === 'expired') lic.mode = 'none';
                 saveLicenseData(lic);
                 syncAppLockUI();
@@ -12010,10 +12258,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.64) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.65) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.64).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.65).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12061,7 +12309,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.64)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.65)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12098,7 +12346,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.64)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.65)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -12188,7 +12436,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.64.html',
+                        name: 'index-v8.65.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -12199,7 +12447,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.64) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.65) in archivio'; }
                 }
             });
 
