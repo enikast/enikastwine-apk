@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.62 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.64 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -83,7 +83,7 @@
             width: 100%;
             margin: 0 auto;
             min-height: 100dvh;
-            padding-bottom: 92px;
+            padding-bottom: 108px;
         }
 
         /* =====================================================================
@@ -1568,7 +1568,7 @@
         .sommelier-fab {
             position: fixed;
             right: 16px;
-            bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+            bottom: calc(92px + env(safe-area-inset-bottom, 0px));
             z-index: 44;
             background: linear-gradient(135deg, #722F37 0%, #9E2A2B 100%);
             color: #FFFFFF;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.62 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.64 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.62)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.64)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.62)
+           INDICATORE GESTURE SWIPE-BACK (v8.64)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.62 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.64 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3373,11 +3373,247 @@
             border-color: rgba(197, 136, 85, 0.16);
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
-        .bottom-nav {
-            background: rgba(255, 255, 255, 0.94);
-            backdrop-filter: blur(18px);
-            -webkit-backdrop-filter: blur(18px);
+        /* =====================================================================
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.64)
+           ===================================================================== */
+        .bottom-nav-scan-btn {
+            color: #AE713F !important;
+            position: relative;
+            overflow: visible;
+            padding-top: 0 !important;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+        }
+        .bottom-nav-scan-orb {
+            width: 56px;
+            height: 56px;
+            border-radius: 999px;
+            background: #FFFFFF;
+            border: 3.5px solid #C58855;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 18px rgba(174, 113, 63, 0.34);
+            position: relative;
+            top: -24px;
+            margin-bottom: -20px;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .bottom-nav-scan-orb svg {
+            width: 26px !important;
+            height: 26px !important;
+            fill: #AE713F !important;
+            stroke: none !important;
+        }
+        .bottom-nav-scan-lbl {
+            color: #AE713F;
+            font-weight: 800;
+        }
+
+        /* Modalità 1: Versione originale ancorata in basso */
+        body.nav-mode-original .app-shell {
+            padding-bottom: 92px;
+        }
+        body.nav-mode-original .sommelier-fab {
+            bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+        }
+        body.nav-mode-original .bottom-nav {
+            left: 0;
+            right: 0;
+            bottom: 0;
+            max-width: none;
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: none;
             border-top: 1px solid rgba(197, 136, 85, 0.18);
+            box-shadow: none;
+            padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
+        }
+
+        /* Modalità 2: Barra fluttuante arrotondata con pagina che scorre sotto */
+        body.nav-mode-floating .bottom-nav {
+            left: 12px;
+            right: 12px;
+            bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+            max-width: 720px;
+            margin: 0 auto;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, var(--nav-glass-alpha, 0.55));
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 1px solid rgba(255, 255, 255, 0.58);
+            box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18), 0 2px 8px rgba(0, 0, 0, 0.06);
+            padding: 6px 6px 8px;
+        }
+
+        /* Variante vetro A: Tasti opachi su guscio in vetro traslucido */
+        body.nav-mode-floating.nav-glass-opaque-btns .bottom-nav-inner {
+            gap: 5px;
+        }
+        body.nav-mode-floating.nav-glass-opaque-btns .nav-btn:not(.bottom-nav-scan-btn) {
+            background: #FFFFFF;
+            border-radius: 16px;
+            padding: 6px 2px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+            border: 1px solid rgba(234, 236, 239, 0.9);
+            color: #6B7280;
+        }
+        body.nav-mode-floating.nav-glass-opaque-btns .nav-btn.active:not(.bottom-nav-scan-btn) {
+            background: #FFFFFF;
+            color: #111827;
+            border-color: rgba(197, 136, 85, 0.55);
+            box-shadow: 0 3px 10px rgba(174, 113, 63, 0.18);
+        }
+        body.nav-mode-floating.nav-glass-opaque-btns .bottom-nav-scan-lbl {
+            background: #FFFFFF;
+            padding: 2px 8px;
+            border-radius: 999px;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.10);
+        }
+
+        /* Variante vetro B: Fascia opaca dietro tutti i tasti + cornice vetro traslucida */
+        body.nav-mode-floating.nav-glass-opaque-strip .bottom-nav {
+            padding: 7px;
+        }
+        body.nav-mode-floating.nav-glass-opaque-strip .bottom-nav-inner {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 4px 3px 5px;
+            box-shadow: 0 2px 10px rgba(15, 23, 42, 0.09);
+        }
+
+        /* Variante vetro C: Vetro scuro fumé + tasti scuri opachi ad alto contrasto */
+        body.nav-mode-floating.nav-glass-dark-glass .bottom-nav {
+            background: rgba(20, 23, 29, var(--nav-glass-alpha, 0.62));
+            border: 1px solid rgba(230, 176, 126, 0.34);
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .bottom-nav-inner {
+            gap: 5px;
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .nav-btn:not(.bottom-nav-scan-btn) {
+            background: #1F232B;
+            border-radius: 16px;
+            padding: 6px 2px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: #9CA3AF;
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .nav-btn.active:not(.bottom-nav-scan-btn) {
+            background: #2C313C;
+            color: #FFFFFF;
+            border-color: rgba(230, 176, 126, 0.55);
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .nav-btn.active svg {
+            stroke: #F6D8B8;
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .bottom-nav-scan-orb {
+            background: #1F232B;
+            border-color: #C58855;
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .bottom-nav-scan-orb svg {
+            fill: #F6D8B8 !important;
+        }
+        body.nav-mode-floating.nav-glass-dark-glass .bottom-nav-scan-lbl {
+            background: #1F232B;
+            color: #F6D8B8;
+            padding: 2px 8px;
+            border-radius: 999px;
+            border: 1px solid rgba(230, 176, 126, 0.32);
+        }
+
+        /* Variante vetro D: Vetro satinato classico uniforme */
+        body.nav-mode-floating.nav-glass-frosted-classic .bottom-nav {
+            border-color: rgba(197, 136, 85, 0.24);
+        }
+
+        /* Anteprima dal vivo della barra nelle Impostazioni */
+        .nav-preview-stage {
+            position: relative;
+            height: 82px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: linear-gradient(135deg, #242830 0%, #5E1E28 45%, #C58855 82%, #F3DFC1 100%);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 0;
+        }
+        .nav-preview-bg-dots {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            padding: 0 12px 14px;
+            font-size: 11px;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.72);
+            letter-spacing: 0.03em;
+            pointer-events: none;
+        }
+        .nav-preview-bar {
+            position: relative;
+            z-index: 2;
+            width: calc(100% - 16px);
+            margin-bottom: 8px;
+            border-radius: 18px;
+            padding: 5px;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 4px;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            transition: all 0.2s ease;
+        }
+        .nav-preview-bar.is-original {
+            width: 100%;
+            margin-bottom: 0;
+            border-radius: 0;
+            background: rgba(255, 255, 255, 0.96) !important;
+            border-top: 1px solid #EAECEF;
+        }
+        .nav-preview-item {
+            text-align: center;
+            font-size: 9px;
+            font-weight: 800;
+            padding: 5px 2px;
+            border-radius: 10px;
+            color: #6B7280;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nav-preview-item.active { color: #111827; }
+
+        /* Pannello Proprietario (Codici prova 7 giorni) */
+        .owner-panel-box {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 14px;
+            background: #1C2026;
+            color: #F3F4F6;
+            border: 1px solid rgba(230, 176, 126, 0.40);
+        }
+        .owner-panel-box .form-label { color: #E6B07E; font-size: 12px; }
+        .owner-panel-box .form-helper { color: #9CA3AF; }
+        .owner-code-display {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 26px;
+            font-weight: 900;
+            letter-spacing: 0.22em;
+            text-align: center;
+            padding: 10px 8px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px dashed rgba(230, 176, 126, 0.55);
+            color: #FDE68A;
+            margin: 8px 0;
         }
         .sommelier-fab {
             background: linear-gradient(135deg, #5E1E28 0%, #9E2A2B 58%, #C58855 150%);
@@ -3394,7 +3630,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.62)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.64)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3465,7 +3701,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.62)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.64)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -3752,13 +3988,13 @@
                 <svg viewBox="0 0 24 24"><path d="M7 3h2v3l1.5 2.5V21h-5V8.5L7 6V3Z"/><path d="M15 3h2v3l1.5 2.5V21h-5V8.5L15 6V3Z"/></svg>
                 <span>I miei vini</span>
             </button>
-            <button type="button" class="nav-btn" data-action="open-scanner" title="Scansiona etichetta e recensioni" style="color:#AE713F; position:relative; overflow:visible; padding-top:0; display:flex; flex-direction:column; align-items:center; justify-content:flex-end;">
-                <span style="width:56px; height:56px; border-radius:999px; background:#FFFFFF; border:3.5px solid #C58855; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(174,113,63,0.34); position:relative; top:-24px; margin-bottom:-20px;">
-                    <svg viewBox="0 0 24 24" style="width:26px; height:26px; fill:#AE713F; stroke:none;">
+            <button type="button" class="nav-btn bottom-nav-scan-btn" data-action="open-scanner" title="Scansiona etichetta e recensioni">
+                <span class="bottom-nav-scan-orb">
+                    <svg viewBox="0 0 24 24">
                         <path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v8.5A2.5 2.5 0 0 0 5 20h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.25a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/>
                     </svg>
                 </span>
-                <span style="color:#AE713F; font-weight:800;">Scansiona</span>
+                <span class="bottom-nav-scan-lbl">Scansiona</span>
             </button>
             <button type="button" class="nav-btn" data-action="open-taste" title="Profilo e Il mio Gusto">
                 <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -3960,13 +4196,65 @@
             <div class="modal-body">
                 <div id="app-activation-card" class="activation-card is-inactive">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                        <strong style="font-size:15px;">🔐 Attivazione Locale</strong>
+                        <strong style="font-size:15px;">🔐 Attivazione &amp; Licenza</strong>
                         <span id="app-activation-badge" class="phase-pill past">Disattivata</span>
                     </div>
                     <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
-                        L'applicazione è attualmente bloccata. Attivala localmente per consentirne l'utilizzo su questo dispositivo.
+                        L'applicazione è bloccata. Inserisci un codice prova di 7 giorni oppure il codice definitivo a 6 cifre.
                     </p>
-                    <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">✓ Attiva applicazione</button>
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">🔑 Inserisci codice di attivazione (6 cifre)</button>
+                        <button type="button" id="upgrade-permanent-btn" class="btn-secondary hidden" style="width:100%; border-color:#86EFAC; color:#15803D; background:#F0FDF4;">🔓 Passa a licenza definitiva (Codice Master)</button>
+                        <button type="button" id="open-owner-panel-btn" class="btn-secondary" style="width:100%; font-size:12.5px;">👑 Area Proprietario (Genera / Imposta codice prova 7 giorni)</button>
+                    </div>
+
+                    <div id="owner-license-panel" class="owner-panel-box hidden">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                            <strong style="font-size:13.5px; color:#F6D8B8;">👑 Gestione Codici Prova (7 giorni)</strong>
+                            <button type="button" id="close-owner-panel-btn" class="btn-secondary" style="padding:4px 8px; font-size:11px; background:#2A2E35; color:#FFF; border-color:#4B525C;">Chiudi</button>
+                        </div>
+
+                        <div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12);">
+                            <label class="form-label" style="margin-bottom:4px;">1. Codice Prova 7g a distanza (per altri telefoni)</label>
+                            <div class="form-grid" style="gap:8px; margin-bottom:6px;">
+                                <div>
+                                    <label class="form-label" for="owner-trial-slot" style="font-size:11px; color:#D1D5DB;">Variante codice</label>
+                                    <select id="owner-trial-slot" class="form-select" style="padding:7px 8px; font-size:13px; background:#2A2E35; color:#FFF; border-color:#4B525C;">
+                                        <option value="1">Codice #1</option>
+                                        <option value="2">Codice #2</option>
+                                        <option value="3">Codice #3</option>
+                                        <option value="4">Codice #4</option>
+                                        <option value="5">Codice #5</option>
+                                        <option value="6">Codice #6</option>
+                                        <option value="7">Codice #7</option>
+                                        <option value="8">Codice #8</option>
+                                        <option value="9">Codice #9</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="form-label" for="owner-trial-date" style="font-size:11px; color:#D1D5DB;">Valido da data</label>
+                                    <input type="date" id="owner-trial-date" class="form-input" style="padding:7px 8px; font-size:13px; background:#2A2E35; color:#FFF; border-color:#4B525C;">
+                                </div>
+                            </div>
+                            <div id="owner-daily-code" class="owner-code-display">------</div>
+                            <div class="form-helper" style="margin-bottom:8px;">Invia queste 6 cifre a chi prova l'app: una volta inserito sblocca l'app per 7 giorni esatti, poi si blocca e servirà il tuo Codice Master.</div>
+                            <button type="button" id="owner-copy-daily-btn" class="btn-primary" style="width:100%; padding:9px 14px; font-size:13px;">📋 Copia codice prova 7 giorni</button>
+                        </div>
+
+                        <div style="margin-bottom:12px; padding-bottom:12px; border-bottom:1px solid rgba(255,255,255,0.12);">
+                            <label class="form-label" for="owner-custom-trial-input">2. Decidi un codice prova libero (6 cifre su questo telefono)</label>
+                            <div style="display:flex; gap:6px; margin-top:4px;">
+                                <input type="tel" id="owner-custom-trial-input" maxlength="6" inputmode="numeric" pattern="[0-9]{6}" class="form-input" style="flex:1; padding:8px 10px; font-size:14px; background:#2A2E35; color:#FFF; border-color:#4B525C; letter-spacing:0.15em;" placeholder="es. 482910">
+                                <button type="button" id="owner-save-custom-trial-btn" class="btn-primary" style="padding:8px 12px; font-size:12.5px; border-radius:10px;">Salva</button>
+                            </div>
+                            <div id="owner-custom-trial-status" class="form-helper">Imposta qualsiasi codice di 6 cifre a tua scelta: chi lo inserisce attiva 7 giorni di prova (utilizzabile una sola volta).</div>
+                        </div>
+
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" id="owner-start-trial-now-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#FDE68A; border-color:#5A6270;">⏱️ Avvia prova 7g ora</button>
+                            <button type="button" id="owner-reset-trial-btn" class="btn-secondary" style="flex:1; padding:8px 10px; font-size:12px; background:#2A2E35; color:#D1D5DB; border-color:#5A6270;">♻️ Resetta prova</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
@@ -3974,6 +4262,44 @@
                     <div class="form-group" style="margin-bottom:0;">
                         <label class="form-label" for="settings-user-name">Il tuo nome (mostrato nella Home)</label>
                         <input type="text" id="settings-user-name" class="form-input" placeholder="es. Marco" maxlength="32">
+                    </div>
+                </div>
+
+                <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
+                        <strong style="font-size:15px;">🎨 Barra Inferiore &amp; Vetro</strong>
+                        <span id="nav-style-badge" class="phase-pill" style="font-size:11px; padding:3px 9px;">Fluttuante</span>
+                    </div>
+                    <div class="nav-preview-stage">
+                        <div class="nav-preview-bg-dots"><span>BAROLO 2019</span><span>•</span><span>AMARONE</span><span>•</span><span>CHAMPAGNE</span></div>
+                        <div id="nav-preview-bar" class="nav-preview-bar">
+                            <span class="nav-preview-item active">Home</span>
+                            <span class="nav-preview-item">Vini</span>
+                            <span class="nav-preview-item" style="color:#AE713F;">Scans.</span>
+                            <span class="nav-preview-item">Profilo</span>
+                            <span class="nav-preview-item">Cibo</span>
+                        </div>
+                    </div>
+                    <div class="seg-bar" style="grid-template-columns:1fr 1fr; margin-bottom:10px;">
+                        <button type="button" class="seg-btn active" data-nav-layout="floating">✨ Fluttuante</button>
+                        <button type="button" class="seg-btn" data-nav-layout="original">▬ Originale</button>
+                    </div>
+                    <div id="nav-glass-options-wrap">
+                        <div class="form-label" style="font-size:12.5px; margin-bottom:6px;">Stile vetro e leggibilità tasti</div>
+                        <div style="display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:12px;">
+                            <button type="button" class="pill-btn active" data-nav-glass="opaque-btns" style="text-align:center; padding:8px 6px; font-size:12px;">🪟 Tasti opachi</button>
+                            <button type="button" class="pill-btn" data-nav-glass="opaque-strip" style="text-align:center; padding:8px 6px; font-size:12px;">▭ Fascia opaca</button>
+                            <button type="button" class="pill-btn" data-nav-glass="dark-glass" style="text-align:center; padding:8px 6px; font-size:12px;">🌑 Vetro scuro</button>
+                            <button type="button" class="pill-btn" data-nav-glass="frosted-classic" style="text-align:center; padding:8px 6px; font-size:12px;">❄️ Vetro satinato</button>
+                        </div>
+                        <div class="slider-row" style="margin-bottom:0;">
+                            <div class="slider-header" style="font-size:12.5px;">
+                                <span>Opacità vetro esterno</span>
+                                <span id="nav-glass-alpha-val">55%</span>
+                            </div>
+                            <input type="range" id="nav-glass-alpha-slider" min="15" max="85" step="5" value="55">
+                            <div class="form-helper">Più basso = si intravede di più la pagina che scorre sotto; i tasti restano ben leggibili.</div>
+                        </div>
                     </div>
                 </div>
 
@@ -4117,7 +4443,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.62) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.64) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4128,7 +4454,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.62 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.64 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4704,7 +5030,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.62 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.64 · © Enikast</div>
         </div>
     </div>
 
@@ -4715,9 +5041,9 @@
         <div class="pin-sheet">
             <div class="pin-sheet-top">
                 <button type="button" class="pin-close-btn" data-close-modal="admin-pin" aria-label="Chiudi">✕</button>
-                <div style="font-size:26px; margin-bottom:4px;">🔒</div>
-                <div style="font-size:17px; font-weight:800;">Accesso Impostazioni</div>
-                <div style="font-size:12.5px; color:#CBD5E1; margin-top:2px;">Inserisci il codice numerico a 6 cifre</div>
+                <div id="pin-modal-icon" style="font-size:26px; margin-bottom:4px;">🔒</div>
+                <div id="pin-modal-title" style="font-size:17px; font-weight:800;">Accesso Impostazioni</div>
+                <div id="pin-modal-subtitle" style="font-size:12.5px; color:#CBD5E1; margin-top:2px;">Inserisci il codice numerico a 6 cifre</div>
                 <div id="pin-dots" class="pin-dots">
                     <span class="pin-dot"></span>
                     <span class="pin-dot"></span>
@@ -4760,7 +5086,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.62):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.64):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -4791,6 +5117,8 @@
             const KEY_APP_ACTIVE = 'enikastwine_app_active_v1';
             const KEY_CELLAR_NOTES = 'enikastwine_cellar_notes_v1';
             const KEY_SOMMELIER_PERSONA = 'enikastwine_sommelier_persona_v1';
+            const KEY_LICENSE_DATA = 'enikastwine_license_v1';
+            const KEY_NAV_STYLE = 'enikastwine_nav_style_v1';
 
             const SOMMELIER_PAGES = [
                 { key: 'chat', icon: '💬', label: 'Chat Sommelier', desc: 'Colloquio dal pulsante flottante Sommelier AI' },
@@ -5020,10 +5348,17 @@
             // Codice PIN a 6 cifre salvato come impronta cifrata SHA-256 (solo locale)
             const ADMIN_PIN_SALT = 'EnikastWine#AdminPin#2026:';
             const ADMIN_PIN_HASH = 'd0f332074d14c7964662908913f4f9d65d43ead9034f5ef5b6b1f906ddf3ad94';
+            const MASTER_PIN_SALT = 'EnikastWine#MasterLicense#2026:';
+            const MASTER_PIN_HASH = 'e17649c758ce82f87c439ee00058dd8a9196701b2f07b9d207feab3fb788929a';
+            const TRIAL_TOKEN_SALT = 'EnikastWine#Trial7d#2026:';
+            const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
             let adminPinBuffer = '';
             let adminPinFailCount = 0;
             let adminPinLockUntil = 0;
             let adminPinTimer = null;
+            let adminPinMode = 'settings';
+            let ownerPanelUnlocked = false;
+            let navStyleCfg = { layout: 'floating', glass: 'opaque-btns', alpha: 55 };
 
             const KEY_MODELS_CACHE = 'enikastwine_available_models_v1';
             let DEFAULT_MODEL = 'gemini-2.5-flash-lite';
@@ -6987,7 +7322,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.62 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.64 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -9045,8 +9380,99 @@
                 return out;
             }
 
+            function formatDateKeyLocal(dt) {
+                const d = dt instanceof Date ? dt : new Date();
+                const y = d.getFullYear();
+                const m = String(d.getMonth() + 1).padStart(2, '0');
+                const day = String(d.getDate()).padStart(2, '0');
+                return y + '-' + m + '-' + day;
+            }
+
+            function computeDailyTrialCode(dateKey, slot) {
+                const rawHash = sha256Hex(TRIAL_TOKEN_SALT + String(dateKey || '') + '#' + String(slot || 1));
+                const num = parseInt(rawHash.slice(0, 8), 16) % 1000000;
+                return String(num).padStart(6, '0');
+            }
+
+            function isValidDailyTrialCode(code6) {
+                if (!/^\d{6}$/.test(String(code6 || ''))) return false;
+                const now = new Date();
+                const offsets = [0, -1, 1];
+                for (let oi = 0; oi < offsets.length; oi++) {
+                    const dt = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offsets[oi]);
+                    const dk = formatDateKeyLocal(dt);
+                    for (let slot = 1; slot <= 9; slot++) {
+                        if (computeDailyTrialCode(dk, slot) === code6) return true;
+                    }
+                }
+                return false;
+            }
+
+            function loadLicenseData() {
+                let data = null;
+                try {
+                    data = JSON.parse(localStorage.getItem(KEY_LICENSE_DATA) || 'null');
+                } catch (e) { data = null; }
+                if (!data || typeof data !== 'object') {
+                    let legacyActive = false;
+                    try { legacyActive = localStorage.getItem(KEY_APP_ACTIVE) === '1'; } catch (e) {}
+                    data = {
+                        mode: legacyActive ? 'permanent' : 'none',
+                        activatedAt: legacyActive ? Date.now() : null,
+                        expiresAt: null,
+                        lastSeenAt: legacyActive ? Date.now() : null,
+                        trialUsed: false,
+                        customTrialHash: null,
+                        customTrialSetAt: null
+                    };
+                    saveLicenseData(data);
+                }
+                return data;
+            }
+
+            function saveLicenseData(data) {
+                try {
+                    localStorage.setItem(KEY_LICENSE_DATA, JSON.stringify(data));
+                    localStorage.setItem(KEY_APP_ACTIVE, (data.mode === 'permanent' || data.mode === 'trial') ? '1' : '0');
+                } catch (e) {}
+            }
+
+            function evaluateLicenseStatus() {
+                const lic = loadLicenseData();
+                const now = Date.now();
+                if (lic.mode === 'permanent') {
+                    return { active: true, mode: 'permanent', lic: lic, remainMs: null };
+                }
+                if (lic.mode === 'trial') {
+                    const clockRolledBack = lic.lastSeenAt && (now < lic.lastSeenAt - 3600000);
+                    const expired = !lic.expiresAt || now >= lic.expiresAt;
+                    if (clockRolledBack || expired) {
+                        lic.mode = 'expired';
+                        lic.trialUsed = true;
+                        saveLicenseData(lic);
+                        return { active: false, mode: 'expired', lic: lic, remainMs: 0 };
+                    }
+                    if (!lic.lastSeenAt || now - lic.lastSeenAt > 60000) {
+                        lic.lastSeenAt = now;
+                        saveLicenseData(lic);
+                    }
+                    return { active: true, mode: 'trial', lic: lic, remainMs: Math.max(0, lic.expiresAt - now) };
+                }
+                return { active: false, mode: lic.mode || 'none', lic: lic, remainMs: 0 };
+            }
+
             function isAppActive() {
-                try { return localStorage.getItem(KEY_APP_ACTIVE) === '1'; } catch (e) { return false; }
+                return evaluateLicenseStatus().active;
+            }
+
+            function formatRemainingTrial(ms) {
+                const totalMins = Math.max(1, Math.floor(ms / 60000));
+                const days = Math.floor(totalMins / (60 * 24));
+                const hours = Math.floor((totalMins % (60 * 24)) / 60);
+                const mins = totalMins % 60;
+                if (days > 0) return days + 'g ' + hours + 'h';
+                if (hours > 0) return hours + 'h ' + mins + 'm';
+                return mins + ' min';
             }
 
             function closeAllWorkModals() {
@@ -9056,46 +9482,136 @@
                 });
             }
 
+            function syncOwnerPanelUI() {
+                const panel = document.getElementById('owner-license-panel');
+                const openBtn = document.getElementById('open-owner-panel-btn');
+                if (panel) panel.classList.toggle('hidden', !ownerPanelUnlocked);
+                if (openBtn) openBtn.classList.toggle('hidden', ownerPanelUnlocked);
+                if (!ownerPanelUnlocked) return;
+
+                const dateInp = document.getElementById('owner-trial-date');
+                if (dateInp && !dateInp.value) dateInp.value = formatDateKeyLocal(new Date());
+                const slotSel = document.getElementById('owner-trial-slot');
+                const slot = slotSel ? slotSel.value : '1';
+                const dk = (dateInp && dateInp.value) || formatDateKeyLocal(new Date());
+                const codeEl = document.getElementById('owner-daily-code');
+                if (codeEl) codeEl.textContent = computeDailyTrialCode(dk, slot);
+
+                const lic = loadLicenseData();
+                const customStatus = document.getElementById('owner-custom-trial-status');
+                if (customStatus) {
+                    customStatus.textContent = lic.customTrialHash
+                        ? '✓ Codice prova personalizzato salvato e pronto per attivare 7 giorni su questo telefono.'
+                        : 'Imposta qualsiasi codice di 6 cifre a tua scelta: chi lo inserisce attiva 7 giorni di prova (utilizzabile una sola volta).';
+                }
+            }
+
             function syncAppLockUI() {
-                const active = isAppActive();
+                const st = evaluateLicenseStatus();
+                const active = st.active;
+                const isExpired = st.mode === 'expired' || (!active && st.lic && st.lic.trialUsed);
+
                 const lockEl = document.getElementById('app-lock-screen');
                 if (lockEl) lockEl.classList.toggle('hidden', active);
+
+                const lockBadge = document.getElementById('app-lock-badge');
+                const lockTitle = document.getElementById('app-lock-title');
+                const lockDesc = document.getElementById('app-lock-desc');
+                if (lockBadge) lockBadge.textContent = isExpired ? '● Prova di 7 giorni scaduta' : '● Applicazione non attiva';
+                if (lockTitle) lockTitle.textContent = isExpired ? 'Periodo di prova terminato' : 'In attesa di attivazione';
+                if (lockDesc) {
+                    lockDesc.textContent = isExpired
+                        ? 'La prova gratuita di una settimana è scaduta. Per riattivare l\'applicazione inserisci il codice definitivo nelle Impostazioni.'
+                        : 'Questa applicazione è protetta e richiede l\'attivazione locale tramite codice a 6 cifre dall\'area Impostazioni.';
+                }
 
                 const card = document.getElementById('app-activation-card');
                 const badge = document.getElementById('app-activation-badge');
                 const desc = document.getElementById('app-activation-desc');
                 const btn = document.getElementById('toggle-app-active-btn');
+                const upgBtn = document.getElementById('upgrade-permanent-btn');
 
                 if (card) {
                     card.classList.toggle('is-active', active);
                     card.classList.toggle('is-inactive', !active);
                 }
                 if (badge) {
-                    badge.textContent = active ? 'Attiva ✓' : 'Bloccata';
-                    badge.className = 'phase-pill ' + (active ? 'peak' : 'past');
+                    if (st.mode === 'permanent') {
+                        badge.textContent = 'Definitiva ✓';
+                        badge.className = 'phase-pill peak';
+                    } else if (st.mode === 'trial') {
+                        badge.textContent = 'Prova · ' + formatRemainingTrial(st.remainMs);
+                        badge.className = 'phase-pill warn';
+                    } else if (isExpired) {
+                        badge.textContent = 'Prova scaduta';
+                        badge.className = 'phase-pill past';
+                    } else {
+                        badge.textContent = 'Bloccata';
+                        badge.className = 'phase-pill past';
+                    }
                 }
                 if (desc) {
-                    desc.textContent = active
-                        ? "Dispositivo attivato localmente: l'applicazione è sbloccata e pronta all'uso senza limiti di tempo."
-                        : "L'applicazione è bloccata. Premi sotto per attivarla localmente su questo dispositivo.";
+                    if (st.mode === 'permanent') {
+                        desc.textContent = 'Dispositivo attivato in modo definitivo (senza scadenza). Per disattivare serve il Codice Master a 6 cifre.';
+                    } else if (st.mode === 'trial') {
+                        const expStr = st.lic.expiresAt
+                            ? new Date(st.lic.expiresAt).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' })
+                            : '';
+                        desc.textContent = 'Prova di 7 giorni attiva (tempo rimasto: ' + formatRemainingTrial(st.remainMs) + ', scade il ' + expStr + '). Al termine si bloccherà fino all\'inserimento del Codice Master.';
+                    } else if (isExpired) {
+                        desc.textContent = 'La prova di 7 giorni su questo dispositivo è scaduta e non è riattivabile con codici prova. Inserisci il Codice Master definitivo a 6 cifre.';
+                    } else {
+                        desc.textContent = 'Applicazione bloccata. Premi sotto e inserisci un codice prova di 7 giorni oppure il Codice Master definitivo a 6 cifre.';
+                    }
                 }
                 if (btn) {
-                    btn.className = 'btn-activate-app ' + (active ? 'disable' : 'enable');
-                    btn.textContent = active ? '⏻ Blocca / Disattiva applicazione' : '✓ Attiva applicazione';
+                    if (active) {
+                        btn.className = 'btn-activate-app disable';
+                        btn.textContent = '⏻ Blocca / Disattiva (Codice Master)';
+                    } else {
+                        btn.className = 'btn-activate-app enable';
+                        btn.textContent = isExpired ? '🔑 Sblocca con Codice Master (6 cifre)' : '🔑 Inserisci codice di attivazione (6 cifre)';
+                    }
                 }
+                if (upgBtn) {
+                    upgBtn.classList.toggle('hidden', st.mode !== 'trial');
+                }
+                syncOwnerPanelUI();
             }
 
-            function setAppActive(enable) {
-                try {
-                    localStorage.setItem(KEY_APP_ACTIVE, enable ? '1' : '0');
-                } catch (e) {}
+            function activateAppPermanent() {
+                const lic = loadLicenseData();
+                lic.mode = 'permanent';
+                lic.activatedAt = Date.now();
+                lic.expiresAt = null;
+                lic.lastSeenAt = Date.now();
+                saveLicenseData(lic);
                 syncAppLockUI();
-                if (!enable) {
-                    closeAllWorkModals();
-                    showToast('Applicazione bloccata e disattivata.', 'error');
-                } else {
-                    showToast('Applicazione attivata ✓', 'success');
-                }
+                showToast('Licenza definitiva attivata ✓', 'success');
+            }
+
+            function activateAppTrial7Days() {
+                const lic = loadLicenseData();
+                const now = Date.now();
+                lic.mode = 'trial';
+                lic.activatedAt = now;
+                lic.expiresAt = now + TRIAL_DURATION_MS;
+                lic.lastSeenAt = now;
+                lic.trialUsed = true;
+                lic.customTrialHash = null;
+                saveLicenseData(lic);
+                syncAppLockUI();
+                showToast('Prova di 7 giorni attivata ✓', 'success');
+            }
+
+            function deactivateAppNow() {
+                const lic = loadLicenseData();
+                lic.mode = lic.trialUsed ? 'expired' : 'none';
+                lic.expiresAt = null;
+                saveLicenseData(lic);
+                syncAppLockUI();
+                closeAllWorkModals();
+                showToast('Applicazione bloccata e disattivata.', 'error');
             }
 
             function renderAdminPinDots(isErr) {
@@ -9136,22 +9652,54 @@
                 return false;
             }
 
-            function openAdminPinModal() {
+            function openAdminPinModal(mode) {
+                adminPinMode = mode || 'settings';
                 adminPinBuffer = '';
                 renderAdminPinDots(false);
                 const errEl = document.getElementById('pin-error-msg');
                 if (errEl) errEl.textContent = '';
+
+                const iconEl = document.getElementById('pin-modal-icon');
+                const titleEl = document.getElementById('pin-modal-title');
+                const subEl = document.getElementById('pin-modal-subtitle');
+                if (adminPinMode === 'activate') {
+                    const st = evaluateLicenseStatus();
+                    const expired = st.mode === 'expired' || (st.lic && st.lic.trialUsed);
+                    if (iconEl) iconEl.textContent = '🔑';
+                    if (titleEl) titleEl.textContent = expired ? 'Sblocco Definitivo' : 'Attivazione Applicazione';
+                    if (subEl) subEl.textContent = expired ? 'Prova scaduta: inserisci il Codice Master (6 cifre)' : 'Inserisci il codice prova (7g) o il Codice Master (6 cifre)';
+                } else if (adminPinMode === 'activate-master') {
+                    if (iconEl) iconEl.textContent = '🔓';
+                    if (titleEl) titleEl.textContent = 'Licenza Definitiva';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
+                } else if (adminPinMode === 'deactivate') {
+                    if (iconEl) iconEl.textContent = '⏻';
+                    if (titleEl) titleEl.textContent = 'Blocca Applicazione';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre per confermare';
+                } else if (adminPinMode === 'owner') {
+                    if (iconEl) iconEl.textContent = '👑';
+                    if (titleEl) titleEl.textContent = 'Area Proprietario';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
+                } else {
+                    if (iconEl) iconEl.textContent = '🔒';
+                    if (titleEl) titleEl.textContent = 'Accesso Impostazioni';
+                    if (subEl) subEl.textContent = 'Inserisci il codice Impostazioni a 6 cifre';
+                }
+
                 updateAdminPinLockoutState();
                 document.getElementById('admin-pin-modal').classList.remove('hidden');
             }
 
             function closeAdminPinModal() {
                 adminPinBuffer = '';
+                adminPinMode = 'settings';
                 renderAdminPinDots(false);
                 document.getElementById('admin-pin-modal').classList.add('hidden');
             }
 
             function closeSettingsModal() {
+                ownerPanelUnlocked = false;
+                syncOwnerPanelUI();
                 document.getElementById('settings-modal').classList.add('hidden');
                 syncAppLockUI();
                 try {
@@ -9159,6 +9707,29 @@
                         document.getElementById('welcome-modal').classList.remove('hidden');
                     }
                 } catch (e) {}
+            }
+
+            function triggerPinReject(customMsg) {
+                const errEl = document.getElementById('pin-error-msg');
+                adminPinFailCount += 1;
+                renderAdminPinDots(true);
+                const dotsWrap = document.getElementById('pin-dots');
+                if (dotsWrap) {
+                    dotsWrap.classList.remove('shake');
+                    void dotsWrap.offsetWidth;
+                    dotsWrap.classList.add('shake');
+                }
+                if (navigator.vibrate) { try { navigator.vibrate([40, 40, 40]); } catch (e) {} }
+                if (adminPinFailCount >= 5) {
+                    adminPinLockUntil = Date.now() + 30000;
+                    updateAdminPinLockoutState();
+                } else if (errEl) {
+                    errEl.textContent = customMsg || ('Codice errato (' + (5 - adminPinFailCount) + ' tentativi rimasti)');
+                }
+                setTimeout(function () {
+                    adminPinBuffer = '';
+                    renderAdminPinDots(false);
+                }, 380);
             }
 
             function handleAdminPinInput(digit) {
@@ -9170,43 +9741,203 @@
                 if (errEl) errEl.textContent = '';
 
                 if (adminPinBuffer.length === 6) {
-                    const enteredHash = sha256Hex(ADMIN_PIN_SALT + adminPinBuffer);
-                    if (enteredHash === ADMIN_PIN_HASH) {
-                        adminPinFailCount = 0;
-                        adminPinLockUntil = 0;
-                        closeAdminPinModal();
-                        syncSettingsUI();
-                        syncAppLockUI();
-                        document.getElementById('settings-modal').classList.remove('hidden');
-                    } else {
-                        adminPinFailCount += 1;
-                        renderAdminPinDots(true);
-                        const dotsWrap = document.getElementById('pin-dots');
-                        if (dotsWrap) {
-                            dotsWrap.classList.remove('shake');
-                            void dotsWrap.offsetWidth;
-                            dotsWrap.classList.add('shake');
+                    const code = adminPinBuffer;
+                    const mode = adminPinMode;
+
+                    if (mode === 'settings') {
+                        const enteredHash = sha256Hex(ADMIN_PIN_SALT + code);
+                        if (enteredHash === ADMIN_PIN_HASH) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            ownerPanelUnlocked = false;
+                            closeAdminPinModal();
+                            syncSettingsUI();
+                            syncAppLockUI();
+                            document.getElementById('settings-modal').classList.remove('hidden');
+                        } else {
+                            triggerPinReject();
                         }
-                        if (navigator.vibrate) { try { navigator.vibrate([40, 40, 40]); } catch (e) {} }
-                        if (adminPinFailCount >= 5) {
-                            adminPinLockUntil = Date.now() + 30000;
-                            updateAdminPinLockoutState();
-                        } else if (errEl) {
-                            errEl.textContent = 'Codice errato (' + (5 - adminPinFailCount) + ' tentativi rimasti)';
+                        return;
+                    }
+
+                    const masterHash = sha256Hex(MASTER_PIN_SALT + code);
+                    const isMaster = (masterHash === MASTER_PIN_HASH);
+
+                    if (mode === 'owner') {
+                        if (isMaster) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            ownerPanelUnlocked = true;
+                            closeAdminPinModal();
+                            syncOwnerPanelUI();
+                            showToast('Area Proprietario sbloccata ✓', 'success');
+                        } else {
+                            triggerPinReject();
                         }
-                        setTimeout(function () {
-                            adminPinBuffer = '';
-                            renderAdminPinDots(false);
-                        }, 360);
+                        return;
+                    }
+
+                    if (mode === 'activate-master') {
+                        if (isMaster) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            closeAdminPinModal();
+                            activateAppPermanent();
+                        } else {
+                            triggerPinReject();
+                        }
+                        return;
+                    }
+
+                    if (mode === 'deactivate') {
+                        if (isMaster) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            closeAdminPinModal();
+                            deactivateAppNow();
+                        } else {
+                            triggerPinReject();
+                        }
+                        return;
+                    }
+
+                    if (mode === 'activate') {
+                        if (isMaster) {
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            closeAdminPinModal();
+                            activateAppPermanent();
+                            return;
+                        }
+                        const lic = loadLicenseData();
+                        const customHashMatch = lic.customTrialHash && (sha256Hex(TRIAL_TOKEN_SALT + 'CUSTOM:' + code) === lic.customTrialHash);
+                        const dailyMatch = isValidDailyTrialCode(code);
+                        if (customHashMatch || dailyMatch) {
+                            if (lic.trialUsed) {
+                                triggerPinReject('Prova di 7g già usata. Serve il Codice Master.');
+                                return;
+                            }
+                            adminPinFailCount = 0;
+                            adminPinLockUntil = 0;
+                            closeAdminPinModal();
+                            activateAppTrial7Days();
+                            return;
+                        }
+                        triggerPinReject();
                     }
                 }
             }
 
             function requestSettingsAccess() {
-                openAdminPinModal();
+                openAdminPinModal('settings');
             }
 
-            function syncSettingsUI() {
+            /* =================================================================
+               GESTIONE STILE BARRA INFERIORE (Originale vs Fluttuante + Vetro)
+               ================================================================= */
+            function loadNavStyleConfig() {
+                try {
+                    const raw = JSON.parse(localStorage.getItem(KEY_NAV_STYLE) || 'null');
+                    if (raw && typeof raw === 'object') {
+                        const layout = raw.layout === 'original' ? 'original' : 'floating';
+                        const validGlass = ['opaque-btns', 'opaque-strip', 'dark-glass', 'frosted-classic'];
+                        const glass = validGlass.indexOf(raw.glass) !== -1 ? raw.glass : 'opaque-btns';
+                        const alpha = clamp(raw.alpha, 15, 85, 55);
+                        navStyleCfg = { layout: layout, glass: glass, alpha: alpha };
+                    }
+                } catch (e) {}
+            }
+
+            function saveNavStyleConfig() {
+                try { localStorage.setItem(KEY_NAV_STYLE, JSON.stringify(navStyleCfg)); } catch (e) {}
+            }
+
+            function applyBottomNavStyle() {
+                const body = document.body;
+                if (!body) return;
+                body.classList.remove(
+                    'nav-mode-original', 'nav-mode-floating',
+                    'nav-glass-opaque-btns', 'nav-glass-opaque-strip',
+                    'nav-glass-dark-glass', 'nav-glass-frosted-classic'
+                );
+                body.classList.add('nav-mode-' + navStyleCfg.layout);
+                if (navStyleCfg.layout === 'floating') {
+                    body.classList.add('nav-glass-' + navStyleCfg.glass);
+                }
+                document.documentElement.style.setProperty('--nav-glass-alpha', String((navStyleCfg.alpha || 55) / 100));
+                renderNavStyleSettingsUI();
+            }
+
+            function renderNavStyleSettingsUI() {
+                const badge = document.getElementById('nav-style-badge');
+                const optWrap = document.getElementById('nav-glass-options-wrap');
+                const slider = document.getElementById('nav-glass-alpha-slider');
+                const alphaLbl = document.getElementById('nav-glass-alpha-val');
+                const glassNames = {
+                    'opaque-btns': 'Tasti opachi',
+                    'opaque-strip': 'Fascia opaca',
+                    'dark-glass': 'Vetro scuro',
+                    'frosted-classic': 'Vetro satinato'
+                };
+                if (badge) {
+                    badge.textContent = navStyleCfg.layout === 'original'
+                        ? 'Originale'
+                        : ('Fluttuante · ' + (glassNames[navStyleCfg.glass] || 'Vetro'));
+                }
+                if (optWrap) optWrap.classList.toggle('hidden', navStyleCfg.layout === 'original');
+                if (slider) slider.value = String(navStyleCfg.alpha);
+                if (alphaLbl) alphaLbl.textContent = navStyleCfg.alpha + '%';
+
+                document.querySelectorAll('[data-nav-layout]').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-nav-layout') === navStyleCfg.layout);
+                });
+                document.querySelectorAll('[data-nav-glass]').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-nav-glass') === navStyleCfg.glass);
+                });
+
+                const prevBar = document.getElementById('nav-preview-bar');
+                if (prevBar) {
+                    const a = (navStyleCfg.alpha || 55) / 100;
+                    const items = prevBar.querySelectorAll('.nav-preview-item');
+                    prevBar.classList.toggle('is-original', navStyleCfg.layout === 'original');
+                    prevBar.style.border = '';
+                    prevBar.style.background = '';
+                    items.forEach(function (it, idx) {
+                        it.style.background = 'transparent';
+                        it.style.borderRadius = '10px';
+                        it.style.color = idx === 2 ? '#AE713F' : (idx === 0 ? '#111827' : '#6B7280');
+                    });
+
+                    if (navStyleCfg.layout === 'floating') {
+                        if (navStyleCfg.glass === 'dark-glass') {
+                            prevBar.style.background = 'rgba(20, 23, 29, ' + a + ')';
+                            prevBar.style.border = '1px solid rgba(230, 176, 126, 0.36)';
+                            items.forEach(function (it, idx) {
+                                it.style.background = idx === 0 ? '#2C313C' : '#1F232B';
+                                it.style.color = idx === 2 ? '#F6D8B8' : (idx === 0 ? '#FFFFFF' : '#9CA3AF');
+                            });
+                        } else if (navStyleCfg.glass === 'opaque-btns') {
+                            prevBar.style.background = 'rgba(255, 255, 255, ' + a + ')';
+                            prevBar.style.border = '1px solid rgba(255, 255, 255, 0.65)';
+                            items.forEach(function (it) {
+                                it.style.background = '#FFFFFF';
+                            });
+                        } else if (navStyleCfg.glass === 'opaque-strip') {
+                            prevBar.style.background = 'rgba(255, 255, 255, ' + a + ')';
+                            prevBar.style.border = '1px solid rgba(255, 255, 255, 0.65)';
+                            items.forEach(function (it) {
+                                it.style.background = '#FFFFFF';
+                                it.style.borderRadius = '6px';
+                            });
+                        } else {
+                            prevBar.style.background = 'rgba(255, 255, 255, ' + a + ')';
+                            prevBar.style.border = '1px solid rgba(197, 136, 85, 0.32)';
+                        }
+                    }
+                }
+            }
+
+                        function syncSettingsUI() {
                 const nameInp = document.getElementById('settings-user-name');
                 if (nameInp) nameInp.value = getUserName();
                 const key = (localStorage.getItem(KEY_API) || '').trim();
@@ -9224,6 +9955,7 @@
                 }
                 setSelectedModel(getSelectedModel());
                 renderSommelierPersonaSettingsUI();
+                renderNavStyleSettingsUI();
             }
 
             function loadSampleWines() {
@@ -10769,7 +11501,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v862_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v864_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10842,7 +11574,100 @@
             });
 
             safeOn('toggle-app-active-btn', 'click', function () {
-                setAppActive(!isAppActive());
+                if (isAppActive()) {
+                    openAdminPinModal('deactivate');
+                } else {
+                    openAdminPinModal('activate');
+                }
+            });
+
+            safeOn('upgrade-permanent-btn', 'click', function () {
+                openAdminPinModal('activate-master');
+            });
+
+            safeOn('open-owner-panel-btn', 'click', function () {
+                openAdminPinModal('owner');
+            });
+
+            safeOn('close-owner-panel-btn', 'click', function () {
+                ownerPanelUnlocked = false;
+                syncOwnerPanelUI();
+            });
+
+            safeOn('owner-trial-slot', 'change', syncOwnerPanelUI);
+            safeOn('owner-trial-date', 'change', syncOwnerPanelUI);
+
+            safeOn('owner-copy-daily-btn', 'click', function () {
+                const codeEl = document.getElementById('owner-daily-code');
+                const code = codeEl ? codeEl.textContent.trim() : '';
+                if (!/^\d{6}$/.test(code)) return;
+                const msg = 'Codice prova EnikastWine (valido 7 giorni): ' + code;
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(code).then(function () {
+                        showToast('Codice ' + code + ' copiato ✓', 'success');
+                    }).catch(function () {
+                        showToast(msg, 'success');
+                    });
+                } else {
+                    showToast(msg, 'success');
+                }
+            });
+
+            safeOn('owner-save-custom-trial-btn', 'click', function () {
+                const inp = document.getElementById('owner-custom-trial-input');
+                const val = (inp ? inp.value : '').replace(/\D/g, '').trim();
+                if (!/^\d{6}$/.test(val)) {
+                    showToast('Inserisci esattamente 6 cifre numeriche.', 'error');
+                    return;
+                }
+                if (sha256Hex(MASTER_PIN_SALT + val) === MASTER_PIN_HASH) {
+                    showToast('Scegli un codice diverso dal Codice Master.', 'error');
+                    return;
+                }
+                const lic = loadLicenseData();
+                lic.customTrialHash = sha256Hex(TRIAL_TOKEN_SALT + 'CUSTOM:' + val);
+                lic.customTrialSetAt = Date.now();
+                lic.trialUsed = false;
+                saveLicenseData(lic);
+                if (inp) inp.value = '';
+                syncOwnerPanelUI();
+                showToast('Codice prova personalizzato (' + val + ') salvato ✓', 'success');
+            });
+
+            safeOn('owner-start-trial-now-btn', 'click', function () {
+                activateAppTrial7Days();
+            });
+
+            safeOn('owner-reset-trial-btn', 'click', function () {
+                const lic = loadLicenseData();
+                lic.trialUsed = false;
+                lic.customTrialHash = null;
+                if (lic.mode === 'expired') lic.mode = 'none';
+                saveLicenseData(lic);
+                syncAppLockUI();
+                showToast('Stato prova resettato su questo dispositivo ✓', 'success');
+            });
+
+            document.querySelectorAll('[data-nav-layout]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    navStyleCfg.layout = btn.getAttribute('data-nav-layout') === 'original' ? 'original' : 'floating';
+                    saveNavStyleConfig();
+                    applyBottomNavStyle();
+                });
+            });
+
+            document.querySelectorAll('[data-nav-glass]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    navStyleCfg.glass = btn.getAttribute('data-nav-glass') || 'opaque-btns';
+                    saveNavStyleConfig();
+                    applyBottomNavStyle();
+                });
+            });
+
+            safeOn('nav-glass-alpha-slider', 'input', function (e) {
+                navStyleCfg.alpha = clamp(e.target.value, 15, 85, 55);
+                saveNavStyleConfig();
+                applyBottomNavStyle();
             });
 
             document.addEventListener('visibilitychange', function () {
@@ -11185,10 +12010,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.62) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.64) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.62).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.64).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -11236,7 +12061,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.62)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.64)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -11273,7 +12098,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.62)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.64)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -11363,7 +12188,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.62.html',
+                        name: 'index-v8.64.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -11374,7 +12199,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.62) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.64) in archivio'; }
                 }
             });
 
@@ -11435,6 +12260,12 @@
                 }
             });
 
+            loadNavStyleConfig();
+            applyBottomNavStyle();
+            setInterval(function () {
+                const st = evaluateLicenseStatus();
+                if (!st.active) syncAppLockUI();
+            }, 60000);
             initIntegratedStatusBar();
             renderIndexArchiveList();
 
