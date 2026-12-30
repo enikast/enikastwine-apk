@@ -124,7 +124,6 @@ jobs:
           with open(manifest_path, 'w', encoding='utf-8') as f:
               f.write(xml)
 
-          # Tema Fullscreen / Edge-to-Edge senza barra nera superiore
           styles_path = 'android/app/src/main/res/values/styles.xml'
           os.makedirs(os.path.dirname(styles_path), exist_ok=True)
           styles_xml = textwrap.dedent("""\
@@ -199,4 +198,161 @@ jobs:
                       getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {{
                           @Override
                           public void handleOnBackPressed() {{
-                              WebView webView = (getBridge() != null) ? get
+                              WebView webView = (getBridge() != null) ? getBridge().getWebView() : null;
+                              if (webView == null) {{
+                                  handleExitPrompt();
+                                  return;
+                              }}
+
+                              webView.evaluateJavascript(
+                                  "(function(){{ if (typeof window.enikastHandleBack === 'function') {{ return window.enikastHandleBack() ? 'HANDLED' : 'ROOT'; }} return 'NO_HOOK'; }})()",
+                                  value -> {{
+                                      if (value != null && value.contains("HANDLED")) {{
+                                          return;
+                                      }}
+                                      if (value != null && value.contains("NO_HOOK") && webView.canGoBack()) {{
+                                          webView.goBack();
+                                          return;
+                                      }}
+                                      handleExitPrompt();
+                                  }}
+                              );
+                          }}
+                      }});
+                  }}
+
+                  @Override
+                  public void onWindowFocusChanged(boolean hasFocus) {{
+                      super.onWindowFocusChanged(hasFocus);
+                      if (hasFocus) {{
+                          enableFullscreen();
+                      }}
+                  }}
+
+                  private void enableFullscreen() {{
+                      WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+                      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {{
+                          WindowManager.LayoutParams lp = getWindow().getAttributes();
+                          lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+                          getWindow().setAttributes(lp);
+                      }}
+                      WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+                      if (controller != null) {{
+                          controller.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+                          controller.hide(WindowInsetsCompat.Type.statusBars());
+                      }}
+                  }}
+
+                  private void handleExitPrompt() {{
+                      long now = System.currentTimeMillis();
+                      if (now - lastBackPressMs < 2000L) {{
+                          finish();
+                      }} else {{
+                          lastBackPressMs = now;
+                          Toast.makeText(
+                              MainActivity.this,
+                              "Premi di nuovo Indietro per uscire",
+                              Toast.LENGTH_SHORT
+                          ).show();
+                      }}
+                  }}
+              }}
+          """)
+
+          with open(main_path, 'w', encoding='utf-8') as f:
+              f.write(patched_java)
+
+          print(f'Manifest, Styles (Fullscreen), Gradle & MainActivity ({main_path}) aggiornati: versionCode={run_num}, versionName={app_ver}')
+          PYEOF
+
+      - name: Genera icone Android da icon-512.png (se presente)
+        if: ${{ !inputs.generate_keystore }}
+        run: |
+          if [ -f "icon-512.png" ]; then
+            python3 -m pip install --quiet pillow
+            python3 - <<'PYEOF'
+          import os
+          from PIL import Image, ImageDraw
+
+          src = Image.open('icon-512.png').convert('RGBA')
+          densities = {
+              'mipmap-mdpi': 48,
+              'mipmap-hdpi': 72,
+              'mipmap-xhdpi': 96,
+              'mipmap-xxhdpi': 144,
+              'mipmap-xxxhdpi': 192,
+          }
+          fg_densities = {
+              'mipmap-mdpi': 108,
+              'mipmap-hdpi': 162,
+              'mipmap-xhdpi': 216,
+              'mipmap-xxhdpi': 324,
+              'mipmap-xxxhdpi': 432,
+          }
+          res_root = 'android/app/src/main/res'
+          for folder, size in densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              sq = src.resize((size, size), Image.LANCZOS)
+              sq.save(os.path.join(out_dir, 'ic_launcher.png'), 'PNG')
+
+              mask = Image.new('L', (size, size), 0)
+              ImageDraw.Draw(mask).ellipse((0, 0, size - 1, size - 1), fill=255)
+              rnd = Image.new('RGBA', (size, size), (0, 0, 0, 0))
+              rnd.paste(sq, (0, 0), mask)
+              rnd.save(os.path.join(out_dir, 'ic_launcher_round.png'), 'PNG')
+
+          for folder, size in fg_densities.items():
+              out_dir = os.path.join(res_root, folder)
+              os.makedirs(out_dir, exist_ok=True)
+              canvas = Image.new('RGBA', (size, size), (31, 35, 41, 255))
+              inner = int(size * 0.68)
+              icon = src.resize((inner, inner), Image.LANCZOS)
+              off = (size - inner) // 2
+              canvas.paste(icon, (off, off), icon)
+              canvas.save(os.path.join(out_dir, 'ic_launcher_foreground.png'), 'PNG')
+
+          bg_xml = os.path.join(res_root, 'values', 'ic_launcher_background.xml')
+          os.makedirs(os.path.dirname(bg_xml), exist_ok=True)
+          with open(bg_xml, 'w', encoding='utf-8') as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1F2329</color>\n</resources>\n')
+          print('Icone Android generate con successo.')
+          PYEOF
+          else
+            echo "Nessun icon-512.png trovato: uso icona predefinita."
+          fi
+
+      - name: Compila APK (firmato se i Secrets sono presenti, altrimenti Debug)
+        if: ${{ !inputs.generate_keystore }}
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          APP_VER: ${{ inputs.app_version || '8.61' }}
+        run: |
+          cd android
+          chmod +x gradlew
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Trovati Secrets di firma: compilo Release APK firmato..."
+            echo "$KEYSTORE_BASE64" | base64 -d > app/release-key.jks
+            ./gradlew assembleRelease \
+              -Pandroid.injected.signing.store.file="$(pwd)/app/release-key.jks" \
+              -Pandroid.injected.signing.store.password="$KEYSTORE_PASSWORD" \
+              -Pandroid.injected.signing.key.alias="$KEY_ALIAS" \
+              -Pandroid.injected.signing.key.password="$KEY_PASSWORD"
+            cp app/build/outputs/apk/release/app-release*.apk "../EnikastWine-v${APP_VER}-signed.apk"
+            rm -f app/release-key.jks
+          else
+            echo "Nessun Secret di firma configurato: compilo Debug APK pronto da provare..."
+            ./gradlew assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk "../EnikastWine-v${APP_VER}-debug.apk"
+          fi
+
+      - name: Carica APK pronto da scaricare
+        if: ${{ !inputs.generate_keystore }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: EnikastWine-APK
+          path: EnikastWine-*.apk
+          retention-days: 30
