@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.55 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.56 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.55 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.56 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.55)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.56)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.55)
+           INDICATORE GESTURE SWIPE-BACK (v8.56)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.55 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.56 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.55)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.56)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3730,9 +3730,15 @@
                             <input type="number" id="wine-price" class="form-input" value="25" min="0" step="0.5">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="wine-current-value">Valore attuale a bottiglia (€, opzionale)</label>
-                        <input type="number" id="wine-current-value" class="form-input" placeholder="Lascia vuoto se uguale al prezzo d'acquisto" min="0" step="0.5">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label class="form-label" for="wine-vivino">Punteggio Vivino (1.0 – 5.0)</label>
+                            <input type="number" id="wine-vivino" class="form-input" placeholder="es. 4.2" min="1" max="5" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="wine-current-value">Valore attuale (€, opz.)</label>
+                            <input type="number" id="wine-current-value" class="form-input" placeholder="Opzionale" min="0" step="0.5">
+                        </div>
                     </div>
                     <div class="form-grid">
                         <div class="form-group">
@@ -3979,6 +3985,7 @@
                             <span>↑ Importa Backup JSON</span>
                             <input type="file" id="import-json-input" accept=".json,application/json">
                         </div>
+                        <button type="button" id="batch-vivino-btn" class="btn-secondary" style="width:100%;">🍷 Stima punteggi Vivino mancanti (AI)</button>
                         <button type="button" id="load-samples-btn" class="btn-secondary" style="width:100%;">🍷 Carica 3 vini di esempio</button>
                         <button type="button" id="clear-cellar-btn" class="btn-danger" style="width:100%;">🗑️ Svuota tutta la cantina</button>
                     </div>
@@ -3986,7 +3993,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.55 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.56 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4562,7 +4569,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.55 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.56 · © Enikast</div>
         </div>
     </div>
 
@@ -4618,7 +4625,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.55):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.56):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -6456,6 +6463,7 @@
                     document.getElementById('wine-qty').value = w.quantita;
                     document.getElementById('wine-price').value = w.prezzo;
                     document.getElementById('wine-current-value').value = (w.valore_attuale != null && w.valore_attuale !== '') ? w.valore_attuale : '';
+                    document.getElementById('wine-vivino').value = (w.vivinoScore != null && w.vivinoScore !== '') ? w.vivinoScore : '';
                     document.getElementById('wine-producer').value = w.produttore;
                     document.getElementById('wine-type').value = w.tipologia;
                     document.getElementById('wine-region').value = w.regione;
@@ -6477,6 +6485,7 @@
                     document.getElementById('wine-status').value = activeTab === 'vini' ? activeWineSubtab : 'cellar';
                     document.getElementById('wine-year').value = '';
                     document.getElementById('wine-current-value').value = '';
+                    document.getElementById('wine-vivino').value = '';
                 }
 
                 syncFormSliders();
@@ -6514,7 +6523,7 @@
                         : 'Leggi l\'annata dall\'etichetta (o usa ' + CURRENT_YEAR + ' se assente).';
                     const prompt = 'Sei un sommelier italiano. ' + buildSommelierPersonaDirective('vini') + ' Analizza ' + (!recalcOnly && isValidDataUrl(currentFormPhoto) ? 'questa etichetta di vino ' : '') +
                         (nome ? '(nome: "' + nome + '", produttore: "' + producer + '") ' : '') + vintageRule +
-                        ' Compila SEMPRE anche tutti i campi di "techSheet" in modo sintetico. Rispondi SOLO con JSON valido in italiano: {"name":"","producer":"","vintage":' + (hasUserVintage ? userVintage : CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,"startYear":2025,"peakYear":2028,"endYear":2032,"notes":"","pairings":"","techSheet":{"affinamento":"botti/acciaio e mesi","temperatura":"es. 16-18 °C","gradazione":"es. 14% vol","decantazione":"es. 30 min","calice":"es. Ballon","vinificazione":"terroir e fermentazione","caratteristiche":"colore, naso e palato"},"profile":{"body":65,"tannin":55,"dryness":15,"acidity":60,"bubbles":0}}.';
+                        ' Compila SEMPRE anche tutti i campi di "techSheet" in modo sintetico. Rispondi SOLO con JSON valido in italiano: {"name":"","producer":"","vintage":' + (hasUserVintage ? userVintage : CURRENT_YEAR - 2) + ',"type":"Rosso|Bianco|Bollicine|Rosato","region":"","grapes":"","price":25,"vivinoScore":4.1,"startYear":2025,"peakYear":2028,"endYear":2032,"notes":"","pairings":"","techSheet":{"affinamento":"botti/acciaio e mesi","temperatura":"es. 16-18 °C","gradazione":"es. 14% vol","decantazione":"es. 30 min","calice":"es. Ballon","vinificazione":"terroir e fermentazione","caratteristiche":"colore, naso e palato"},"profile":{"body":65,"tannin":55,"dryness":15,"acidity":60,"bubbles":0}}.';
 
                     const res = await fetchGeminiWithFallback({
                         model: model, prompt: prompt, photoDataUrl: recalcOnly ? '' : currentFormPhoto,
@@ -6530,6 +6539,7 @@
                     if (d.region) document.getElementById('wine-region').value = d.region;
                     if (d.grapes) document.getElementById('wine-grapes').value = d.grapes;
                     if (d.price != null) document.getElementById('wine-price').value = d.price;
+                    if (d.vivinoScore != null || d.estimatedScore != null) document.getElementById('wine-vivino').value = d.vivinoScore != null ? d.vivinoScore : d.estimatedScore;
                     if (d.startYear) document.getElementById('wine-start').value = d.startYear;
                     if (d.peakYear) document.getElementById('wine-peak').value = d.peakYear;
                     if (d.endYear) document.getElementById('wine-end').value = d.endYear;
@@ -6579,6 +6589,7 @@
                     quantita: document.getElementById('wine-qty').value,
                     prezzo: document.getElementById('wine-price').value,
                     valore_attuale: document.getElementById('wine-current-value').value,
+                    vivinoScore: (document.getElementById('wine-vivino') && document.getElementById('wine-vivino').value) || null,
                     produttore: document.getElementById('wine-producer').value,
                     tipologia: document.getElementById('wine-type').value,
                     regione: document.getElementById('wine-region').value,
@@ -6780,7 +6791,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.55 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.56 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -10516,7 +10527,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v855_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v856_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10932,16 +10943,53 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.55) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.56) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.55).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.56).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
                     fb.textContent = 'Impossibile verificare ora (' + (err.message || 'offline') + ').';
                 } finally {
                     if (btn) btn.disabled = false;
+                }
+            });
+
+                        safeOn('batch-vivino-btn', 'click', async function () {
+                const missing = wines.filter(function (w) { return w.vivinoScore == null || isNaN(Number(w.vivinoScore)) || Number(w.vivinoScore) <= 0; });
+                if (missing.length === 0) {
+                    showToast('Tutti i tuoi vini hanno già un punteggio Vivino ✓', 'success');
+                    return;
+                }
+                const btn = document.getElementById('batch-vivino-btn');
+                if (btn) { btn.disabled = true; btn.textContent = '⏳ Stima Vivino AI in corso (' + missing.length + ' vini)...'; }
+                try {
+                    const listTxt = missing.slice(0, 40).map(function (w) {
+                        return '- [ID:' + w.id + '] ' + w.nome + ' ' + w.annata + ' (' + (w.produttore || '') + ', ' + (w.regione || '') + ')';
+                    }).join('\n');
+                    const prompt = 'Sei un sommelier. Per ciascuno dei seguenti vini fornisci il punteggio medio realistico su Vivino (scala 1.0 - 5.0 con 1 decimale, es. 4.1). Rispondi SOLO con JSON valido: {"scores":{"ID_VINO":4.1,...}}.\n' + listTxt;
+                    const res = await fetchGeminiWithFallback({ model: getSelectedModel(), prompt: prompt });
+                    const scores = (res && res.data && res.data.scores) || (res && res.data) || {};
+                    let updated = 0;
+                    wines.forEach(function (w) {
+                        const val = scores[String(w.id)];
+                        if (val != null && !isNaN(Number(val)) && Number(val) >= 1 && Number(val) <= 5) {
+                            w.vivinoScore = Math.round(Number(val) * 10) / 10;
+                            updated++;
+                        }
+                    });
+                    if (updated > 0) {
+                        saveWines();
+                        renderAll();
+                        showToast('Aggiornati ' + updated + ' punteggi Vivino ✓', 'success');
+                    } else {
+                        showToast('Nessun punteggio rilevato. Riprova.', 'error');
+                    }
+                } catch (err) {
+                    showToast(err.message === 'NO_API_KEY' ? 'Configura prima la chiave API Gemini.' : ('Errore: ' + err.message), 'error');
+                } finally {
+                    if (btn) { btn.disabled = false; btn.textContent = '🍷 Stima punteggi Vivino mancanti (AI)'; }
                 }
             });
 
