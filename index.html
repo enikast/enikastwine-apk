@@ -14,7 +14,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.52 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.54 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2797,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.52 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.54 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3205,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.52)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.54)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3316,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.52)
+           INDICATORE GESTURE SWIPE-BACK (v8.54)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3349,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.52 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.54 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3394,7 +3394,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.52)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.54)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3438,6 +3438,31 @@
             border: 1px solid rgba(52, 211, 153, 0.55);
             color: #A7F3D0;
         }
+
+
+        .vivino-score-inline {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            color: #FBBF24;
+            font-weight: 800;
+        }
+        .fav-add-cellar-btn {
+            background: linear-gradient(135deg, var(--caramel) 0%, var(--caramel-dark) 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 10px;
+            padding: 7px 11px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            box-shadow: 0 3px 10px rgba(174, 113, 63, 0.28);
+        }
+        .fav-add-cellar-btn:active { transform: scale(0.96); }
 
     </style>
 </head>
@@ -3705,13 +3730,10 @@
                             <input type="number" id="wine-price" class="form-input" value="25" min="0" step="0.5">
                         </div>
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="wine-current-value">Valore attuale a bottiglia (€, opzionale)</label>
                         <input type="number" id="wine-current-value" class="form-input" placeholder="Lascia vuoto se uguale al prezzo d'acquisto" min="0" step="0.5">
-                        <div class="form-helper">Confrontato con il prezzo d'acquisto allo scaffale: verde se salito, rosso se sceso.</div>
                     </div>
-
                     <div class="form-grid">
                         <div class="form-group">
                             <label class="form-label" for="wine-producer">Produttore</label>
@@ -3727,7 +3749,6 @@
                             </select>
                         </div>
                     </div>
-
                     <div class="form-grid">
                         <div class="form-group">
                             <label class="form-label" for="wine-region">Regione / Denominazione</label>
@@ -3738,330 +3759,33 @@
                             <input type="text" id="wine-grapes" class="form-input" placeholder="es. Nebbiolo 100%">
                         </div>
                     </div>
-
                     <div class="form-section-label">Finestra di Maturazione</div>
                     <div class="form-grid-3">
-                        <div class="form-group">
-                            <label class="form-label" for="wine-start">Inizio</label>
-                            <input type="number" id="wine-start" class="form-input" value="2025">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="wine-peak">Apice</label>
-                            <input type="number" id="wine-peak" class="form-input" value="2028">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="wine-end">Fine</label>
-                            <input type="number" id="wine-end" class="form-input" value="2033">
-                        </div>
+                        <div class="form-group"><label class="form-label" for="wine-start">Inizio</label><input type="number" id="wine-start" class="form-input" value="2025"></div>
+                        <div class="form-group"><label class="form-label" for="wine-peak">Apice</label><input type="number" id="wine-peak" class="form-input" value="2028"></div>
+                        <div class="form-group"><label class="form-label" for="wine-end">Fine</label><input type="number" id="wine-end" class="form-input" value="2033"></div>
                     </div>
-
                     <div class="form-section-label">Profilo Gustativo (0 – 100)</div>
                     <div class="slider-row"><div class="slider-header"><span>Corpo</span><span id="val-wine-corpo">65</span></div><input type="range" id="wine-corpo" min="0" max="100" value="65"></div>
                     <div class="slider-row"><div class="slider-header"><span>Tannino</span><span id="val-wine-tannino">55</span></div><input type="range" id="wine-tannino" min="0" max="100" value="55"></div>
                     <div class="slider-row"><div class="slider-header"><span>Secchezza</span><span id="val-wine-secchezza">15</span></div><input type="range" id="wine-secchezza" min="0" max="100" value="15"></div>
                     <div class="slider-row"><div class="slider-header"><span>Acidità</span><span id="val-wine-acidita">60</span></div><input type="range" id="wine-acidita" min="0" max="100" value="60"></div>
                     <div class="slider-row"><div class="slider-header"><span>Bollicine</span><span id="val-wine-bollicine">0</span></div><input type="range" id="wine-bollicine" min="0" max="100" value="0"></div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="wine-pairings">Abbinamenti consigliati</label>
-                        <input type="text" id="wine-pairings" class="form-input" placeholder="es. Brasato, formaggi stagionati">
-                    </div>
-
-                    <div class="form-group">
-                        <label class="form-label" for="wine-notes">Note di degustazione</label>
-                        <textarea id="wine-notes" class="form-textarea" placeholder="Profumi, struttura, evoluzione..."></textarea>
-                    </div>
-
+                    <div class="form-group"><label class="form-label" for="wine-pairings">Abbinamenti consigliati</label><input type="text" id="wine-pairings" class="form-input"></div>
+                    <div class="form-group"><label class="form-label" for="wine-notes">Note di degustazione</label><textarea id="wine-notes" class="form-textarea"></textarea></div>
                     <div class="form-section-label">📋 Scheda Tecnica (salvata in locale)</div>
                     <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label" for="wine-tech-temp">Temperatura servizio</label>
-                            <input type="text" id="wine-tech-temp" class="form-input" placeholder="es. 16-18 °C">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="wine-tech-grad">Gradazione</label>
-                            <input type="text" id="wine-tech-grad" class="form-input" placeholder="es. 14% vol">
-                        </div>
+                        <div class="form-group"><label class="form-label" for="wine-tech-temp">Temperatura servizio</label><input type="text" id="wine-tech-temp" class="form-input"></div>
+                        <div class="form-group"><label class="form-label" for="wine-tech-grad">Gradazione</label><input type="text" id="wine-tech-grad" class="form-input"></div>
                     </div>
                     <div class="form-grid">
-                        <div class="form-group">
-                            <label class="form-label" for="wine-tech-decant">Decantazione</label>
-                            <input type="text" id="wine-tech-decant" class="form-input" placeholder="es. 30 min">
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="wine-tech-calice">Calice consigliato</label>
-                            <input type="text" id="wine-tech-calice" class="form-input" placeholder="es. Ballon ampio">
-                        </div>
+                        <div class="form-group"><label class="form-label" for="wine-tech-decant">Decantazione</label><input type="text" id="wine-tech-decant" class="form-input"></div>
+                        <div class="form-group"><label class="form-label" for="wine-tech-calice">Calice consigliato</label><input type="text" id="wine-tech-calice" class="form-input"></div>
                     </div>
-                    <div class="form-group">
-                        <label class="form-label" for="wine-tech-aff">Affinamento</label>
-                        <input type="text" id="wine-tech-aff" class="form-input" placeholder="es. 12 mesi in barrique, 6 mesi in bottiglia">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="wine-tech-vinif">Terroir &amp; Vinificazione</label>
-                        <input type="text" id="wine-tech-vinif" class="form-input" placeholder="es. Fermentazione in acciaio a temperatura controllata">
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label class="form-label" for="wine-tech-caratt">Caratteristiche Organolettiche</label>
-                        <textarea id="wine-tech-caratt" class="form-textarea" placeholder="Colore, profumi al naso e gusto al palato..."></textarea>
-                    </div>
+                    <div class="form-group"><label class="form-label" for="wine-tech-aff">Affinamento</label><input type="text" id="wine-tech-aff" class="form-input"></div>
+                    <div class="form-group"><label class="form-label" for="wine-tech-vinif">Terroir &amp; Vinificazione</label><input type="text" id="wine-tech-vinif" class="form-input"></div>
+                    <div class="form-group" style="margin-bottom:0;"><label class="form-label" for="wine-tech-caratt">Caratteristiche Organolettiche</label><textarea id="wine-tech-caratt" class="form-textarea"></textarea></div>
                 </form>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-secondary" data-close-modal="form">Annulla</button>
-                <button type="button" id="save-wine-btn" class="btn-primary">Salva Vino</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================
-         MODALE DETTAGLIO VINO
-         =================================================================== -->
-    <div id="detail-modal" class="modal-backdrop hidden">
-        <div class="modal-sheet">
-            <div class="modal-header">
-                <div class="modal-header-left">
-                    <button type="button" class="icon-back-btn" data-close-modal="detail" aria-label="Indietro">←</button>
-                    <h2>Scheda Bottiglia</h2>
-                    <span id="detail-inline-saved" class="phase-pill peak hidden">Salvato ✓</span>
-                </div>
-                <button type="button" class="icon-close-btn" data-close-modal="detail">✕</button>
-            </div>
-            <div class="modal-body" id="detail-body"></div>
-            <div class="modal-footer" style="justify-content:space-between; flex-wrap:wrap;">
-                <button type="button" id="detail-delete-btn" class="btn-danger">🗑️</button>
-                <div style="display:flex; gap:8px;">
-                    <button type="button" id="detail-drink-btn" class="btn-secondary">🍷 Stappa 1</button>
-                    <button type="button" id="detail-inline-btn" class="btn-secondary">✏️</button>
-                    <button type="button" id="detail-edit-btn" class="btn-primary">Modifica</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================
-         MODALE IMPOSTAZIONI & BACKUP
-         =================================================================== -->
-    <div id="settings-modal" class="modal-backdrop hidden">
-        <div class="modal-sheet">
-            <div class="modal-header">
-                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="settings" aria-label="Indietro">←</button><h2>Impostazioni &amp; Gemini AI</h2></div>
-                <button type="button" class="icon-close-btn" data-close-modal="settings">✕</button>
-            </div>
-            <div class="modal-body">
-                <div id="app-activation-card" class="activation-card is-inactive">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                        <strong style="font-size:15px;">🔐 Attivazione Locale</strong>
-                        <span id="app-activation-badge" class="phase-pill past">Disattivata</span>
-                    </div>
-                    <p id="app-activation-desc" style="font-size:13px; color:var(--text-secondary); margin-bottom:10px; line-height:1.45;">
-                        L'applicazione è attualmente bloccata. Attivala localmente per consentirne l'utilizzo su questo dispositivo.
-                    </p>
-                    <button type="button" id="toggle-app-active-btn" class="btn-activate-app enable">✓ Attiva applicazione</button>
-                </div>
-
-                <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
-                    <strong style="font-size:15px; display:block; margin-bottom:10px;">Il tuo profilo</strong>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <label class="form-label" for="settings-user-name">Il tuo nome (mostrato nella Home)</label>
-                        <input type="text" id="settings-user-name" class="form-input" placeholder="es. Marco" maxlength="32">
-                    </div>
-                </div>
-
-                <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-                        <strong style="font-size:15px;">Configurazione Gemini AI</strong>
-                        <span id="api-status-badge" class="phase-pill">Non configurata</span>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="settings-api-key">Chiave API Gemini (Google AI Studio)</label>
-                        <div style="display:flex; gap:8px;">
-                            <input type="password" id="settings-api-key" class="form-input" placeholder="Incolla chiave API (AQ... o AIza...)">
-                            <button type="button" id="toggle-api-vis" class="btn-secondary">👁️</button>
-                        </div>
-                        <div class="form-helper">Salvata solo in locale su questo telefono. <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--caramel-dark); font-weight:700;">Crea chiave gratuita su Google AI Studio ↗</a></div>
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="settings-model">Modello Gemini Predefinito</label>
-                        <select id="settings-model" class="form-select">
-                            <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Consigliato - Veloce)</option>
-                            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Bilanciato)</option>
-                            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Massima precisione)</option>
-                        </select>
-                    </div>
-                    <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                        <button type="button" id="verify-models-btn" class="btn-secondary" style="flex:1;">🔄 Verifica modelli disponibili</button>
-                    </div>
-                    <div id="verify-models-feedback" class="gemini-feedback hidden" style="margin-bottom:10px;"></div>
-                    <button type="button" id="save-settings-btn" class="btn-primary" style="width:100%;">Salva Impostazioni</button>
-                </div>
-
-                <div class="stat-card" style="box-shadow:none; margin-bottom:14px;">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
-                        <strong style="font-size:15px;">🎭 Personalità Sommelier AI</strong>
-                        <span class="phase-pill" style="font-size:11px; padding:3px 9px;">Per pagina</span>
-                    </div>
-                    <div class="form-helper" style="margin-top:0; margin-bottom:12px;">Scegli grado di sommelier, professionalità e simpatia predefiniti oppure personalizza ogni pagina dell'app.</div>
-
-                    <div style="background:var(--bg-soft-2); border:1px solid var(--border); border-radius:14px; padding:12px; margin-bottom:12px;">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                            <strong style="font-size:13.5px;">🌐 Predefinito globale</strong>
-                            <button type="button" id="persona-apply-all-btn" class="btn-secondary" style="padding:5px 9px; font-size:11.5px;">Applica a tutte</button>
-                        </div>
-                        <div class="form-group" style="margin-bottom:8px;">
-                            <label class="form-label" for="persona-global-level" style="font-size:12px;">Grado di Sommelier</label>
-                            <select id="persona-global-level" class="form-select" style="padding:8px 10px; font-size:13.5px;">
-                                <option value="semplice">🍇 Semplice (chiaro, zero tecnicismi)</option>
-                                <option value="appassionato">🍷 Appassionato (equilibrato e pratico)</option>
-                                <option value="ais" selected>🏅 Sommelier AIS (tecnico e preciso)</option>
-                                <option value="maestro">🎓 Maestro / Esperto (terroir e vinificazione)</option>
-                            </select>
-                        </div>
-                        <div class="form-grid" style="gap:8px;">
-                            <div class="form-group" style="margin-bottom:0;">
-                                <label class="form-label" for="persona-global-prof" style="font-size:12px;">Professionalità</label>
-                                <select id="persona-global-prof" class="form-select" style="padding:8px 10px; font-size:13px;">
-                                    <option value="schietto" selected>⚖️ Schietto / Critico</option>
-                                    <option value="diretto">🎯 Diretto</option>
-                                    <option value="accondiscendente">🤝 Accondiscendente</option>
-                                    <option value="formale">🎩 Formale da sala</option>
-                                </select>
-                            </div>
-                            <div class="form-group" style="margin-bottom:0;">
-                                <label class="form-label" for="persona-global-symp" style="font-size:12px;">Simpatia</label>
-                                <select id="persona-global-symp" class="form-select" style="padding:8px 10px; font-size:13px;">
-                                    <option value="serio">🧊 Serio / Asciutto</option>
-                                    <option value="cordiale" selected>🙂 Cordiale</option>
-                                    <option value="simpatico">😄 Simpatico</option>
-                                    <option value="scherzoso">😜 Scherzoso / Ironico</option>
-                                </select>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div style="font-size:12.5px; font-weight:800; color:var(--text-primary); margin-bottom:7px;">📱 Grado per singola pagina</div>
-                    <div class="persona-page-tabs" id="persona-page-tabs"></div>
-
-                    <div class="persona-editor-box" id="persona-page-editor">
-                        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                            <div>
-                                <strong id="persona-page-title" style="font-size:14px;">💬 Chat Sommelier AI</strong>
-                                <div id="persona-page-desc" style="font-size:11.5px; color:var(--text-secondary);">Pulsante Sommelier AI</div>
-                            </div>
-                        </div>
-                        <label style="display:flex; align-items:center; gap:8px; font-size:13px; font-weight:700; cursor:pointer; margin-bottom:10px;">
-                            <input type="checkbox" id="persona-page-custom-toggle" style="width:17px; height:17px; accent-color:var(--caramel);">
-                            <span>Usa grado personalizzato per questa pagina</span>
-                        </label>
-                        <div id="persona-page-fields">
-                            <div class="form-group" style="margin-bottom:8px;">
-                                <label class="form-label" for="persona-page-level" style="font-size:12px;">Grado di Sommelier</label>
-                                <select id="persona-page-level" class="form-select" style="padding:8px 10px; font-size:13.5px;">
-                                    <option value="semplice">🍇 Semplice (chiaro, zero tecnicismi)</option>
-                                    <option value="appassionato">🍷 Appassionato (equilibrato e pratico)</option>
-                                    <option value="ais">🏅 Sommelier AIS (tecnico e preciso)</option>
-                                    <option value="maestro">🎓 Maestro / Esperto (terroir e vinificazione)</option>
-                                </select>
-                            </div>
-                            <div class="form-grid" style="gap:8px;">
-                                <div class="form-group" style="margin-bottom:0;">
-                                    <label class="form-label" for="persona-page-prof" style="font-size:12px;">Professionalità</label>
-                                    <select id="persona-page-prof" class="form-select" style="padding:8px 10px; font-size:13px;">
-                                        <option value="schietto">⚖️ Schietto / Critico</option>
-                                        <option value="diretto">🎯 Diretto</option>
-                                        <option value="accondiscendente">🤝 Accondiscendente</option>
-                                        <option value="formale">🎩 Formale da sala</option>
-                                    </select>
-                                </div>
-                                <div class="form-group" style="margin-bottom:0;">
-                                    <label class="form-label" for="persona-page-symp" style="font-size:12px;">Simpatia</label>
-                                    <select id="persona-page-symp" class="form-select" style="padding:8px 10px; font-size:13px;">
-                                        <option value="serio">🧊 Serio / Asciutto</option>
-                                        <option value="cordiale">🙂 Cordiale</option>
-                                        <option value="simpatico">😄 Simpatico</option>
-                                        <option value="scherzoso">😜 Scherzoso / Ironico</option>
-                                    </select>
-                                </div>
-                            </div>
-                        </div>
-                        <div id="persona-page-inherit-note" class="form-helper hidden" style="margin-top:0;">Questa pagina segue il <strong>Predefinito globale</strong>. Attiva la spunta sopra per impostare un sommelier diverso solo qui.</div>
-                    </div>
-
-                    <div style="font-size:11.5px; font-weight:800; text-transform:uppercase; letter-spacing:0.04em; color:var(--text-secondary); margin-bottom:6px;">Riepilogo attivo per pagina</div>
-                    <div class="persona-summary-list" id="persona-summary-list"></div>
-                </div>
-
-                <div class="stat-card" style="box-shadow:none; margin-bottom:0;">
-                    <strong style="font-size:15px; display:block; margin-bottom:12px;">Backup &amp; Gestione Dati</strong>
-                    <div style="display:flex; flex-direction:column; gap:10px;">
-                        <button type="button" id="export-json-btn" class="btn-secondary" style="width:100%;">↓ Esporta Backup JSON (con foto)</button>
-                        <div class="file-btn-wrap" style="width:100%;">
-                            <span>↑ Importa Backup JSON</span>
-                            <input type="file" id="import-json-input" accept=".json,application/json">
-                        </div>
-                        <button type="button" id="load-samples-btn" class="btn-secondary" style="width:100%;">🍷 Carica 3 vini di esempio</button>
-                        <button type="button" id="clear-cellar-btn" class="btn-danger" style="width:100%;">🗑️ Svuota tutta la cantina</button>
-                    </div>
-                </div>
-                <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
-                <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
-                <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.52 · © Enikast</div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================
-         MODALE IL MIO GUSTO
-         =================================================================== -->
-    <div id="taste-modal" class="modal-backdrop hidden">
-        <div class="modal-sheet">
-            <div class="modal-header">
-                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="taste" aria-label="Indietro">←</button><h2>Il mio Gusto</h2></div>
-                <button type="button" class="icon-close-btn" data-close-modal="taste">✕</button>
-            </div>
-            <div class="modal-body">
-                <div id="taste-bars-wrap"></div>
-                <div class="stat-card" style="box-shadow:none; padding:14px; margin-top:16px; margin-bottom:0; border-color:var(--caramel-border); background:var(--caramel-soft);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                        <strong style="font-size:14.5px;">✨ Giudizio AI sulla tua cantina</strong>
-                        <button type="button" id="taste-ai-btn" class="btn-primary" style="padding:7px 13px; font-size:12.5px;">✨ Analizza cantina</button>
-                    </div>
-                    <div id="taste-ai-output" style="font-size:13.5px; color:var(--text-primary); line-height:1.5; white-space:pre-line;">Premi "Analizza cantina" per ricevere un giudizio del Sommelier AI basato sui vini presenti e sulle tue giacenze attuali.</div>
-                </div>
-
-                <div class="profile-sommelier-box" id="profile-sommelier-box">
-                    <div class="profile-sommelier-head">
-                        <div style="display:flex; align-items:center; gap:8px;">
-                            <button type="button" id="profile-sommelier-back-btn" class="icon-back-btn hidden" style="width:34px; height:34px; font-size:16px;" data-action="profile-chat-exit-fs" aria-label="Torna al Profilo">←</button>
-                            <strong style="font-size:15px;">🍷 Dialoga con il Sommelier</strong>
-                        </div>
-                        <div style="display:flex; align-items:center; gap:6px;">
-                            <button type="button" id="profile-sommelier-fs-btn" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;" data-action="profile-chat-toggle-fs">⤢ Schermo intero</button>
-                            <button type="button" id="profile-sommelier-reset-btn" class="btn-secondary" style="padding:5px 10px; font-size:11.5px;">+ Nuovo</button>
-                        </div>
-                    </div>
-                    <div class="profile-mode-row" id="profile-sommelier-modes">
-                        <button type="button" class="profile-mode-chip active" data-profile-mode="acquisto">🛒 Consigli acquisto</button>
-                        <button type="button" class="profile-mode-chip" data-profile-mode="formale">🍷 Dialogo sommelier</button>
-                        <button type="button" class="profile-mode-chip" data-profile-mode="info">ℹ️ Info cantina &amp; gusto</button>
-                    </div>
-                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--caramel-dark); background:var(--caramel-soft); border:1px solid var(--caramel-border); border-radius:10px; padding:6px 10px;">
-                        <span>🟡</span>
-                        <span>Preparazione piatti: GialloZafferano (in ultima scelta AI)</span>
-                    </div>
-                    <div class="profile-sessions-wrap hidden" id="profile-sommelier-sessions-wrap">
-                        <div class="profile-sessions-label" id="profile-sommelier-sessions-label">Conversazioni</div>
-                        <div class="profile-sessions-list" id="profile-sommelier-sessions"></div>
-                    </div>
-                    <div id="profile-persona-badge" class="persona-active-pill"></div>
-                    <div class="sommelier-chips" id="profile-sommelier-chips"></div>
-                    <div class="profile-chat-log" id="profile-sommelier-log"></div>
-                    <div style="display:flex; gap:8px;">
-                        <input type="text" id="profile-sommelier-input" class="form-input" style="flex:1; font-size:14px; padding:10px 12px;" placeholder="Chiedi consigli d'acquisto o approfondisci l'analisi...">
-                        <button type="button" id="profile-sommelier-send-btn" class="btn-primary" style="padding:10px 16px;">Invia</button>
-                    </div>
-                </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn-primary" data-close-modal="taste">Fatto</button>
@@ -4582,7 +4306,7 @@
                 </svg>
                 <span>Impostazioni / Attivazione</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.52 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.54 · © Enikast</div>
         </div>
     </div>
 
@@ -4638,7 +4362,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.52):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.54):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5126,7 +4850,8 @@
                     userRating: (w.userRating != null && !isNaN(Number(w.userRating))) ? Number(w.userRating) : null,
                     drunkNote: String(w.drunkNote || '').trim(),
                     drunkDate: w.drunkDate || null,
-                    noStockBadge: Boolean(w.noStockBadge)
+                    noStockBadge: Boolean(w.noStockBadge),
+                    vivinoScore: (w.vivinoScore != null && w.vivinoScore !== '' && !isNaN(Number(w.vivinoScore))) ? Number(w.vivinoScore) : (w.estimatedScore != null && w.estimatedScore !== '' && !isNaN(Number(w.estimatedScore)) ? Number(w.estimatedScore) : null)
                 };
             }
 
@@ -5140,6 +4865,16 @@
                 if (diff > 0.009) return { current: currentTotal, purchase: purchaseTotal, delta: diff, cls: 'val-up', arrow: ' ▲' };
                 if (diff < -0.009) return { current: currentTotal, purchase: purchaseTotal, delta: diff, cls: 'val-down', arrow: ' ▼' };
                 return { current: currentTotal, purchase: purchaseTotal, delta: 0, cls: 'val-flat', arrow: '' };
+            }
+
+            function getVivinoScoreHtml(w) {
+                const raw = (w && w.vivinoScore != null && !isNaN(Number(w.vivinoScore)))
+                    ? Number(w.vivinoScore)
+                    : ((w && w.estimatedScore != null && !isNaN(Number(w.estimatedScore))) ? Number(w.estimatedScore) : null);
+                if (raw != null && raw > 0) {
+                    return '<span class="vivino-score-inline">🍷 Vivino: ' + raw.toFixed(1) + '/5</span>';
+                }
+                return '<span style="color:#D1D5DB; font-weight:700;">🍷 Vivino: N/D</span>';
             }
 
             function getActiveCellarWines() {
@@ -5658,7 +5393,7 @@
                     '</div>' +
                     '<div class="v-card-foot">' +
                         'Prezzo d\'acquisto: <strong>€' + Math.round(w.prezzo) + '</strong><br>' +
-                        'Valore: <strong class="' + trend.cls + '">€' + Math.round(trend.current) + trend.arrow + '</strong>' +
+                        getVivinoScoreHtml(w) +
                     '</div>' +
                 '</div>';
             }
@@ -5765,7 +5500,7 @@
                             '<div class="h-thumb-box"' + ((w.status === 'history' || w.status === 'wishlist') ? ' data-history-thumb="1" data-id="' + escapeHtml(w.id) + '" style="user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; background:#FFFFFF; border:3.75px solid ' + thinBorder + ';"' : ' style="background:#FFFFFF; border:3.75px solid ' + thinBorder + ';"') + '>' +
                                 '<div class="h-thumb-circle" style="background:' + getTypeCircleGradient(w.tipologia) + ';"></div>' +
                                 '<span class="overlay-badge left">' + w.annata + '</span>' +
-                                (w.noStockBadge ? '' : '<span class="overlay-badge right">x' + w.quantita + '</span>') +
+                                (w.status === 'wishlist' || w.noStockBadge ? '' : '<span class="overlay-badge right">x' + w.quantita + '</span>') +
                                 thumbInner +
                             '</div>' +
                             '<div class="h-wine-body">' +
@@ -5785,16 +5520,19 @@
                             '</div>' +
                         '</div>' +
                         '<div class="h-wine-footer">' +
-                            '<div class="h-price-line">Prezzo: <strong>€' + Math.round(w.prezzo) + '</strong> · Valore: <strong class="' + trend.cls + '">€' + Math.round(trend.current) + trend.arrow + '</strong></div>' +
+                            '<div class="h-price-line">Prezzo: <strong>€' + Math.round(w.prezzo) + '</strong> · ' + getVivinoScoreHtml(w) + '</div>' +
                             '<div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">' +
                                 '<button type="button" class="fav-star-btn' + (isFav ? ' active' : '') + '" data-action="toggle-favorite" data-id="' + escapeHtml(w.id) + '" title="' + (isFav ? 'Rimuovi dai Preferiti' : 'Salva tra i Preferiti') + '">' + (isFav ? '★' : '☆') + '</button>' +
-                                (w.noStockBadge ? '' : (
-                                    '<div class="qty-stepper">' +
-                                        '<button type="button" data-action="qty-dec" data-id="' + escapeHtml(w.id) + '">−</button>' +
-                                        '<span>' + w.quantita + '</span>' +
-                                        '<button type="button" data-action="qty-inc" data-id="' + escapeHtml(w.id) + '">+</button>' +
-                                    '</div>'
-                                )) +
+                                (w.status === 'wishlist'
+                                    ? '<button type="button" class="fav-add-cellar-btn" data-action="fav-add-to-cellar" data-id="' + escapeHtml(w.id) + '">+ In cantina</button>'
+                                    : (w.noStockBadge ? '' : (
+                                        '<div class="qty-stepper">' +
+                                            '<button type="button" data-action="qty-dec" data-id="' + escapeHtml(w.id) + '">−</button>' +
+                                            '<span>' + w.quantita + '</span>' +
+                                            '<button type="button" data-action="qty-inc" data-id="' + escapeHtml(w.id) + '">+</button>' +
+                                        '</div>'
+                                    ))
+                                ) +
                             '</div>' +
                         '</div>' +
                     '</div>';
@@ -6786,7 +6524,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.52 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.54 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7046,7 +6784,7 @@
                             '<div style="display:flex; gap:8px; flex-wrap:wrap;">' +
                                 '<a href="' + pricesUrl + '" target="_blank" rel="noopener" class="btn-secondary" style="flex:1; text-decoration:none; background:#3A3F47; color:#FFFFFF; border-color:#5A6270;">💰 Prezzi e schede</a>' +
                                 '<button type="button" class="btn-primary" style="flex:1;" data-action="scanner-add-to-cellar">➕ Aggiungi in cantina</button>' +
-                                '<button type="button" class="btn-secondary" style="flex:1; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-add-to-favorites">⭐ Preferiti</button>' +
+                                '<button type="button" class="btn-secondary" style="flex:1; background:#FBF4EE; color:#AE713F; border-color:#EDD5BF;" data-action="scanner-add-to-favorites">⭐ Preferiti</button>' + '<button type="button" class="btn-secondary" style="flex:1;" data-action="scanner-search-add-fav">🌐 Salva ricerca</button>' +
                             '</div>' +
                         '</div>' +
                         (usedModel ? '<div style="font-size:11px; color:#9CA3AF; text-align:center; margin-top:10px;">Riconosciuto con ' + escapeHtml(MODEL_LABELS[usedModel] || usedModel) + '</div>' : '') +
@@ -9366,6 +9104,40 @@
                         if (action === 'open-taste') { syncTasteUI(); document.getElementById('taste-modal').classList.remove('hidden'); return; }
                         if (action === 'open-favorites') { switchTab('preferiti'); return; }
                         if (action === 'open-scanned') { switchTab('cantina3d'); return; }
+                        if (action === 'fav-add-to-cellar') {
+                            e.stopPropagation();
+                            const fw = wines.find(function (x) { return String(x.id) === String(id); });
+                            if (!fw) return;
+                            transferScannedEntryToForm(Object.assign({}, fw, {
+                                status: 'cellar',
+                                quantita: 1,
+                                noStockBadge: false
+                            }), 'cellar');
+                            return;
+                        }
+                        if (action === 'scanner-search-add-fav') {
+                            const qTxt = (document.getElementById('scanner-manual-query') && document.getElementById('scanner-manual-query').value.trim()) || '';
+                            if (!qTxt) { showToast('Scrivi prima il nome del vino da cercare.', 'error'); return; }
+                            const favWine = normalizeWine({
+                                id: String(Date.now()) + '_' + Math.floor(Math.random() * 1000),
+                                status: 'wishlist',
+                                nome: qTxt,
+                                quantita: 0,
+                                noStockBadge: true,
+                                prezzo: 0,
+                                createdAt: Date.now(),
+                                updatedAt: Date.now()
+                            });
+                            wines.unshift(favWine);
+                            saveWines();
+                            closeScannerModal();
+                            activeTab = 'vini';
+                            activeWineSubtab = 'wishlist';
+                            switchTab('vini');
+                            renderVini();
+                            showToast('Aggiunto ai Preferiti (senza conteggio bottiglie) ✓', 'success');
+                            return;
+                        }
                         if (action === 'toggle-favorite') {
                             e.stopPropagation();
                             const w = wines.find(function (x) { return String(x.id) === String(id); });
@@ -10488,7 +10260,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v852_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v854_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -10904,10 +10676,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.52) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.54) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.52).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.54).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
