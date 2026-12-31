@@ -7,6 +7,10 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="EnikastWine">
+    <link rel="manifest" href="./manifest.json">
+    <link rel="apple-touch-icon" href="./icon-512.png">
+    <link rel="icon" type="image/png" href="./icon-512.png">
     <meta name="description" content="Gestisci la tua cantina personale di vini con curve di maturazione, vini in cantina, profilo gustativo e Sommelier AI.">
     <title>EnikastWine — La tua cantina personale</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.65 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.66 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2797,7 +2801,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.65 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.66 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3205,7 +3209,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.65)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.66)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3316,7 +3320,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.65)
+           INDICATORE GESTURE SWIPE-BACK (v8.66)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3349,7 +3353,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.65 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.66 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3374,7 +3378,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.65)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.66)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3727,7 +3731,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.65)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.66)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3798,7 +3802,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.65)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.66)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -3834,6 +3838,53 @@
         }
         .page-header {
             padding-top: calc(34px + env(safe-area-inset-top, 0px)) !important;
+        }
+        body.is-ios-device .app-status-bar {
+            display: none !important;
+        }
+        body.is-ios-device .home-banner {
+            padding-top: calc(16px + env(safe-area-inset-top, 0px)) !important;
+        }
+        body.is-ios-device .page-header {
+            padding-top: calc(14px + env(safe-area-inset-top, 0px)) !important;
+        }
+        .ios-install-banner {
+            position: fixed;
+            left: 12px;
+            right: 12px;
+            bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+            max-width: 520px;
+            margin: 0 auto;
+            z-index: 108;
+            background: rgba(20, 23, 29, 0.94);
+            color: #F3F4F6;
+            border: 1px solid rgba(230, 176, 126, 0.50);
+            border-radius: 18px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            font-size: 12.5px;
+            line-height: 1.4;
+        }
+        .ios-install-banner strong { color: #FDE68A; }
+        .ios-install-close {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.10);
+            color: #FFFFFF;
+            font-size: 13px;
+            cursor: pointer;
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
         .status-battery-wrap {
             display: inline-flex;
@@ -4539,7 +4590,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.65) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.66) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4550,7 +4601,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.65 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.66 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -5137,7 +5188,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.65 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.66 · © Enikast</div>
         </div>
     </div>
 
@@ -5181,6 +5232,15 @@
     <!-- INDICATORE GESTURE INDIETRO -->
     <div id="swipe-back-pill" class="swipe-back-pill" aria-hidden="true">←</div>
 
+    <!-- BANNER INSTALLAZIONE IPHONE (SAFARI) -->
+    <div id="ios-install-banner" class="ios-install-banner hidden" role="dialog" aria-label="Installa su iPhone">
+        <div>
+            <strong>📲 Installa EnikastWine su iPhone</strong><br>
+            Tocca <strong>Condividi</strong> (↑) in basso in Safari e poi <strong>Aggiungi alla schermata Home</strong>.
+        </div>
+        <button type="button" id="ios-install-close-btn" class="ios-install-close" aria-label="Chiudi">✕</button>
+    </div>
+
     <!-- TOAST -->
     <div id="toast" class="toast hidden"></div>
 
@@ -5193,7 +5253,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.65):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.66):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -7431,7 +7491,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.65 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.66 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -11728,7 +11788,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v865_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v866_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12258,10 +12318,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.65) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.66) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.65).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.66).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12309,7 +12369,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.65)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.66)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12346,7 +12406,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.65)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.66)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -12436,7 +12496,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.65.html',
+                        name: 'index-v8.66.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -12447,7 +12507,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.65) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.66) in archivio'; }
                 }
             });
 
@@ -12514,6 +12574,35 @@
                 const st = evaluateLicenseStatus();
                 if (!st.active) syncAppLockUI();
             }, 60000);
+            (function initPwaAndIosSupport() {
+                const ua = navigator.userAgent || '';
+                const isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+                if (isIOS && document.body) {
+                    document.body.classList.add('is-ios-device');
+                }
+                const isStandalone = Boolean(
+                    window.navigator.standalone === true ||
+                    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+                );
+                if (isIOS && !isStandalone) {
+                    let dismissed = false;
+                    try { dismissed = sessionStorage.getItem('enikastwine_ios_hint_closed') === '1'; } catch (e) {}
+                    const banner = document.getElementById('ios-install-banner');
+                    if (banner && !dismissed) {
+                        banner.classList.remove('hidden');
+                        safeOn('ios-install-close-btn', 'click', function () {
+                            banner.classList.add('hidden');
+                            try { sessionStorage.setItem('enikastwine_ios_hint_closed', '1'); } catch (e) {}
+                        });
+                    }
+                }
+                if (navigator.storage && typeof navigator.storage.persist === 'function') {
+                    navigator.storage.persist().catch(function () {});
+                }
+                if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                    navigator.serviceWorker.register('./sw.js').catch(function () {});
+                }
+            })();
             initIntegratedStatusBar();
             renderIndexArchiveList();
 
