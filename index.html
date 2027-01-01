@@ -5201,7 +5201,7 @@
                 <button type="button" class="pin-close-btn" data-close-modal="admin-pin" aria-label="Chiudi">✕</button>
                 <div id="pin-modal-icon" style="font-size:26px; margin-bottom:4px;">🔒</div>
                 <div id="pin-modal-title" style="font-size:17px; font-weight:800;">Accesso Impostazioni</div>
-                <div id="pin-modal-subtitle" style="font-size:12.5px; color:#CBD5E1; margin-top:2px;">Inserisci il codice numerico a 6 cifre</div>
+                <div id="pin-modal-subtitle" style="font-size:12.5px; color:#CBD5E1; margin-top:2px;">Inserisci il codice (6 cifre o 14 caratteri)</div>
                 <div id="pin-dots" class="pin-dots">
                     <span class="pin-dot"></span>
                     <span class="pin-dot"></span>
@@ -5209,6 +5209,10 @@
                     <span class="pin-dot"></span>
                     <span class="pin-dot"></span>
                     <span class="pin-dot"></span>
+                </div>
+                <div id="pin-alpha-wrap" class="hidden" style="margin:10px 0 4px;">
+                    <input type="text" id="pin-alpha-input" maxlength="14" autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" placeholder="CODICE 14 CARATTERI" style="width:100%; padding:10px 12px; border-radius:12px; border:1.5px solid rgba(230,176,126,0.75); background:rgba(0,0,0,0.35); color:#FDE68A; font-family:ui-monospace,monospace; font-size:15px; font-weight:800; letter-spacing:0.14em; text-align:center; outline:none; text-transform:uppercase;">
+                    <button type="button" id="pin-alpha-submit-btn" class="btn-primary" style="width:100%; margin-top:8px; padding:9px 14px; font-size:13px;">Conferma codice</button>
                 </div>
                 <div id="pin-error-msg" class="pin-error-msg"></div>
             </div>
@@ -5517,7 +5521,7 @@
             const ADMIN_PIN_SALT = 'EnikastWine#AdminPin#2026:';
             const ADMIN_PIN_HASH = 'd0f332074d14c7964662908913f4f9d65d43ead9034f5ef5b6b1f906ddf3ad94';
             const MASTER_PIN_SALT = 'EnikastWine#MasterLicense#2026:';
-            const MASTER_PIN_HASH = 'e17649c758ce82f87c439ee00058dd8a9196701b2f07b9d207feab3fb788929a';
+            const MASTER_PIN_HASH = '3692cab8891a65fdded4e1080de18c88a1f0a9139882283e9aa450520cfcb553';
             const TRIAL_DEVICE_SALT = 'EnikastWine#DeviceTrial7d#2026:';
             const PERM_DEVICE_SALT = 'EnikastWine#DevicePerm#2026:';
             const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -9927,6 +9931,38 @@
                 return false;
             }
 
+            function submitMasterCode14(rawCode) {
+                if (updateAdminPinLockoutState()) return;
+                const clean = String(rawCode || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+                if (clean.length !== 14) {
+                    triggerPinReject('Il codice proprietario deve avere 14 caratteri.');
+                    return;
+                }
+                const isMaster = (sha256Hex(MASTER_PIN_SALT + clean) === MASTER_PIN_HASH);
+                if (!isMaster) {
+                    triggerPinReject('Codice proprietario errato.');
+                    return;
+                }
+                adminPinFailCount = 0;
+                adminPinLockUntil = 0;
+                const mode = adminPinMode;
+                closeAdminPinModal();
+                if (mode === 'owner') {
+                    ownerPanelUnlocked = true;
+                    syncOwnerPanelUI();
+                    showToast('Area Proprietario sbloccata ✓', 'success');
+                } else if (mode === 'deactivate') {
+                    deactivateAppNow();
+                } else if (mode === 'activate-permanent' || mode === 'activate') {
+                    activateAppPermanent();
+                } else {
+                    ownerPanelUnlocked = true;
+                    syncSettingsUI();
+                    syncAppLockUI();
+                    document.getElementById('settings-modal').classList.remove('hidden');
+                }
+            }
+
             function openAdminPinModal(mode) {
                 adminPinMode = mode || 'settings';
                 adminPinBuffer = '';
@@ -9937,7 +9973,17 @@
                 const iconEl = document.getElementById('pin-modal-icon');
                 const titleEl = document.getElementById('pin-modal-title');
                 const subEl = document.getElementById('pin-modal-subtitle');
+                const dotsEl = document.getElementById('pin-dots');
+                const keypadEl = document.getElementById('admin-pin-keypad');
+                const alphaWrap = document.getElementById('pin-alpha-wrap');
+                const alphaInp = document.getElementById('pin-alpha-input');
                 const myId = getOrCreateDeviceId();
+
+                const needsMaster14 = (adminPinMode === 'owner' || adminPinMode === 'deactivate');
+                if (dotsEl) dotsEl.classList.toggle('hidden', needsMaster14);
+                if (keypadEl) keypadEl.classList.toggle('hidden', needsMaster14);
+                if (alphaWrap) alphaWrap.classList.toggle('hidden', !needsMaster14);
+                if (alphaInp) { alphaInp.value = ''; }
 
                 if (adminPinMode === 'activate') {
                     const st = evaluateLicenseStatus();
@@ -9954,19 +10000,22 @@
                 } else if (adminPinMode === 'deactivate') {
                     if (iconEl) iconEl.textContent = '⏻';
                     if (titleEl) titleEl.textContent = 'Blocca Applicazione';
-                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Proprietario (14 caratteri)';
                 } else if (adminPinMode === 'owner') {
                     if (iconEl) iconEl.textContent = '👑';
                     if (titleEl) titleEl.textContent = 'Area Proprietario';
-                    if (subEl) subEl.textContent = 'Inserisci il Codice Master a 6 cifre';
+                    if (subEl) subEl.textContent = 'Inserisci il Codice Proprietario (14 caratteri)';
                 } else {
                     if (iconEl) iconEl.textContent = '🔒';
                     if (titleEl) titleEl.textContent = 'Accesso Proprietario';
-                    if (subEl) subEl.textContent = 'Inserisci il codice Impostazioni o Codice Master (6 cifre)';
+                    if (subEl) subEl.textContent = 'Inserisci il codice Impostazioni (6 cifre)';
                 }
 
                 updateAdminPinLockoutState();
                 document.getElementById('admin-pin-modal').classList.remove('hidden');
+                if (needsMaster14 && alphaInp) {
+                    setTimeout(function () { try { alphaInp.focus(); } catch (e) {} }, 60);
+                }
             }
 
             function closeAdminPinModal() {
@@ -10022,7 +10071,7 @@
                 if (adminPinBuffer.length === 6) {
                     const code = adminPinBuffer;
                     const mode = adminPinMode;
-                    const masterHash = sha256Hex(MASTER_PIN_SALT + code);
+                    const masterHash = sha256Hex(MASTER_PIN_SALT + code.toUpperCase());
                     const isMaster = (masterHash === MASTER_PIN_HASH);
 
                     if (mode === 'settings') {
@@ -11988,6 +12037,17 @@
                     }
                 } else {
                     stopScannerCamera();
+                }
+            });
+
+            safeOn('pin-alpha-submit-btn', 'click', function () {
+                const inp = document.getElementById('pin-alpha-input');
+                submitMasterCode14(inp ? inp.value : '');
+            });
+            safeOn('pin-alpha-input', 'keydown', function (e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitMasterCode14(e.target.value);
                 }
             });
 
