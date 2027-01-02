@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.70 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.71 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -1106,11 +1106,196 @@
         /* =====================================================================
            CIBO & VINO (2-COLUMN VISUAL CARDS)
            ===================================================================== */
+        .cibo-pantry-badge-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--caramel-border);
+            background: var(--caramel-soft);
+            color: var(--caramel-dark);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .cibo-pantry-badge-btn:active { transform: scale(0.96); }
+        .cibo-hero-card {
+            background: linear-gradient(135deg, #1E2228 0%, #2B2E35 64%, #47252B 100%);
+            border: 1px solid rgba(197, 136, 85, 0.36);
+            border-radius: 20px;
+            padding: 15px;
+            color: #FFFFFF;
+            margin-bottom: 14px;
+            box-shadow: 0 10px 24px rgba(20, 20, 22, 0.14);
+        }
+        .cibo-hero-cta {
+            width: 100%;
+            background: linear-gradient(135deg, #D59864 0%, #AE713F 100%);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 999px;
+            padding: 12px 16px;
+            font-size: 14.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            box-shadow: 0 6px 16px rgba(174, 113, 63, 0.35);
+            margin-bottom: 10px;
+        }
+        .cibo-hero-cta:active { transform: scale(0.98); }
+        .cibo-hero-sub-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        .cibo-hero-sub-btn {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(230, 176, 126, 0.32);
+            color: #F6D8B8;
+            border-radius: 12px;
+            padding: 9px 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cibo-hero-sub-btn input[type="file"] {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            cursor: pointer;
+            font-size: 0;
+        }
+        .cibo-search-pill {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #FFFFFF;
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 4px 5px 4px 14px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow-xs);
+        }
+        .cibo-search-pill input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 14.5px;
+            padding: 7px 0;
+            color: var(--text-primary);
+        }
+        .cibo-search-pill-go {
+            width: 34px;
+            height: 34px;
+            border-radius: 999px;
+            border: none;
+            background: var(--caramel);
+            color: #FFFFFF;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .cibo-section-lbl {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin: 2px 0 9px;
+        }
+        .cibo-wine-strip {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+            scrollbar-width: none;
+        }
+        .cibo-wine-strip::-webkit-scrollbar { display: none; }
+        .cibo-wine-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 7px 12px;
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-primary);
+            white-space: nowrap;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-xs);
+        }
+        .cibo-wine-chip:active { border-color: var(--caramel); background: var(--caramel-soft); }
+        .cibo-wine-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 999px;
+            flex-shrink: 0;
+        }
         .food-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 12px;
+            gap: 10px;
+            margin-top: 4px;
+        }
+        .food-card-clean {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 14px 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+            cursor: pointer;
+            text-align: left;
+            box-shadow: var(--shadow-xs);
+            transition: transform 0.14s ease, border-color 0.14s ease;
+        }
+        .food-card-clean:active { transform: scale(0.97); border-color: var(--caramel); }
+        .food-card-clean-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--caramel-soft);
+            border: 1px solid var(--caramel-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 21px;
+        }
+        .food-card-clean-title {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+        .food-card-clean-sub {
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--caramel-dark);
         }
 
         .food-card {
@@ -2864,7 +3049,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.70 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.71 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3272,7 +3457,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.70)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.71)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3383,7 +3568,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.70)
+           INDICATORE GESTURE SWIPE-BACK (v8.71)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3416,7 +3601,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.70 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.71 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3441,7 +3626,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.70)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.71)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3794,7 +3979,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.70)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.71)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3865,7 +4050,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.70)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.71)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4173,23 +4358,37 @@
         <section id="tab-cibo" class="hidden">
             <div class="page-header">
                 <h1>Prepara un piatto</h1>
-                <button type="button" class="header-pill-add-btn" id="open-pantry-btn" data-action="open-pantry" title="Gestisci gli ingredienti in dispensa"><span>🧺</span><span>Aggiungi in dispensa</span><span id="pantry-count-badge" class="hidden" style="background:rgba(255,255,255,0.24); padding:1px 7px; border-radius:999px; font-size:11.5px;">0</span></button>
+                <button type="button" class="cibo-pantry-badge-btn" id="open-pantry-btn" data-action="open-pantry" title="Apri la dispensa">
+                    <span>🧺</span>
+                    <span>Dispensa</span>
+                    <span id="pantry-count-badge" class="hidden" style="background:var(--caramel); color:#FFFFFF; padding:1px 7px; border-radius:999px; font-size:11px;">0</span>
+                </button>
             </div>
             <div class="page-content">
-                <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-                    <button type="button" class="btn-primary" style="flex:1; padding:10px 12px; font-size:13px;" data-action="open-chef-from-cibo">🍳 Crea 6 piatti dalla dispensa</button>
-                    <div class="file-btn-wrap" style="padding:10px 12px; font-size:13px; border-color:var(--caramel-border); background:var(--caramel-soft); color:var(--caramel-dark);">
-                        <span>📷 Cibo / Scontrino</span>
-                        <input type="file" id="cibo-receipt-input" accept="image/*" capture="environment">
+                <div class="cibo-hero-card">
+                    <div style="font-size:12px; font-weight:700; color:#E6B07E; margin-bottom:8px;">✨ Chef &amp; Sommelier AI</div>
+                    <button type="button" class="cibo-hero-cta" data-action="open-chef-from-cibo">🍳 Crea 6 piatti dalla dispensa</button>
+                    <div class="cibo-hero-sub-row">
+                        <button type="button" class="cibo-hero-sub-btn" data-action="open-pantry">➕ Alimenti</button>
+                        <div class="cibo-hero-sub-btn">
+                            <span>📷 Scontrino / Cibo</span>
+                            <input type="file" id="cibo-receipt-input" accept="image/*" capture="environment">
+                        </div>
                     </div>
                 </div>
-                <div class="search-row">
-                    <div class="search-box">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-                        <input type="text" id="food-search-input" class="search-input" placeholder="Cerca un piatto da preparare (es. carbonara, brasato...)">
-                    </div>
-                    <button type="button" id="food-search-go" class="icon-square-btn" title="Cerca abbinamento">→</button>
+
+                <div class="cibo-search-pill">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#686D76" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="food-search-input" placeholder="Cerca un piatto (es. carbonara, brasato...)">
+                    <button type="button" id="food-search-go" class="cibo-search-pill-go" title="Cerca abbinamento">→</button>
                 </div>
+
+                <div id="cibo-wine-strip-wrap">
+                    <div class="cibo-section-lbl">🍷 Parti da un vino in cantina</div>
+                    <div class="cibo-wine-strip" id="cibo-wine-strip"></div>
+                </div>
+
+                <div class="cibo-section-lbl">Categorie</div>
                 <div class="food-grid" id="food-grid"></div>
             </div>
         </section>
@@ -4662,7 +4861,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.70) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.71) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4673,7 +4872,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.70 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.71 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4775,10 +4974,7 @@
                         <input type="file" id="pantry-gallery-scan-input" accept="image/*">
                     </div>
                 </div>
-                <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                    <button type="button" id="pantry-sync-fitness-btn" class="btn-secondary" style="flex:1;">🔄 Sincronizza da Fitness</button>
-                    <button type="button" id="pantry-paste-fitness-btn" class="btn-secondary" style="flex:1;">📋 Incolla da Fitness</button>
-                </div>
+
                 <div id="pantry-scan-feedback" class="gemini-feedback hidden" style="margin-bottom:10px;"></div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
                     <button type="button" id="pantry-open-chef-btn" class="btn-primary" style="flex:1;">🍳 Crea 6 piatti con il Sommelier</button>
@@ -5285,7 +5481,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.70 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.71 · © Enikast</div>
         </div>
     </div>
 
@@ -5354,7 +5550,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.70):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.71):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -5678,20 +5874,14 @@
             };
 
             const FOOD_CATEGORIES = [
-                { id: 'formaggio-morbido', title: 'Formaggio delicato e morbido', bg: 'linear-gradient(145deg, #4A3B2C 0%, #241D17 100%)', types: ['Bianco', 'Bollicine', 'Rosato'], keywords: ['formagg', 'brie', 'burrata', 'mozzarella', 'toma', 'delicat'] },
-                { id: 'formaggio-blu', title: 'Formaggio blu', bg: 'linear-gradient(145deg, #2E3B4E 0%, #171E29 100%)', types: ['Rosso', 'Bianco'], keywords: ['gorgonzola', 'erborinat', 'formagg', 'stagionat', 'blu'] },
-                { id: 'agnello', title: 'Agnello', bg: 'linear-gradient(145deg, #57251A 0%, #26100C 100%)', types: ['Rosso'], keywords: ['agnello', 'arrosto', 'carne', 'selvaggina', 'brasato'] },
-                { id: 'piccante', title: 'Cibi piccanti', bg: 'linear-gradient(145deg, #6B1D1D 0%, #2D0B0B 100%)', types: ['Rosato', 'Bianco', 'Bollicine'], keywords: ['piccant', 'speziat', 'curry', 'etnic', 'peperoncin'] },
-                { id: 'pollame', title: 'Pollame', bg: 'linear-gradient(145deg, #5E3A18 0%, #291809 100%)', types: ['Bianco', 'Rosato', 'Rosso'], keywords: ['pollo', 'pollame', 'carni bianche', 'tacchino', 'faraona'] },
-                { id: 'dolci', title: 'Dolci', bg: 'linear-gradient(145deg, #591D35 0%, #260B16 100%)', types: ['Bollicine', 'Bianco'], keywords: ['dolc', 'dessert', 'cioccolat', 'pasticceria', 'torta', 'tiramis'] },
-                { id: 'salumi', title: 'Salumi', bg: 'linear-gradient(145deg, #5C2222 0%, #290E0E 100%)', types: ['Rosso', 'Bollicine', 'Rosato'], keywords: ['salum', 'prosciutto', 'salame', 'affettat', 'antipast'] },
-                { id: 'formaggio-capra', title: 'Formaggio di capra', bg: 'linear-gradient(145deg, #474736 0%, #212119 100%)', types: ['Bianco', 'Bollicine'], keywords: ['capra', 'caprin', 'formagg', 'fresc'] },
-                { id: 'funghi', title: 'Funghi & Tartufo', bg: 'linear-gradient(145deg, #423B34 0%, #1D1A17 100%)', types: ['Rosso', 'Bianco'], keywords: ['fungh', 'porcin', 'tartuf', 'risott', 'bosco'] },
-                { id: 'maiale', title: 'Maiale', bg: 'linear-gradient(145deg, #5A2E14 0%, #261308 100%)', types: ['Rosso', 'Rosato'], keywords: ['maiale', 'costine', 'salsicc', 'arrosto', 'griglia'] },
-                { id: 'pesce', title: 'Pesce & Frutti di mare', bg: 'linear-gradient(145deg, #163E59 0%, #0B1F2E 100%)', types: ['Bianco', 'Bollicine', 'Rosato'], keywords: ['pesce', 'mare', 'crud', 'crostace', 'ostrich', 'spigola'] },
-                { id: 'pasta', title: 'Pasta & Risotti', bg: 'linear-gradient(145deg, #594114 0%, #261C08 100%)', types: ['Rosso', 'Bianco'], keywords: ['pasta', 'risott', 'rag', 'primi', 'carbonara', 'lasagn'] },
-                { id: 'manzo', title: 'Manzo & Brasati', bg: 'linear-gradient(145deg, #4D1720 0%, #21090E 100%)', types: ['Rosso'], keywords: ['brasat', 'manzo', 'bistecc', 'fiorentin', 'tagliat', 'carni rosse'] },
-                { id: 'pizza', title: 'Aperitivo & Pizza', bg: 'linear-gradient(145deg, #632C14 0%, #2B1208 100%)', types: ['Bollicine', 'Rosato', 'Bianco'], keywords: ['pizza', 'aperitiv', 'focaccia', 'fritt', 'stuzzichin'] }
+                { id: 'pasta', icon: '🍝', title: 'Primi & Pasta', types: ['Rosso', 'Bianco'], keywords: ['pasta', 'risott', 'rag', 'primi', 'carbonara', 'lasagn'] },
+                { id: 'carni', icon: '🥩', title: 'Carni & Arrosti', types: ['Rosso', 'Rosato'], keywords: ['brasat', 'manzo', 'bistecc', 'fiorentin', 'agnello', 'maiale', 'pollo', 'arrosto', 'carne'] },
+                { id: 'pesce', icon: '🐟', title: 'Pesce & Mare', types: ['Bianco', 'Bollicine', 'Rosato'], keywords: ['pesce', 'mare', 'crud', 'crostace', 'ostrich', 'spigola'] },
+                { id: 'formaggi', icon: '🧀', title: 'Formaggi', types: ['Bianco', 'Rosso', 'Bollicine'], keywords: ['formagg', 'brie', 'burrata', 'gorgonzola', 'capra', 'stagionat', 'toma'] },
+                { id: 'funghi', icon: '🍄', title: 'Funghi & Tartufo', types: ['Rosso', 'Bianco'], keywords: ['fungh', 'porcin', 'tartuf', 'risott', 'bosco'] },
+                { id: 'salumi', icon: '🥓', title: 'Salumi', types: ['Rosso', 'Bollicine', 'Rosato'], keywords: ['salum', 'prosciutto', 'salame', 'affettat', 'antipast'] },
+                { id: 'pizza', icon: '🍕', title: 'Pizza & Aperitivo', types: ['Bollicine', 'Rosato', 'Bianco'], keywords: ['pizza', 'aperitiv', 'focaccia', 'fritt', 'stuzzichin'] },
+                { id: 'dolci', icon: '🍰', title: 'Dolci', types: ['Bollicine', 'Bianco'], keywords: ['dolc', 'dessert', 'cioccolat', 'pasticceria', 'torta', 'tiramis'] }
             ];
 
             let wines = [];
@@ -6872,6 +7062,23 @@
                RENDER: TAB 5 CIBO & VINO
                ================================================================= */
             function renderFoodGrid() {
+                const cellar = getActiveCellarWines();
+                const stripWrap = document.getElementById('cibo-wine-strip-wrap');
+                const stripEl = document.getElementById('cibo-wine-strip');
+                if (stripWrap && stripEl) {
+                    if (cellar.length === 0) {
+                        stripWrap.classList.add('hidden');
+                    } else {
+                        stripWrap.classList.remove('hidden');
+                        stripEl.innerHTML = cellar.slice(0, 12).map(function (w) {
+                            return '<button type="button" class="cibo-wine-chip" data-action="cibo-dishes-for-wine" data-id="' + escapeHtml(w.id) + '">' +
+                                '<span class="cibo-wine-dot" style="background:' + getTypeCircleColor(w.tipologia) + ';"></span>' +
+                                '<span>' + escapeHtml(w.nome) + ' ' + w.annata + '</span>' +
+                            '</button>';
+                        }).join('');
+                    }
+                }
+
                 const q = foodSearchQuery.trim().toLowerCase();
                 const list = FOOD_CATEGORIES.filter(function (c) {
                     if (!q) return true;
@@ -6879,14 +7086,18 @@
                 });
                 const grid = document.getElementById('food-grid');
                 if (list.length === 0) {
-                    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>Piatto personalizzato</h3><p>Premi la freccia → per cercare l\'abbinamento perfetto nella tua cantina per "' + escapeHtml(foodSearchQuery) + '".</p><button type="button" class="btn-primary" data-action="match-custom-food">Cerca abbinamento</button></div>';
+                    grid.innerHTML = '<div class="empty-state" style="grid-column:1/-1;"><h3>Piatto personalizzato</h3><p>Premi → per cercare l\'abbinamento perfetto nella tua cantina per "' + escapeHtml(foodSearchQuery) + '".</p><button type="button" class="btn-primary" data-action="match-custom-food">Cerca abbinamento</button></div>';
                     return;
                 }
                 grid.innerHTML = list.map(function (cat) {
-                    return '<button type="button" class="food-card" style="background:' + cat.bg + ';" data-action="open-food-match" data-food="' + cat.id + '">' +
-                        '<span class="food-card-icon">' + (FOOD_SVG_ICONS[cat.id] || '') + '</span>' +
-                        '<div class="food-card-overlay"></div>' +
-                        '<span class="food-card-title">' + escapeHtml(cat.title) + '</span>' +
+                    const matchCount = cellar.filter(function (w) {
+                        return cat.types.indexOf(w.tipologia) !== -1;
+                    }).length;
+                    const subTxt = matchCount > 0 ? (matchCount + (matchCount === 1 ? ' vino in cantina' : ' vini in cantina')) : 'Esplora abbinamenti';
+                    return '<button type="button" class="food-card-clean" data-action="open-food-match" data-food="' + cat.id + '">' +
+                        '<span class="food-card-clean-icon">' + (cat.icon || '🍽️') + '</span>' +
+                        '<span class="food-card-clean-title">' + escapeHtml(cat.title) + '</span>' +
+                        '<span class="food-card-clean-sub">' + escapeHtml(subTxt) + '</span>' +
                     '</button>';
                 }).join('');
             }
@@ -7607,7 +7818,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.70 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.71 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -8246,94 +8457,15 @@
             let sommelierMode = 'chat';
             let pantryItems = [];
 
-            const KEY_SHARED_PANTRY = 'enikast_shared_pantry_v1';
-
-            function extractItemsFromExternalPantry(parsed, depth) {
-                const d = depth || 0;
-                if (d > 4 || parsed == null) return [];
-                const found = [];
-                if (Array.isArray(parsed)) {
-                    parsed.forEach(function (it) {
-                        if (typeof it === 'string' && it.trim().length >= 2 && it.trim().length <= 60) {
-                            found.push(it.trim());
-                        } else if (it && typeof it === 'object') {
-                            const nm = it.name || it.nome || it.item || it.alimento || it.product || it.prodotto || it.food || it.ingredient || it.title || it.label || '';
-                            if (typeof nm === 'string' && nm.trim().length >= 2 && nm.trim().length <= 60) {
-                                found.push(nm.trim());
-                            }
-                        }
-                    });
-                } else if (parsed && typeof parsed === 'object') {
-                    Object.keys(parsed).forEach(function (key) {
-                        if (/(pantry|dispensa|credenza|frigo|scadenz|radar|alimenti|foods|ingredients|spesa|inventory|stock|items)/i.test(key)) {
-                            const sub = extractItemsFromExternalPantry(parsed[key], d + 1);
-                            sub.forEach(function (x) { found.push(x); });
-                        } else if (d < 2 && parsed[key] && typeof parsed[key] === 'object' && !Array.isArray(parsed[key])) {
-                            const sub = extractItemsFromExternalPantry(parsed[key], d + 1);
-                            sub.forEach(function (x) { found.push(x); });
-                        }
-                    });
-                }
-                return found;
-            }
-
-            function syncPantryFromFitnessApp(silent) {
-                let added = 0;
-                let scannedKeys = 0;
-                const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
-                try {
-                    for (let i = 0; i < localStorage.length; i++) {
-                        const k = localStorage.key(i) || '';
-                        if (!k || k === KEY_PANTRY || k.indexOf('enikastwine_') === 0) continue;
-                        const rawVal = localStorage.getItem(k);
-                        if (!rawVal || rawVal.length < 2) continue;
-                        scannedKeys++;
-                        try {
-                            const parsed = JSON.parse(rawVal);
-                            const isDirectFoodKey = /(pantry|dispensa|credenza|frigo|scadenz|radar|food|alimenti|spesa|enikast_shared_pantry)/i.test(k);
-                            const items = isDirectFoodKey
-                                ? extractItemsFromExternalPantry(parsed, 0)
-                                : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? extractItemsFromExternalPantry(parsed, 0) : []);
-                            items.forEach(function (nm) {
-                                const low = nm.toLowerCase();
-                                if (!existingLower.has(low)) {
-                                    pantryItems.push(nm);
-                                    existingLower.add(low);
-                                    added++;
-                                }
-                            });
-                        } catch (e2) {}
-                    }
-                } catch (e) {}
-                if (added > 0) {
-                    savePantry();
-                    renderPantryTags();
-                }
-                if (!silent) {
-                    if (added > 0) {
-                        showToast('Credenza aggiornata dall\'app Fitness (+' + added + ' alimenti) ✓', 'success');
-                    } else if (scannedKeys === 0) {
-                        showToast('Nessun dato Fitness trovato in questo browser. Usa "📋 Incolla da Fitness" o apri entrambe le app sullo stesso browser.', 'info');
-                    } else {
-                        showToast('Credenza già allineata con l\'app Fitness.', 'info');
-                    }
-                }
-                return added;
-            }
-
             function loadPantry() {
                 try {
                     const raw = JSON.parse(localStorage.getItem(KEY_PANTRY) || '[]');
                     if (Array.isArray(raw)) pantryItems = raw.filter(Boolean);
                 } catch (e) { pantryItems = []; }
-                syncPantryFromFitnessApp(true);
             }
 
             function savePantry() {
-                try {
-                    localStorage.setItem(KEY_PANTRY, JSON.stringify(pantryItems));
-                    localStorage.setItem(KEY_SHARED_PANTRY, JSON.stringify(pantryItems));
-                } catch (e) {}
+                try { localStorage.setItem(KEY_PANTRY, JSON.stringify(pantryItems)); } catch (e) {}
             }
 
             function processReceiptImageFile(file) {
@@ -10954,6 +11086,20 @@
                             setSommelierMode('chef');
                             return;
                         }
+                        if (action === 'cibo-dishes-for-wine') {
+                            const wObj = wines.find(function (x) { return String(x.id) === String(id); });
+                            openSommelierModal(id);
+                            setSommelierMode('chat');
+                            if (wObj) {
+                                const inp = document.getElementById('sommelier-input');
+                                if (inp) {
+                                    inp.value = 'Preparami una scelta di 6 piatti con ricette da GialloZafferano o siti seri di cucina da abbinare a ' + wObj.nome + ' ' + wObj.annata;
+                                    const sendBtn = document.getElementById('sommelier-send-btn');
+                                    if (sendBtn) sendBtn.click();
+                                }
+                            }
+                            return;
+                        }
                         if (action === 'sommelier-context-camera') {
                             if (sommelierMode === 'chef') {
                                 const inp = document.getElementById('chef-context-camera-input');
@@ -11691,44 +11837,6 @@
             safeOn('chef-clear-ing-btn', 'click', function () { pantryItems = []; savePantry(); renderPantryTags(); });
             safeOn('pantry-modal-add-btn', 'click', function () { addPantryIngredientsFromInput('pantry-modal-input'); });
             safeOn('pantry-modal-input', 'keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addPantryIngredientsFromInput('pantry-modal-input'); } });
-            safeOn('pantry-paste-fitness-btn', 'click', async function () {
-                let txt = '';
-                try {
-                    if (navigator.clipboard && navigator.clipboard.readText) {
-                        txt = await navigator.clipboard.readText();
-                    }
-                } catch (e) {}
-                if (!txt) {
-                    txt = window.prompt('Incolla qui gli alimenti o il backup JSON della credenza Fitness (separati da virgola o a capo):', '') || '';
-                }
-                if (!txt.trim()) return;
-                let items = [];
-                try {
-                    const parsed = JSON.parse(txt);
-                    items = extractItemsFromExternalPantry(parsed, 0);
-                } catch (e) {
-                    items = txt.split(/[\n,;•]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 2; });
-                }
-                const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
-                let added = 0;
-                items.forEach(function (nm) {
-                    if (!existingLower.has(nm.toLowerCase())) {
-                        pantryItems.push(nm);
-                        existingLower.add(nm.toLowerCase());
-                        added++;
-                    }
-                });
-                if (added > 0) {
-                    savePantry();
-                    renderPantryTags();
-                    showToast('Importati +' + added + ' alimenti in dispensa ✓', 'success');
-                } else {
-                    showToast('Nessun nuovo alimento da aggiungere.', 'info');
-                }
-            });
-            safeOn('pantry-sync-fitness-btn', 'click', function () {
-                syncPantryFromFitnessApp(false);
-            });
             safeOn('pantry-camera-scan-input', 'change', function (e) {
                 const f = e.target.files && e.target.files[0];
                 if (f) scanFoodOrReceiptToPantry(f, 'pantry-scan-feedback');
@@ -12222,7 +12330,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v870_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v871_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12763,10 +12871,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.70) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.71) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.70).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.71).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12814,7 +12922,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.70)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.71)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12851,7 +12959,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.70)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.71)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -12941,7 +13049,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.70.html',
+                        name: 'index-v8.71.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -12952,7 +13060,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.70) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.71) in archivio'; }
                 }
             });
 
