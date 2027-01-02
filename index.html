@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.66 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.68 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -281,8 +281,8 @@
 
         .quick-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
             margin-bottom: 8px;
         }
 
@@ -1569,7 +1569,15 @@
         /* =====================================================================
            SOMMELIER AI FAB, CHAT & TECH SHEET
            ===================================================================== */
+        @keyframes geminiSheetUp {
+            from { transform: translateY(28px); opacity: 0.65; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        #sommelier-modal:not(.hidden) .modal-sheet {
+            animation: geminiSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
         .sommelier-fab {
+            display: none !important;
             position: fixed;
             right: 16px;
             bottom: calc(92px + env(safe-area-inset-bottom, 0px));
@@ -2801,7 +2809,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.66 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.68 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3209,7 +3217,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.66)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.68)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3320,7 +3328,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.66)
+           INDICATORE GESTURE SWIPE-BACK (v8.68)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3353,7 +3361,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.66 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.68 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3378,7 +3386,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.66)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.68)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3731,7 +3739,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.66)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.68)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3802,7 +3810,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.66)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.68)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4001,19 +4009,21 @@
                     <div class="home-section-title">Azioni rapide</div>
                 </div>
                 <div class="quick-grid">
-                    <button type="button" class="quick-btn" data-action="open-quick-drink" style="border-color:#FECACA; background:#FEF2F2;">
-                        <span class="quick-icon" style="background:#DC2626; color:#FFFFFF;">−</span>
-                        <span class="quick-label" style="color:#991B1B;">Rimuovi<br>bottiglia</span>
+                    <button type="button" class="quick-btn" data-action="open-quick-drink" style="border-color:#FECACA; background:#FEF2F2; padding:12px 8px; gap:7px;">
+                        <span class="quick-icon" style="background:#DC2626; color:#FFFFFF; width:30px; height:30px; font-size:16px;">−</span>
+                        <span class="quick-label" style="color:#991B1B; font-size:12.5px;">Rimuovi<br>bottiglia</span>
                     </button>
-                    <button type="button" class="quick-btn" data-action="open-add" style="border-color:#BBF7D0; background:#F0FDF4;">
-                        <span class="quick-icon" style="background:#16A34A; color:#FFFFFF;">+</span>
-                        <span class="quick-label" style="color:#166534;">Aggiungi<br>bottiglia</span>
+                    <button type="button" class="quick-btn" data-action="jump-stats" style="border-color:#EDD5BF; background:#FBF4EE; padding:12px 8px; gap:7px; justify-content:center;">
+                        <span class="quick-icon soft" style="width:30px; height:30px; font-size:15px;">📊</span>
+                        <span class="quick-label" style="color:#AE713F; font-size:12.5px;">Statistiche</span>
                     </button>
-                    <button type="button" class="quick-btn" data-action="jump-stats">
-                        <span class="quick-icon soft">📊</span>
-                        <span class="quick-label">Statistiche</span>
+                    <button type="button" class="quick-btn" data-action="open-add" style="border-color:#BBF7D0; background:#F0FDF4; padding:12px 8px; gap:7px;">
+                        <span class="quick-icon" style="background:#16A34A; color:#FFFFFF; width:30px; height:30px; font-size:16px;">+</span>
+                        <span class="quick-label" style="color:#166534; font-size:12.5px;">Aggiungi<br>bottiglia</span>
                     </button>
-                    <button type="button" class="quick-btn" data-action="open-scanned">
+                </div>
+                <div class="quick-grid" style="grid-template-columns:1fr; margin-top:8px;">
+                    <button type="button" class="quick-btn" data-action="open-scanned" style="justify-content:center;">
                         <span class="quick-icon soft">🔍</span>
                         <span class="quick-label">Scansionati</span>
                     </button>
@@ -4136,13 +4146,13 @@
                 <svg viewBox="0 0 24 24"><path d="M7 3h2v3l1.5 2.5V21h-5V8.5L7 6V3Z"/><path d="M15 3h2v3l1.5 2.5V21h-5V8.5L15 6V3Z"/></svg>
                 <span>I miei vini</span>
             </button>
-            <button type="button" class="nav-btn bottom-nav-scan-btn" data-action="open-scanner" title="Scansiona etichetta e recensioni">
-                <span class="bottom-nav-scan-orb">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M9 4.5 7.6 6.5H5A2.5 2.5 0 0 0 2.5 9v8.5A2.5 2.5 0 0 0 5 20h14a2.5 2.5 0 0 0 2.5-2.5V9A2.5 2.5 0 0 0 19 6.5h-2.6L15 4.5H9Zm3 4.25a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 2.1a2.4 2.4 0 1 0 0 4.8 2.4 2.4 0 0 0 0-4.8Z"/>
+            <button type="button" class="nav-btn bottom-nav-scan-btn" data-action="open-sommelier" title="Gemini &amp; Sommelier AI (con Fotocamera)">
+                <span class="bottom-nav-scan-orb" style="background:linear-gradient(135deg,#722F37 0%,#9E2A2B 100%); border-color:#C58855;">
+                    <svg viewBox="0 0 24 24" style="fill:#FDE68A !important;">
+                        <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm6.5 12l.9 2.6L22 17.5l-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/>
                     </svg>
                 </span>
-                <span class="bottom-nav-scan-lbl">Scansiona</span>
+                <span class="bottom-nav-scan-lbl">Gemini AI</span>
             </button>
             <button type="button" class="nav-btn" data-action="open-taste" title="Profilo e Il mio Gusto">
                 <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -4590,7 +4600,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.66) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.68) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4601,7 +4611,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.66 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.68 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -5083,6 +5093,9 @@
                 <button type="button" class="icon-close-btn" data-close-modal="sommelier">✕</button>
             </div>
             <div class="modal-body" style="display:flex; flex-direction:column; overflow:hidden; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));">
+                <div style="display:flex; gap:8px; margin-bottom:10px; flex-shrink:0;">
+                    <button type="button" class="btn-secondary" style="flex:1; padding:9px 12px; font-size:13px; border-color:#EDD5BF; background:#FBF4EE; color:#AE713F; font-weight:800;" data-action="open-scanner">📷 Fotocamera &amp; Etichette</button>
+                </div>
                 <div class="seg-bar" style="grid-template-columns: repeat(3, 1fr); margin-bottom:10px; flex-shrink:0;">
                     <button type="button" class="seg-btn active" data-sommelier-mode="chat">💬 Chat</button>
                     <button type="button" class="seg-btn" data-sommelier-mode="chef">🍳 Chef &amp; Abbina</button>
@@ -5188,7 +5201,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.66 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.68 · © Enikast</div>
         </div>
     </div>
 
@@ -5257,7 +5270,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.66):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.68):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -7495,7 +7508,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.66 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.68 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -7597,9 +7610,12 @@
                     }
                     if (fb) fb.classList.add('hidden');
                 } catch (err) {
+                    const isIosCam = /iPad|iPhone|iPod/.test(navigator.userAgent || '') || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
                     if (fb) fb.classList.remove('hidden');
                     if (fbTitle) fbTitle.textContent = 'Accesso fotocamera non concesso';
-                    if (fbDesc) fbDesc.textContent = 'Consenti il permesso Fotocamera nelle impostazioni Android oppure usa Galleria in basso a sinistra o Cerca in alto.';
+                    if (fbDesc) fbDesc.textContent = isIosCam
+                        ? 'Su iPhone verifica Impostazioni → Safari → Fotocamera (oppure apri il link in Safari). In alternativa tocca Galleria in basso a sinistra per usare Scatta foto / Libreria foto.'
+                        : 'Consenti il permesso Fotocamera nelle impostazioni Android oppure usa Galleria in basso a sinistra o Cerca in alto.';
                     if (retryBtn) retryBtn.classList.remove('hidden');
                 }
             }
@@ -11837,7 +11853,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v866_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v868_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12378,10 +12394,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.66) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.68) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.66).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.68).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12429,7 +12445,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.66)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.68)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12466,7 +12482,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.66)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.68)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -12556,7 +12572,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.66.html',
+                        name: 'index-v8.68.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -12567,7 +12583,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.66) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.68) in archivio'; }
                 }
             });
 
