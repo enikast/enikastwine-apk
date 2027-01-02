@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.69 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.70 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -1576,6 +1576,58 @@
         #sommelier-modal:not(.hidden) .modal-sheet {
             animation: geminiSheetUp 0.22s cubic-bezier(0.22, 1, 0.36, 1);
         }
+        .somm-model-pill {
+            appearance: none;
+            -webkit-appearance: none;
+            background: var(--bg-soft-2);
+            border: 1px solid var(--border-strong);
+            color: var(--text-primary);
+            border-radius: 999px;
+            padding: 6px 24px 6px 10px;
+            font-size: 11.5px;
+            font-weight: 700;
+            max-width: 132px;
+            text-overflow: ellipsis;
+            cursor: pointer;
+            outline: none;
+            background-image: linear-gradient(45deg, transparent 50%, #686D76 50%), linear-gradient(135deg, #686D76 50%, transparent 50%);
+            background-position: calc(100% - 13px) 50%, calc(100% - 8px) 50%;
+            background-size: 5px 5px, 5px 5px;
+            background-repeat: no-repeat;
+        }
+        .somm-lens-hero {
+            background: linear-gradient(135deg, #1E2228 0%, #2B2E35 65%, #47252B 100%);
+            border: 1px solid rgba(197, 136, 85, 0.38);
+            border-radius: 16px;
+            padding: 11px 14px;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            flex-shrink: 0;
+            box-shadow: 0 6px 16px rgba(20, 20, 22, 0.14);
+        }
+        .somm-lens-hero:active { transform: scale(0.985); }
+        .somm-lens-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 11px;
+            background: rgba(197, 136, 85, 0.22);
+            border: 1px solid rgba(230, 176, 126, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 17px;
+            flex-shrink: 0;
+        }
+        .somm-seg-clean .seg-btn {
+            padding: 8px 4px;
+            font-size: 12.5px;
+            white-space: nowrap;
+        }
         .sommelier-fab {
             display: none !important;
             position: fixed;
@@ -2812,7 +2864,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.69 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.70 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3220,7 +3272,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.69)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.70)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3331,7 +3383,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.69)
+           INDICATORE GESTURE SWIPE-BACK (v8.70)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3364,7 +3416,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.69 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.70 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3389,7 +3441,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.69)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.70)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3742,7 +3794,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.69)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.70)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -3813,7 +3865,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.69)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.70)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4125,7 +4177,7 @@
             </div>
             <div class="page-content">
                 <div style="display:flex; gap:8px; margin-bottom:12px; flex-wrap:wrap;">
-                    <button type="button" class="btn-primary" style="flex:1; padding:10px 12px; font-size:13px;" data-action="open-chef-from-cibo">🍳 Crea 3 piatti dalla dispensa</button>
+                    <button type="button" class="btn-primary" style="flex:1; padding:10px 12px; font-size:13px;" data-action="open-chef-from-cibo">🍳 Crea 6 piatti dalla dispensa</button>
                     <div class="file-btn-wrap" style="padding:10px 12px; font-size:13px; border-color:var(--caramel-border); background:var(--caramel-soft); color:var(--caramel-dark);">
                         <span>📷 Cibo / Scontrino</span>
                         <input type="file" id="cibo-receipt-input" accept="image/*" capture="environment">
@@ -4162,7 +4214,7 @@
                         <path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8L12 2zm6.5 12l.9 2.6L22 17.5l-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/>
                     </svg>
                 </span>
-                <span class="bottom-nav-scan-lbl">Gemini AI</span>
+                <span class="bottom-nav-scan-lbl">Sommelier</span>
             </button>
             <button type="button" class="nav-btn" data-action="open-taste" title="Profilo e Il mio Gusto">
                 <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Z"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
@@ -4610,7 +4662,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.69) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.70) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4621,7 +4673,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.69 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.70 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4661,10 +4713,7 @@
                         <button type="button" class="profile-mode-chip" data-profile-mode="formale">🍷 Dialogo sommelier</button>
                         <button type="button" class="profile-mode-chip" data-profile-mode="info">ℹ️ Info cantina &amp; gusto</button>
                     </div>
-                    <div style="margin-bottom:10px; display:flex; align-items:center; gap:6px; font-size:11.5px; font-weight:700; color:var(--caramel-dark); background:var(--caramel-soft); border:1px solid var(--caramel-border); border-radius:10px; padding:6px 10px;">
-                        <span>🟡</span>
-                        <span>Preparazione piatti: GialloZafferano (in ultima scelta AI)</span>
-                    </div>
+
                     <div class="profile-sessions-wrap hidden" id="profile-sommelier-sessions-wrap">
                         <div class="profile-sessions-label" id="profile-sommelier-sessions-label">Conversazioni</div>
                         <div class="profile-sessions-list" id="profile-sommelier-sessions"></div>
@@ -4703,7 +4752,7 @@
     <div id="pantry-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="pantry" aria-label="Indietro">←</button><div><h2>🧺 La mia Dispensa</h2><div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Il Sommelier AI usa questi alimenti in tutte le chat per creare 3 piatti abbinati</div></div></div>
+                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="pantry" aria-label="Indietro">←</button><div><h2>🧺 La mia Dispensa</h2><div style="font-size:12px; color:var(--text-secondary); font-weight:600;">Il Sommelier AI usa questi alimenti in tutte le chat per creare 6 piatti abbinati</div></div></div>
                 <button type="button" class="icon-close-btn" data-close-modal="pantry">✕</button>
             </div>
             <div class="modal-body">
@@ -4727,11 +4776,12 @@
                     </div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-                    <button type="button" id="pantry-sync-fitness-btn" class="btn-secondary" style="width:100%;">🔄 Sincronizza credenza dall'app Fitness</button>
+                    <button type="button" id="pantry-sync-fitness-btn" class="btn-secondary" style="flex:1;">🔄 Sincronizza da Fitness</button>
+                    <button type="button" id="pantry-paste-fitness-btn" class="btn-secondary" style="flex:1;">📋 Incolla da Fitness</button>
                 </div>
                 <div id="pantry-scan-feedback" class="gemini-feedback hidden" style="margin-bottom:10px;"></div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                    <button type="button" id="pantry-open-chef-btn" class="btn-primary" style="flex:1;">🍳 Crea 3 piatti con il Sommelier</button>
+                    <button type="button" id="pantry-open-chef-btn" class="btn-primary" style="flex:1;">🍳 Crea 6 piatti con il Sommelier</button>
                     <button type="button" id="pantry-modal-clear-btn" class="btn-danger">🗑️ Svuota</button>
                 </div>
             </div>
@@ -5113,27 +5163,39 @@
     <div id="sommelier-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
-                <div class="modal-header-left"><button type="button" class="icon-back-btn" data-close-modal="sommelier" aria-label="Indietro">←</button><div><h2>✨ Sommelier Virtuale AI</h2><div id="sommelier-context-label" style="font-size:12px; color:var(--text-secondary); font-weight:600;">Consulenza sulla tua cantina</div></div></div>
-                <button type="button" class="icon-close-btn" data-close-modal="sommelier">✕</button>
+                <div class="modal-header-left">
+                    <button type="button" class="icon-back-btn" data-close-modal="sommelier" aria-label="Indietro">←</button>
+                    <div style="min-width:0;">
+                        <h2 style="font-size:17px;">Sommelier</h2>
+                        <div id="sommelier-context-label" style="font-size:11.5px; color:var(--text-secondary); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Consulenza sulla tua cantina</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
+                    <select id="sommelier-model-select" class="somm-model-pill" aria-label="Modello Gemini AI">
+                        <option value="gemini-2.5-flash-lite">Flash-Lite</option>
+                        <option value="gemini-2.5-flash">Flash</option>
+                        <option value="gemini-2.5-pro">Pro</option>
+                    </select>
+                    <button type="button" class="icon-close-btn" data-close-modal="sommelier">✕</button>
+                </div>
             </div>
             <div class="modal-body" style="display:flex; flex-direction:column; overflow:hidden; padding-bottom:calc(12px + env(safe-area-inset-bottom, 0px));">
-                <div style="display:flex; gap:8px; margin-bottom:10px; flex-shrink:0;">
-                    <button type="button" id="sommelier-context-cam-btn" class="btn-secondary" style="flex:1; padding:9px 12px; font-size:13px; border-color:#EDD5BF; background:#FBF4EE; color:#AE713F; font-weight:800;" data-action="sommelier-context-camera">📷 Fotocamera &amp; Etichette</button>
-                    <input type="file" id="chef-context-camera-input" accept="image/*" capture="environment" class="hidden">
+                <div id="sommelier-context-cam-btn" class="somm-lens-hero" data-action="sommelier-context-camera" role="button" tabindex="0">
+                    <div style="display:flex; align-items:center; gap:10px; min-width:0;">
+                        <span id="sommelier-lens-icon" class="somm-lens-icon">📷</span>
+                        <div style="min-width:0;">
+                            <div id="sommelier-lens-title" style="font-size:13.5px; font-weight:800; color:#FFFFFF; line-height:1.2;">Scansiona etichetta</div>
+                            <div id="sommelier-lens-sub" style="font-size:11.5px; color:#E6B07E; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Lente AI · Etichetta, Carta vini, Scaffale</div>
+                        </div>
+                    </div>
+                    <span style="font-size:16px; color:#E6B07E; font-weight:800;">›</span>
                 </div>
-                <div class="seg-bar" style="grid-template-columns: repeat(3, 1fr); margin-bottom:10px; flex-shrink:0;">
-                    <button type="button" class="seg-btn active" data-sommelier-mode="chat">💬 Chat</button>
-                    <button type="button" class="seg-btn" data-sommelier-mode="chef">🍳 Chef &amp; Abbina</button>
-                    <button type="button" class="seg-btn" data-sommelier-mode="serata">🍽️ Serata / Rist.</button>
-                </div>
+                <input type="file" id="chef-context-camera-input" accept="image/*" capture="environment" class="hidden">
 
-                <div class="form-group" style="margin-bottom:8px; flex-shrink:0;">
-                    <label class="form-label" for="sommelier-model-select" style="font-size:12px;">Modello Gemini AI</label>
-                    <select id="sommelier-model-select" class="form-select" style="padding:8px 10px; font-size:13.5px;">
-                        <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite (Consigliato - Veloce)</option>
-                        <option value="gemini-2.5-flash">Gemini 2.5 Flash (Bilanciato)</option>
-                        <option value="gemini-2.5-pro">Gemini 2.5 Pro (Massima precisione)</option>
-                    </select>
+                <div class="seg-bar somm-seg-clean" style="grid-template-columns: repeat(3, 1fr); margin-bottom:10px; flex-shrink:0;">
+                    <button type="button" class="seg-btn active" data-sommelier-mode="chat">Chat</button>
+                    <button type="button" class="seg-btn" data-sommelier-mode="chef">Chef &amp; Abbina</button>
+                    <button type="button" class="seg-btn" data-sommelier-mode="serata">Serata / Rist.</button>
                 </div>
 
                 <div id="sommelier-panel-chat" style="display:flex; flex-direction:column; flex:1; min-height:0;">
@@ -5164,10 +5226,7 @@
                             </select>
                             <button type="button" id="chef-clear-ing-btn" class="btn-secondary" style="padding:8px 10px; font-size:12px;">Svuota</button>
                         </div>
-                        <div style="margin-top:8px; display:flex; align-items:center; gap:6px; font-size:12px; font-weight:700; color:var(--caramel-dark); background:#FFFFFF; border:1px solid var(--caramel-border); border-radius:10px; padding:7px 10px;">
-                            <span>🟡</span>
-                            <span>Fonte ricette: GialloZafferano (in ultima scelta AI)</span>
-                        </div>
+
                     </div>
 
                     <button type="button" id="chef-generate-btn" class="btn-primary" style="width:100%;">✨ Proponi menù di piatti &amp; abbinamenti</button>
@@ -5226,7 +5285,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.69 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.70 · © Enikast</div>
         </div>
     </div>
 
@@ -5295,7 +5354,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.69):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.70):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -7548,7 +7607,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.69 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.70 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -8189,44 +8248,61 @@
 
             const KEY_SHARED_PANTRY = 'enikast_shared_pantry_v1';
 
-            function extractItemsFromExternalPantry(parsed) {
+            function extractItemsFromExternalPantry(parsed, depth) {
+                const d = depth || 0;
+                if (d > 4 || parsed == null) return [];
                 const found = [];
                 if (Array.isArray(parsed)) {
                     parsed.forEach(function (it) {
-                        if (typeof it === 'string' && it.trim()) found.push(it.trim());
-                        else if (it && typeof it === 'object') {
-                            const nm = it.name || it.nome || it.item || it.alimento || it.title || it.label || '';
-                            if (String(nm).trim()) found.push(String(nm).trim());
+                        if (typeof it === 'string' && it.trim().length >= 2 && it.trim().length <= 60) {
+                            found.push(it.trim());
+                        } else if (it && typeof it === 'object') {
+                            const nm = it.name || it.nome || it.item || it.alimento || it.product || it.prodotto || it.food || it.ingredient || it.title || it.label || '';
+                            if (typeof nm === 'string' && nm.trim().length >= 2 && nm.trim().length <= 60) {
+                                found.push(nm.trim());
+                            }
                         }
                     });
                 } else if (parsed && typeof parsed === 'object') {
-                    const arr = parsed.pantry || parsed.dispensa || parsed.credenza || parsed.items || parsed.alimenti || parsed.foods;
-                    if (Array.isArray(arr)) return extractItemsFromExternalPantry(arr);
+                    Object.keys(parsed).forEach(function (key) {
+                        if (/(pantry|dispensa|credenza|frigo|scadenz|radar|alimenti|foods|ingredients|spesa|inventory|stock|items)/i.test(key)) {
+                            const sub = extractItemsFromExternalPantry(parsed[key], d + 1);
+                            sub.forEach(function (x) { found.push(x); });
+                        } else if (d < 2 && parsed[key] && typeof parsed[key] === 'object' && !Array.isArray(parsed[key])) {
+                            const sub = extractItemsFromExternalPantry(parsed[key], d + 1);
+                            sub.forEach(function (x) { found.push(x); });
+                        }
+                    });
                 }
                 return found;
             }
 
             function syncPantryFromFitnessApp(silent) {
                 let added = 0;
+                let scannedKeys = 0;
                 const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
                 try {
                     for (let i = 0; i < localStorage.length; i++) {
                         const k = localStorage.key(i) || '';
-                        if (!k || k === KEY_PANTRY) continue;
-                        if (/(pantry|dispensa|credenza|frigo|fitness.*food|enikast_shared_pantry)/i.test(k)) {
-                            try {
-                                const parsed = JSON.parse(localStorage.getItem(k) || 'null');
-                                const items = extractItemsFromExternalPantry(parsed);
-                                items.forEach(function (nm) {
-                                    const low = nm.toLowerCase();
-                                    if (!existingLower.has(low)) {
-                                        pantryItems.push(nm);
-                                        existingLower.add(low);
-                                        added++;
-                                    }
-                                });
-                            } catch (e2) {}
-                        }
+                        if (!k || k === KEY_PANTRY || k.indexOf('enikastwine_') === 0) continue;
+                        const rawVal = localStorage.getItem(k);
+                        if (!rawVal || rawVal.length < 2) continue;
+                        scannedKeys++;
+                        try {
+                            const parsed = JSON.parse(rawVal);
+                            const isDirectFoodKey = /(pantry|dispensa|credenza|frigo|scadenz|radar|food|alimenti|spesa|enikast_shared_pantry)/i.test(k);
+                            const items = isDirectFoodKey
+                                ? extractItemsFromExternalPantry(parsed, 0)
+                                : (parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? extractItemsFromExternalPantry(parsed, 0) : []);
+                            items.forEach(function (nm) {
+                                const low = nm.toLowerCase();
+                                if (!existingLower.has(low)) {
+                                    pantryItems.push(nm);
+                                    existingLower.add(low);
+                                    added++;
+                                }
+                            });
+                        } catch (e2) {}
                     }
                 } catch (e) {}
                 if (added > 0) {
@@ -8234,7 +8310,13 @@
                     renderPantryTags();
                 }
                 if (!silent) {
-                    showToast(added > 0 ? ('Credenza aggiornata dall\'app Fitness (+' + added + ' alimenti) ✓') : 'Credenza già allineata con l\'app Fitness.', added > 0 ? 'success' : 'info');
+                    if (added > 0) {
+                        showToast('Credenza aggiornata dall\'app Fitness (+' + added + ' alimenti) ✓', 'success');
+                    } else if (scannedKeys === 0) {
+                        showToast('Nessun dato Fitness trovato in questo browser. Usa "📋 Incolla da Fitness" o apri entrambe le app sullo stesso browser.', 'info');
+                    } else {
+                        showToast('Credenza già allineata con l\'app Fitness.', 'info');
+                    }
                 }
                 return added;
             }
@@ -8254,28 +8336,64 @@
                 } catch (e) {}
             }
 
+            function processReceiptImageFile(file) {
+                return new Promise(function (resolve, reject) {
+                    const reader = new FileReader();
+                    reader.onerror = function () { reject(new Error('Impossibile leggere il file')); };
+                    reader.onload = function (ev) {
+                        const img = new Image();
+                        img.onload = function () {
+                            try {
+                                let w = img.naturalWidth || img.width || 0;
+                                let h = img.naturalHeight || img.height || 0;
+                                if (w < 1 || h < 1) throw new Error('Immagine non valida');
+                                const maxDim = 1600;
+                                if (w > maxDim || h > maxDim) {
+                                    if (w >= h) { h = Math.max(1, Math.round(h * (maxDim / w))); w = maxDim; }
+                                    else { w = Math.max(1, Math.round(w * (maxDim / h))); h = maxDim; }
+                                }
+                                const c = document.createElement('canvas');
+                                c.width = w; c.height = h;
+                                const ctx = c.getContext('2d');
+                                ctx.fillStyle = '#FFFFFF';
+                                ctx.fillRect(0, 0, w, h);
+                                ctx.drawImage(img, 0, 0, w, h);
+                                resolve(c.toDataURL('image/jpeg', 0.86));
+                            } catch (err) { reject(err); }
+                        };
+                        img.onerror = function () { reject(new Error('Formato immagine non supportato')); };
+                        img.src = ev.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
             async function scanFoodOrReceiptToPantry(file, feedbackElId) {
                 if (!file) return;
                 const fb = feedbackElId ? document.getElementById(feedbackElId) : null;
                 if (fb) {
                     fb.className = 'gemini-feedback info';
-                    fb.textContent = '⏳ Analisi cibo / scontrino con Gemini per aggiornare la dispensa...';
+                    fb.textContent = '⏳ Lettura scontrino / cibo ad alta definizione con Gemini...';
                     fb.classList.remove('hidden');
                 } else {
-                    showToast('⏳ Analisi cibo / scontrino con Gemini...');
+                    showToast('⏳ Lettura scontrino / cibo con Gemini...');
                 }
                 try {
-                    const imgRes = await processImageFile(file);
-                    const prompt = 'Sei un assistente alimentare italiano. Analizza questa foto (può essere uno scontrino della spesa, un frigorifero, una credenza o dei cibi). Estrai tutti gli alimenti / ingredienti commestibili presenti, con nomi brevi e puliti in italiano (es. "pasta", "parmigiano", "pomodori", "petto di pollo"). Rispondi ESCLUSIVAMENTE con JSON valido: {"items":["alimento1","alimento2"]}.';
+                    const highResDataUrl = await processReceiptImageFile(file);
+                    const prompt = 'Sei un esperto di spesa e dispensa italiana. Analizza attentamente questa immagine: può essere uno SCONTRINO del supermercato (con sigle abbreviate tipo "PROSC.COTTO", "PET.POLLO", "MOZZ.BUF", "POM.DATT", "PARMIG.REG"), una foto del frigorifero, della dispensa o di alimenti. Estrai TUTTI i prodotti alimentari commestibili ignorando sacchetti, detersivi, sconti, totali, IVA e intestazioni. Traduci le abbreviazioni dello scontrino in nomi italiani chiari e puliti (es. "prosciutto cotto", "petto di pollo", "mozzarella di bufala", "pomodori datterini"). Rispondi ESCLUSIVAMENTE con JSON valido: {"items":["alimento1","alimento2"]}';
                     const res = await fetchGeminiWithFallback({
                         model: getSelectedModel(),
                         prompt: prompt,
-                        photoDataUrl: imgRes.full
+                        photoDataUrl: highResDataUrl
                     });
-                    const items = (res.data && Array.isArray(res.data.items)) ? res.data.items : [];
+                    let items = [];
+                    if (res.data && Array.isArray(res.data.items)) items = res.data.items;
+                    else if (Array.isArray(res.data)) items = res.data;
+                    else if (res.data && Array.isArray(res.data.alimenti)) items = res.data.alimenti;
                     if (items.length === 0) {
-                        if (fb) { fb.className = 'gemini-feedback error'; fb.textContent = 'Nessun alimento riconosciuto nella foto. Riprova avvicinandoti.'; }
-                        else showToast('Nessun alimento riconosciuto nella foto.', 'error');
+                        const msgEmpty = 'Nessun alimento leggibile trovato. Assicurati che lo scontrino sia ben illuminato e a fuoco.';
+                        if (fb) { fb.className = 'gemini-feedback error'; fb.textContent = msgEmpty; }
+                        else showToast(msgEmpty, 'error');
                         return;
                     }
                     const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
@@ -8296,7 +8414,7 @@
                 } catch (err) {
                     const errMsg = err.message === 'NO_API_KEY'
                         ? 'Inserisci prima la chiave API Gemini nelle Impostazioni.'
-                        : ('Errore scansione cibo/scontrino: ' + err.message);
+                        : ('Errore lettura scontrino/cibo: ' + err.message);
                     if (fb) { fb.className = 'gemini-feedback error'; fb.textContent = errMsg; }
                     showToast(errMsg, 'error');
                 }
@@ -8372,11 +8490,23 @@
                 if (chatPanel) chatPanel.classList.toggle('hidden', sommelierMode !== 'chat');
                 if (chefPanel) chefPanel.classList.toggle('hidden', sommelierMode !== 'chef');
                 if (serataPanel) serataPanel.classList.toggle('hidden', sommelierMode !== 'serata');
-                const ctxCamBtn = document.getElementById('sommelier-context-cam-btn');
-                if (ctxCamBtn) {
-                    if (sommelierMode === 'chef') ctxCamBtn.textContent = '📷 Fotografa cibo o scontrino (aggiorna dispensa)';
-                    else if (sommelierMode === 'serata') ctxCamBtn.textContent = '📄 Fotografa Carta dei Vini (Punteggi Vivino)';
-                    else ctxCamBtn.textContent = '📷 Fotocamera & Etichette';
+                const lensIcon = document.getElementById('sommelier-lens-icon');
+                const lensTitle = document.getElementById('sommelier-lens-title');
+                const lensSub = document.getElementById('sommelier-lens-sub');
+                if (lensTitle && lensSub && lensIcon) {
+                    if (sommelierMode === 'chef') {
+                        lensIcon.textContent = '🧾';
+                        lensTitle.textContent = 'Fotografa cibo o scontrino';
+                        lensSub.textContent = 'Aggiorna automaticamente la dispensa';
+                    } else if (sommelierMode === 'serata') {
+                        lensIcon.textContent = '📄';
+                        lensTitle.textContent = 'Fotografa Carta dei Vini';
+                        lensSub.textContent = 'Elenco vini con punteggi Vivino';
+                    } else {
+                        lensIcon.textContent = '📷';
+                        lensTitle.textContent = 'Scansiona etichetta';
+                        lensSub.textContent = 'Lente AI · Etichetta, Carta vini, Scaffale';
+                    }
                 }
                 syncActivePersonaBadges();
                 if (sommelierMode === 'chef') renderPantryTags();
@@ -8719,7 +8849,7 @@
                         : 'Sii concreto e diretto, evita convenevoli superflui o frasi tipo "è un piacere conversare con te".';
                     const dishRule = !wantsFoodNow
                         ? 'REGOLA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né ricette. NON inserire abbinamenti col cibo, piatti o riferimenti alla dispensa nella risposta: concentrati solo sulle informazioni sul vino richieste. Solo alla fine, chiudi con una breve domanda chiedendo se desidera anche un abbinamento gastronomico.'
-                        : 'REGOLA PIATTI E DISPENSA: Se l\'utente chiede di creare o proporre piatti da abbinare a un vino (della cantina, dei preferiti o appena suggerito), usa SEMPRE i prodotti presenti in DISPENSA DELL\'UTENTE (più ingredienti base come sale, olio, pepe, aglio/cipolla), basati PRIMA su ricette reali di GialloZafferano (site:giallozafferano.it) e solo in ultima scelta elaborale con la tua conoscenza AI. Proponi ESATTAMENTE 3 TIPI DI PIATTI DIVERSI (1, 2, 3), indicando per ciascuno: nome del piatto, tempo stimato, ingredienti usati dalla dispensa, breve preparazione passo-passo e motivo dell\'abbinamento con temperatura di servizio.';
+                        : 'REGOLA 6 PIATTI E RICETTE: Quando l\'utente chiede di preparare un piatto in base a un vino che nomina (o chiede proposte di piatti/ricette), proponi SEMPRE una scelta di 6 PIATTI diversi e ben bilanciati, ciascuno con la ricetta completa (ingredienti principali, procedimento chiaro passo-passo, tempo di preparazione) tratta da GialloZafferano o da altri siti seri di cucina italiana (es. Il Cucchiaio d\'Argento, La Cucina Italiana, Fatto in Casa da Benedetta), citando sempre la fonte e spiegando brevemente perché si abbina al vino con temperatura di servizio. Se l\'utente ha ingredienti in dispensa, valorizzali ove possibile.';
                     const prompt = 'Sei un Sommelier italiano. ' + buildSommelierPersonaDirective(getCurrentSommelierPageKey()) + ' ' + styleRule + ' ' + dishRule + '\n' + contextStr + '\n\nDOMANDA DELL\'UTENTE: "' + q + '"\nRispondi in italiano in modo chiaro, pratico e ben strutturato (senza markdown complesso, usa elenchi semplici).';
                     const wantSearch = Boolean(detectRecipeSiteInText(q)) || isDishOrRecipeRequest(q);
                     const res = await fetchGeminiWithFallback({ model: chosenModel, prompt: prompt, plainText: true, useSearch: wantSearch });
@@ -11561,6 +11691,41 @@
             safeOn('chef-clear-ing-btn', 'click', function () { pantryItems = []; savePantry(); renderPantryTags(); });
             safeOn('pantry-modal-add-btn', 'click', function () { addPantryIngredientsFromInput('pantry-modal-input'); });
             safeOn('pantry-modal-input', 'keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); addPantryIngredientsFromInput('pantry-modal-input'); } });
+            safeOn('pantry-paste-fitness-btn', 'click', async function () {
+                let txt = '';
+                try {
+                    if (navigator.clipboard && navigator.clipboard.readText) {
+                        txt = await navigator.clipboard.readText();
+                    }
+                } catch (e) {}
+                if (!txt) {
+                    txt = window.prompt('Incolla qui gli alimenti o il backup JSON della credenza Fitness (separati da virgola o a capo):', '') || '';
+                }
+                if (!txt.trim()) return;
+                let items = [];
+                try {
+                    const parsed = JSON.parse(txt);
+                    items = extractItemsFromExternalPantry(parsed, 0);
+                } catch (e) {
+                    items = txt.split(/[\n,;•]+/).map(function (s) { return s.trim(); }).filter(function (s) { return s.length >= 2; });
+                }
+                const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
+                let added = 0;
+                items.forEach(function (nm) {
+                    if (!existingLower.has(nm.toLowerCase())) {
+                        pantryItems.push(nm);
+                        existingLower.add(nm.toLowerCase());
+                        added++;
+                    }
+                });
+                if (added > 0) {
+                    savePantry();
+                    renderPantryTags();
+                    showToast('Importati +' + added + ' alimenti in dispensa ✓', 'success');
+                } else {
+                    showToast('Nessun nuovo alimento da aggiungere.', 'info');
+                }
+            });
             safeOn('pantry-sync-fitness-btn', 'click', function () {
                 syncPantryFromFitnessApp(false);
             });
@@ -12057,7 +12222,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v869_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v870_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12598,10 +12763,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.69) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.70) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.69).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.70).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12649,7 +12814,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.69)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.70)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12686,7 +12851,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.69)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.70)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -12776,7 +12941,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.69.html',
+                        name: 'index-v8.70.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -12787,7 +12952,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.69) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.70) in archivio'; }
                 }
             });
 
