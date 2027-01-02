@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.72 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.73 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -931,6 +931,23 @@
             font-weight: 800;
         }
 
+        #rack-modal { z-index: 64; }
+        .carton-board {
+            background: linear-gradient(180deg, #E8D5B7 0%, #D5B88E 100%);
+            border: 2px dashed #B58B58;
+            border-radius: 16px;
+            padding: 14px 10px 10px;
+            box-shadow: inset 0 3px 8px rgba(100, 62, 24, 0.14), 0 5px 0 #B68F5E;
+            margin-bottom: 6px;
+        }
+        @keyframes slotPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(197, 136, 85, 0.85); transform: scale(1); }
+            50% { box-shadow: 0 0 0 8px rgba(197, 136, 85, 0); transform: scale(1.08); }
+        }
+        .slot-cap.search-hit {
+            animation: slotPulse 1.1s infinite;
+            border-color: #FDE68A !important;
+        }
         .wood-board {
             background: linear-gradient(180deg, #F3DFC1 0%, #E4C396 100%);
             border: 2px solid #D4A974;
@@ -3157,7 +3174,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.72 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.73 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3565,7 +3582,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.72)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.73)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3676,7 +3693,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.72)
+           INDICATORE GESTURE SWIPE-BACK (v8.73)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3709,7 +3726,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.72 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.73 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3734,7 +3751,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.72)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.73)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -4087,7 +4104,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.72)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.73)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -4158,7 +4175,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.72)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.73)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4370,10 +4387,14 @@
                         <span class="quick-label" style="color:#166534; font-size:12.5px;">Aggiungi<br>bottiglia</span>
                     </button>
                 </div>
-                <div class="quick-grid" style="grid-template-columns:1fr; margin-top:8px;">
+                <div class="quick-grid" style="grid-template-columns:1fr 1fr; margin-top:8px;">
                     <button type="button" class="quick-btn" data-action="open-scanned" style="justify-content:center;">
                         <span class="quick-icon soft">🔍</span>
                         <span class="quick-label">Scansionati</span>
+                    </button>
+                    <button type="button" class="quick-btn" data-action="open-rack" style="justify-content:center; border-color:var(--caramel-border); background:var(--caramel-soft);">
+                        <span class="quick-icon soft" style="background:#FFFFFF; border:1px solid var(--caramel-border);">🪵</span>
+                        <span class="quick-label" style="color:var(--caramel-dark);">Cantinetta<br>&amp; Cartoni</span>
                     </button>
                 </div>
 
@@ -4969,7 +4990,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.72) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.73) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4980,7 +5001,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.72 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.73 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -5099,6 +5120,80 @@
     <!-- ===================================================================
          MODALE ANNOTAZIONI & MAPPA SCATOLE CANTINA
          =================================================================== -->
+    <!-- ===================================================================
+         MODALE CANTINETTA, SCAFFALI & CARTONI
+         =================================================================== -->
+    <div id="rack-modal" class="modal-backdrop hidden">
+        <div class="modal-sheet">
+            <div class="modal-header">
+                <div class="modal-header-left">
+                    <button type="button" class="icon-back-btn" data-close-modal="rack" aria-label="Indietro">←</button>
+                    <div>
+                        <h2>🪵 Cantinetta &amp; Cartoni</h2>
+                        <div id="rack-modal-sub" style="font-size:12px; color:var(--text-secondary); font-weight:600;">Mappa visiva di scaffali e cartoni</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:6px;">
+                    <button type="button" id="rack-toggle-add-btn" class="header-pill-add-btn" style="padding:8px 12px; font-size:12.5px;">+ Nuovo</button>
+                    <button type="button" class="icon-close-btn" data-close-modal="rack">✕</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="search-row" style="margin-bottom:10px;">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                        <input type="search" id="rack-search-input" class="search-input" style="padding-top:10px; padding-bottom:10px; font-size:14px;" placeholder="Trova una bottiglia su scaffali e cartoni..." autocomplete="off">
+                    </div>
+                </div>
+
+                <div class="seg-bar" style="margin-bottom:12px;">
+                    <button type="button" class="seg-btn active" data-rack-filter="all">Tutti</button>
+                    <button type="button" class="seg-btn" data-rack-filter="shelf">🪵 Scaffali</button>
+                    <button type="button" class="seg-btn" data-rack-filter="box">📦 Cartoni</button>
+                </div>
+
+                <div id="rack-add-card" class="note-editor-card hidden">
+                    <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:10px;">
+                        <strong style="font-size:14.5px;">Nuovo ripiano o cartone</strong>
+                        <button type="button" id="rack-add-cancel-x" class="icon-close-btn" style="width:30px; height:30px; font-size:14px;">✕</button>
+                    </div>
+                    <div class="form-grid" style="margin-bottom:8px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label" for="rack-new-kind">Tipo</label>
+                            <select id="rack-new-kind" class="form-select" style="padding:9px 10px; font-size:14px;">
+                                <option value="shelf">🪵 Scaffale / Ripiano</option>
+                                <option value="box">📦 Cartone / Scatola</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label class="form-label" for="rack-new-slots">Posti bottiglia</label>
+                            <select id="rack-new-slots" class="form-select" style="padding:9px 10px; font-size:14px;">
+                                <option value="4">4 posti</option>
+                                <option value="6" selected>6 posti</option>
+                                <option value="8">8 posti</option>
+                                <option value="10">10 posti</option>
+                                <option value="12">12 posti</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:10px;">
+                        <label class="form-label" for="rack-new-name">Nome *</label>
+                        <input type="text" id="rack-new-name" class="form-input" style="font-size:14px; padding:9px 11px;" placeholder="es. Ripiano 1 — Rossi · oppure Cartone Piemonte" maxlength="50">
+                    </div>
+                    <div style="display:flex; justify-content:flex-end; gap:8px;">
+                        <button type="button" id="rack-add-cancel-btn" class="btn-secondary" style="padding:8px 12px;">Annulla</button>
+                        <button type="button" id="rack-add-save-btn" class="btn-primary" style="padding:8px 16px;">Aggiungi</button>
+                    </div>
+                </div>
+
+                <div id="rack-modal-body"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-primary" data-close-modal="rack">Chiudi</button>
+            </div>
+        </div>
+    </div>
+
     <div id="notes-modal" class="modal-backdrop hidden">
         <div class="modal-sheet">
             <div class="modal-header">
@@ -5590,7 +5685,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.72 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.73 · © Enikast</div>
         </div>
     </div>
 
@@ -5659,7 +5754,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.72):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.73):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -7886,6 +7981,91 @@
                 document.getElementById('picker-modal').classList.remove('hidden');
             }
 
+            let activeRackFilter = 'all';
+            let rackSearchQuery = '';
+
+            function renderRackModal() {
+                const body = document.getElementById('rack-modal-body');
+                const sub = document.getElementById('rack-modal-sub');
+                if (!body) return;
+
+                document.querySelectorAll('[data-rack-filter]').forEach(function (b) {
+                    b.classList.toggle('active', b.getAttribute('data-rack-filter') === activeRackFilter);
+                });
+
+                const totalSlots = rackRows.reduce(function (s, r) { return s + (Array.isArray(r.slots) ? r.slots.length : 0); }, 0);
+                const filledSlots = rackRows.reduce(function (s, r) {
+                    return s + (Array.isArray(r.slots) ? r.slots.filter(Boolean).length : 0);
+                }, 0);
+                if (sub) {
+                    sub.textContent = rackRows.length > 0
+                        ? (filledSlots + ' / ' + totalSlots + ' posti occupati · ' + rackRows.length + ' unità')
+                        : 'Mappa visiva di scaffali e cartoni';
+                }
+
+                const filtered = rackRows.map(function (r, idx) {
+                    return { row: r, idx: idx, kind: r.kind || (/carton|scatol/i.test(r.name || '') ? 'box' : 'shelf') };
+                }).filter(function (entry) {
+                    if (activeRackFilter === 'all') return true;
+                    return entry.kind === activeRackFilter;
+                });
+
+                if (filtered.length === 0) {
+                    body.innerHTML =
+                        '<div class="empty-state">' +
+                            '<div style="font-size:34px;">🪵📦</div>' +
+                            '<h3>' + (rackRows.length === 0 ? 'Nessuno scaffale o cartone' : 'Nessun elemento in questo filtro') + '</h3>' +
+                            '<p>Crea i ripiani della tua cantinetta o i tuoi cartoni per sapere sempre dove si trova ogni bottiglia.</p>' +
+                            '<div style="display:flex; flex-direction:column; gap:8px; max-width:280px; margin:0 auto;">' +
+                                '<button type="button" class="btn-primary" data-action="rack-open-add">+ Aggiungi scaffale o cartone</button>' +
+                                (rackRows.length === 0 ? '<button type="button" class="btn-secondary" data-action="rack-create-starter">✨ Crea 2 ripiani + 1 cartone</button>' : '') +
+                            '</div>' +
+                        '</div>';
+                    return;
+                }
+
+                const q = rackSearchQuery.trim().toLowerCase();
+
+                body.innerHTML = filtered.map(function (entry) {
+                    const row = entry.row;
+                    const rIdx = entry.idx;
+                    const isBox = entry.kind === 'box';
+                    const slots = Array.isArray(row.slots) ? row.slots : [];
+                    const occ = slots.filter(Boolean).length;
+
+                    const slotsHtml = slots.map(function (wineId, sIdx) {
+                        const w = wineId ? wines.find(function (x) { return String(x.id) === String(wineId); }) : null;
+                        if (!w) {
+                            return '<button type="button" class="rack-slot" data-action="rack-slot-tap" data-row="' + rIdx + '" data-slot="' + sIdx + '">' +
+                                '<span class="slot-cap empty">+</span>' +
+                                '<span class="slot-name">Libero</span>' +
+                            '</button>';
+                        }
+                        const hit = q && (w.nome + ' ' + w.produttore + ' ' + w.annata + ' ' + w.regione).toLowerCase().indexOf(q) !== -1;
+                        const yrShort = String(w.annata || '').slice(-2);
+                        return '<button type="button" class="rack-slot" data-action="rack-slot-tap" data-row="' + rIdx + '" data-slot="' + sIdx + '">' +
+                            '<span class="slot-cap filled' + (hit ? ' search-hit' : '') + '" style="background:' + getTypeCircleColor(w.tipologia) + ';">' +
+                                '<span class="slot-cap-inner">' + escapeHtml(yrShort || '•') + '</span>' +
+                            '</span>' +
+                            '<span class="slot-name">' + escapeHtml(w.nome) + '</span>' +
+                        '</button>';
+                    }).join('');
+
+                    return '<div class="rack-shelf-card">' +
+                        '<div class="rack-shelf-head">' +
+                            '<div style="min-width:0;">' +
+                                '<div class="rack-shelf-title">' + (isBox ? '📦 ' : '🪵 ') + escapeHtml(row.name || 'Scaffale') + '</div>' +
+                                '<div style="font-size:12px; color:var(--text-secondary); font-weight:600;">' + occ + ' / ' + slots.length + ' bottiglie</div>' +
+                            '</div>' +
+                            '<button type="button" class="btn-danger" style="padding:6px 10px; font-size:12px;" data-action="rack-delete-row" data-row="' + rIdx + '" title="Elimina">🗑️</button>' +
+                        '</div>' +
+                        '<div class="' + (isBox ? 'carton-board' : 'wood-board') + '">' +
+                            '<div class="wood-slots">' + slotsHtml + '</div>' +
+                        '</div>' +
+                    '</div>';
+                }).join('');
+            }
+
             function openRackSlotPicker(rowIdx, slotIdx) {
                 const row = rackRows[rowIdx];
                 if (!row) return;
@@ -7927,7 +8107,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.72 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.73 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -11034,6 +11214,7 @@
                         else if (which === 'admin-pin') closeAdminPinModal();
                         else if (which === 'taste') { setProfileChatFullscreen(false); document.getElementById('taste-modal').classList.add('hidden'); }
                         else if (which === 'picker') document.getElementById('picker-modal').classList.add('hidden');
+                        else if (which === 'rack') document.getElementById('rack-modal').classList.add('hidden');
                         else if (which === 'confirm') closeConfirmModal();
                         else if (which === 'sommelier') document.getElementById('sommelier-modal').classList.add('hidden');
                         else if (which === 'lightbox') document.getElementById('lightbox-modal').classList.add('hidden');
@@ -11361,6 +11542,47 @@
                         }
                         if (action === 'open-favorites') { switchTab('preferiti'); return; }
                         if (action === 'open-scanned') { switchTab('cantina3d'); return; }
+                        if (action === 'open-rack') {
+                            renderRackModal();
+                            document.getElementById('rack-modal').classList.remove('hidden');
+                            return;
+                        }
+                        if (action === 'rack-slot-tap') {
+                            const r = Number(actionEl.getAttribute('data-row')), s = Number(actionEl.getAttribute('data-slot'));
+                            openRackSlotPicker(r, s);
+                            return;
+                        }
+                        if (action === 'rack-open-add') {
+                            const card = document.getElementById('rack-add-card');
+                            if (card) card.classList.remove('hidden');
+                            const inp = document.getElementById('rack-new-name');
+                            if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 50);
+                            return;
+                        }
+                        if (action === 'rack-create-starter') {
+                            rackRows.push(
+                                { id: String(Date.now() + 1), kind: 'shelf', name: 'Ripiano 1 — Rossi', slots: [null, null, null, null, null, null] },
+                                { id: String(Date.now() + 2), kind: 'shelf', name: 'Ripiano 2 — Bianchi & Bollicine', slots: [null, null, null, null, null, null] },
+                                { id: String(Date.now() + 3), kind: 'box', name: 'Cartone 1 — Riserva', slots: [null, null, null, null, null, null] }
+                            );
+                            saveRack();
+                            renderRackModal();
+                            showToast('Creati 2 ripiani + 1 cartone ✓', 'success');
+                            return;
+                        }
+                        if (action === 'rack-delete-row') {
+                            const r = Number(actionEl.getAttribute('data-row'));
+                            if (!isNaN(r) && rackRows[r]) {
+                                const rName = rackRows[r].name || 'questo elemento';
+                                openConfirmModal('Elimina ' + rName, 'Rimuovere "' + rName + '" dalla mappa? Le bottiglie resteranno comunque nella tua cantina.', 'Elimina', function () {
+                                    rackRows.splice(r, 1);
+                                    saveRack();
+                                    renderRackModal();
+                                    showToast('Rimosso dalla mappa.');
+                                });
+                            }
+                            return;
+                        }
                         if (action === 'fav-add-to-cellar') {
                             e.stopPropagation();
                             const fw = wines.find(function (x) { return String(x.id) === String(id); });
@@ -11482,14 +11704,14 @@
                         }
                         if (action === 'assign-rack-slot') {
                             const r = Number(actionEl.getAttribute('data-row')), s = Number(actionEl.getAttribute('data-slot'));
-                            if (rackRows[r]) { rackRows[r].slots[s] = String(id); saveRack(); renderRack3D(); }
+                            if (rackRows[r]) { rackRows[r].slots[s] = String(id); saveRack(); renderRackModal(); renderRack3D(); }
                             document.getElementById('picker-modal').classList.add('hidden');
                             showToast('Bottiglia posizionata in Vini in cantina ✓', 'success');
                             return;
                         }
                         if (action === 'clear-rack-slot') {
                             const r = Number(actionEl.getAttribute('data-row')), s = Number(actionEl.getAttribute('data-slot'));
-                            if (rackRows[r]) { rackRows[r].slots[s] = null; saveRack(); renderRack3D(); }
+                            if (rackRows[r]) { rackRows[r].slots[s] = null; saveRack(); renderRackModal(); renderRack3D(); }
                             document.getElementById('picker-modal').classList.add('hidden');
                             return;
                         }
@@ -12577,7 +12799,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v872_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v873_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12840,6 +13062,50 @@
             safeOn('note-editor-cancel-x', 'click', closeNoteEditor);
             safeOn('note-cancel-btn', 'click', closeNoteEditor);
             safeOn('note-save-btn', 'click', saveNoteFromEditor);
+            safeOn('rack-search-input', 'input', function (e) {
+                rackSearchQuery = e.target.value || '';
+                renderRackModal();
+            });
+            document.querySelectorAll('[data-rack-filter]').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    activeRackFilter = btn.getAttribute('data-rack-filter') || 'all';
+                    renderRackModal();
+                });
+            });
+            safeOn('rack-toggle-add-btn', 'click', function () {
+                const card = document.getElementById('rack-add-card');
+                if (card) card.classList.toggle('hidden');
+            });
+            safeOn('rack-add-cancel-x', 'click', function () {
+                const card = document.getElementById('rack-add-card');
+                if (card) card.classList.add('hidden');
+            });
+            safeOn('rack-add-cancel-btn', 'click', function () {
+                const card = document.getElementById('rack-add-card');
+                if (card) card.classList.add('hidden');
+            });
+            safeOn('rack-add-save-btn', 'click', function () {
+                const nameInp = document.getElementById('rack-new-name');
+                const kindSel = document.getElementById('rack-new-kind');
+                const slotsSel = document.getElementById('rack-new-slots');
+                const nm = nameInp ? nameInp.value.trim() : '';
+                if (!nm) { showToast('Inserisci un nome per lo scaffale o il cartone.', 'error'); return; }
+                const kind = (kindSel && kindSel.value === 'box') ? 'box' : 'shelf';
+                const cnt = clamp(slotsSel ? slotsSel.value : 6, 2, 24, 6);
+                rackRows.push({
+                    id: String(Date.now()),
+                    kind: kind,
+                    name: nm,
+                    slots: new Array(cnt).fill(null)
+                });
+                saveRack();
+                if (nameInp) nameInp.value = '';
+                const card = document.getElementById('rack-add-card');
+                if (card) card.classList.add('hidden');
+                renderRackModal();
+                showToast((kind === 'box' ? 'Cartone' : 'Scaffale') + ' aggiunto ✓', 'success');
+            });
+
             safeOn('notes-search-input', 'input', function (e) {
                 notesSearchQuery = e.target.value || '';
                 renderCellarNotes();
@@ -13118,10 +13384,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.72) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.73) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.72).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.73).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -13169,7 +13435,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.72)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.73)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -13206,7 +13472,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.72)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.73)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -13296,7 +13562,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.72.html',
+                        name: 'index-v8.73.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -13307,7 +13573,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.72) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.73) in archivio'; }
                 }
             });
 
