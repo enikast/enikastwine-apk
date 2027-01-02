@@ -18,7 +18,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         /* =====================================================================
-           DESIGN TOKENS & RESET (EnikastWine v8.71 — Local Edition)
+           DESIGN TOKENS & RESET (EnikastWine v8.72 — Local Edition)
            ===================================================================== */
         :root {
             --bg-page: #F8F8F9;
@@ -2073,6 +2073,114 @@
             gap: 6px;
             margin-top: 8px;
         }
+        .pantry-qty-badge {
+            background: var(--caramel-soft);
+            color: var(--caramel-dark);
+            border: 1px solid var(--caramel-border);
+            border-radius: 999px;
+            padding: 1px 6px;
+            font-size: 11px;
+            font-weight: 800;
+        }
+        .pantry-organized-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        .pantry-cat-group {
+            background: #FFFFFF;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 10px 12px;
+            box-shadow: var(--shadow-xs);
+        }
+        .pantry-cat-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 11.5px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--caramel-dark);
+            padding-bottom: 7px;
+            margin-bottom: 6px;
+            border-bottom: 1px solid var(--border);
+        }
+        .pantry-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 7px 2px;
+            border-bottom: 1px solid var(--bg-soft);
+        }
+        .pantry-row:last-child { border-bottom: none; padding-bottom: 2px; }
+        .pantry-row-name {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .pantry-row-controls {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .pantry-stepper {
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            background: var(--bg-soft-2);
+            border: 1px solid var(--border-strong);
+            border-radius: 999px;
+            padding: 2px;
+        }
+        .pantry-stepper button {
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: none;
+            background: #FFFFFF;
+            color: var(--text-primary);
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+        }
+        .pantry-stepper button:active { background: var(--caramel); color: #FFFFFF; }
+        .pantry-stepper span {
+            min-width: 22px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+        .pantry-del-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 999px;
+            border: 1px solid #FECACA;
+            background: var(--danger-bg);
+            color: var(--danger);
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .pantry-del-btn:active { transform: scale(0.92); }
         .pantry-tag {
             display: inline-flex;
             align-items: center;
@@ -3049,7 +3157,7 @@
         }
 
         /* =====================================================================
-           FOTOCAMERA LIVE A SCHERMO INTERO (v8.71 — 4 MODALITÀ)
+           FOTOCAMERA LIVE A SCHERMO INTERO (v8.72 — 4 MODALITÀ)
            ===================================================================== */
         #scanner-modal {
             background: #000000;
@@ -3457,7 +3565,7 @@
 
 
         /* =====================================================================
-           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.71)
+           PERSONALITÀ SOMMELIER AI (IMPOSTAZIONI GLOBALI & PER PAGINA — v8.72)
            ===================================================================== */
         .persona-page-tabs {
             display: flex;
@@ -3568,7 +3676,7 @@
 
 
         /* =====================================================================
-           INDICATORE GESTURE SWIPE-BACK (v8.71)
+           INDICATORE GESTURE SWIPE-BACK (v8.72)
            ===================================================================== */
         .swipe-back-pill {
             position: fixed;
@@ -3601,7 +3709,7 @@
 
 
         /* =====================================================================
-           UH EDITION POLISH (v8.71 — Editorial Glass & Typography)
+           UH EDITION POLISH (v8.72 — Editorial Glass & Typography)
            ===================================================================== */
         .home-banner {
             background:
@@ -3626,7 +3734,7 @@
             box-shadow: 0 6px 20px rgba(20, 20, 22, 0.04);
         }
         /* =====================================================================
-           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.71)
+           STILI BARRA INFERIORE CONFIGURABILI (Originale & Fluttuante — v8.72)
            ===================================================================== */
         .bottom-nav-scan-btn {
             color: #AE713F !important;
@@ -3979,7 +4087,7 @@
 
 
         /* =====================================================================
-           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.71)
+           SERATA / RISTORANTE & NOTE BOX READY BADGE (v8.72)
            ===================================================================== */
         .serata-box {
             background: linear-gradient(155deg, #1E2228 0%, #2D2329 62%, #431E26 100%);
@@ -4050,7 +4158,7 @@
         .fav-add-cellar-btn:active { transform: scale(0.96); }
 
         /* =====================================================================
-           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.71)
+           BARRA DI STATO INTEGRATA (ORARIO & BATTERIA) + ARCHIVIO INDEX (v8.72)
            ===================================================================== */
         .app-status-bar {
             position: fixed;
@@ -4861,7 +4969,7 @@
                     <strong style="font-size:15px; display:block; margin-bottom:6px;">📦 Archivio versioni index.html</strong>
                     <div class="form-helper" style="margin-top:0; margin-bottom:10px;">Salva in locale copie di sicurezza del file <code>index.html</code> per scaricarle o condividerle in qualsiasi momento.</div>
                     <div style="display:flex; flex-direction:column; gap:8px;">
-                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.71) in archivio</button>
+                        <button type="button" id="save-current-index-btn" class="btn-secondary" style="width:100%;">💾 Salva versione attuale (v8.72) in archivio</button>
                         <div class="file-btn-wrap" style="width:100%;">
                             <span>↑ Archivia un file index.html dal dispositivo</span>
                             <input type="file" id="upload-index-archive-input" accept=".html,text/html">
@@ -4872,7 +4980,7 @@
                 <button type="button" id="check-update-btn" class="btn-secondary" style="width:100%; margin-top:12px;">🔄 Controlla aggiornamenti (GitHub Pages)</button>
                 <div id="check-update-feedback" class="gemini-feedback info hidden" style="margin-top:8px;"></div>
                 <button type="button" class="btn-secondary" style="width:100%; margin-top:12px;" data-action="open-privacy">📄 Privacy Policy &amp; Termini d'Uso</button>
-                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.71 · © Enikast</div>
+                <div style="text-align:center; font-size:12px; color:var(--text-secondary); margin-top:12px; font-weight:700;">EnikastWine v8.72 · © Enikast</div>
             </div>
         </div>
     </div>
@@ -4957,12 +5065,13 @@
             <div class="modal-body">
                 <div class="chef-pantry-box" style="margin-bottom:14px;">
                     <label class="form-label" for="pantry-modal-input" style="margin-bottom:6px;">Aggiungi alimenti in dispensa o frigo</label>
-                    <div style="display:flex; gap:8px;">
-                        <input type="text" id="pantry-modal-input" class="form-input" style="flex:1; font-size:14.5px; padding:10px 12px;" placeholder="es. pasta, funghi, parmigiano, manzo, zucchine...">
-                        <button type="button" id="pantry-modal-add-btn" class="btn-primary" style="padding:10px 16px;">+ Aggiungi</button>
+                    <div style="display:flex; gap:6px; align-items:center;">
+                        <input type="text" id="pantry-modal-input" class="form-input" style="flex:1; min-width:0; font-size:14.5px; padding:10px 12px;" placeholder="es. uova, formaggi, pasta...">
+                        <input type="number" id="pantry-modal-qty" class="form-input" style="width:62px; text-align:center; font-size:14.5px; font-weight:800; padding:10px 6px;" value="1" min="1" max="99" title="Quantità">
+                        <button type="button" id="pantry-modal-add-btn" class="btn-primary" style="padding:10px 14px; white-space:nowrap;">+ Aggiungi</button>
                     </div>
-                    <div class="form-helper">Puoi scrivere anche più alimenti separati da virgola e premere Invio.</div>
-                    <div class="pantry-tags" id="pantry-modal-tags" style="margin-top:12px;"></div>
+                    <div class="form-helper">Scrivi anche più alimenti con quantità (es. <em>uova 6, formaggi 2</em>) oppure usa i tasti − / + qui sotto.</div>
+                    <div class="pantry-organized-wrap" id="pantry-modal-tags"></div>
                 </div>
                 <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
                     <div class="file-btn-wrap" style="flex:1; border-color:var(--caramel-border); background:var(--caramel-soft); color:var(--caramel-dark);">
@@ -5481,7 +5590,7 @@
                 </svg>
                 <span>Area Proprietario / Impostazioni</span>
             </button>
-            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.71 · © Enikast</div>
+            <div style="font-size:11.5px; color:#64748B; font-weight:600;">EnikastWine v8.72 · © Enikast</div>
         </div>
     </div>
 
@@ -5550,7 +5659,7 @@
                 box.style.cssText = 'position:fixed;inset:16px;z-index:9999;background:#fff;color:#991b1b;border:2px solid #fecaca;border-radius:16px;padding:18px;font-family:sans-serif;box-shadow:0 12px 32px rgba(0,0,0,.25);overflow:auto;';
                 document.body.appendChild(box);
             }
-            box.innerHTML = '<strong>Errore JS (v8.71):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
+            box.innerHTML = '<strong>Errore JS (v8.72):</strong><br>' + (ev.message || 'Errore sconosciuto') + ' (riga ' + (ev.lineno || '?') + ')<br><button onclick="this.parentNode.remove()" style="margin-top:10px;padding:6px 12px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;">Chiudi</button>';
         });
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -7818,7 +7927,7 @@
             }
 
             /* =================================================================
-               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.71 — 4 MODALITÀ)
+               FOTOCAMERA LIVE & LENTE ETICHETTE (v8.72 — 4 MODALITÀ)
                ================================================================= */
             let lastScannedData = null;
             let lastScannedPhoto = '';
@@ -8457,10 +8566,79 @@
             let sommelierMode = 'chat';
             let pantryItems = [];
 
+            const PANTRY_CATS = [
+                { key: 'latticini', label: '🧀 Latticini & Uova', re: /(uov[ao]|latt[ei]|formagg|parmigian|grana|mozzarell|burr[ao]|yogurt|ricott|gorgonzol|pann[ao]|pecorin|stracchin|scamorz|provol|mascarpon|robiol|feta|brie|caciott)/i },
+                { key: 'proteine', label: '🥩 Carni, Salumi & Pesce', re: /(poll[oi]|manz[oi]|maial|prosciutt|salam|guancial|pancett|salsicc|tonn[oi]|salmon|pesc[ei]|gamber|carn[ei]|vitell|tacchin|bresaol|speck|mortadell|merluzz|orata|branzin|spigol|calamar|cozz|vongol|bistecc|hamburger|macinat|wurstel)/i },
+                { key: 'verdure', label: '🥬 Verdure & Frutta', re: /(pomodor|zucchin|fungh|porcin|patat|cipoll|agli[oi]|insalat|spinac|carot|melanzan|peperon|broccol|cavol|limon|mel[ae]|per[ae]|banan|fragol|rucol|basilic|prezzemol|sedan|finocchi|asparag|carciof|zucc[ah]|pisell|fagiolin|avocad|aranc|uv[ae]|frutt)/i },
+                { key: 'dispensa', label: '🍝 Pasta, Riso & Dispensa', re: /(past[ae]|spaghett|penn[ei]|rigaton|fusill|ris[oi]|farin[ae]|pan[ei]|oli[oi]|passat|pelat|legum|fagiol|cec[ei]|lenticch|sug[oi]|pest[oi]|biscott|zuccher|caff[eè]|t[eè]|miel[ei]|marmellat|cioccolat|crackers|grissin|fette|avena|cereal|pangrattat|brod|aceto|salsa)/i },
+                { key: 'altro', label: '📦 Altro', re: /.*/ }
+            ];
+
+            function guessPantryCategory(name) {
+                const s = String(name || '').trim();
+                for (let i = 0; i < PANTRY_CATS.length - 1; i++) {
+                    if (PANTRY_CATS[i].re.test(s)) return PANTRY_CATS[i].key;
+                }
+                return 'altro';
+            }
+
+            function formatPantryItemName(name) {
+                const s = String(name || '').trim().replace(/\s+/g, ' ');
+                if (!s) return '';
+                return s.charAt(0).toUpperCase() + s.slice(1);
+            }
+
+            function normalizePantryItem(raw) {
+                if (typeof raw === 'string') {
+                    const mEnd = raw.trim().match(/^(.+?)\s*[x×]?\s*(\d{1,2})$/i);
+                    const mStart = raw.trim().match(/^(\d{1,2})\s*[x×]?\s+(.+)$/i);
+                    let nm = raw.trim(), q = 1;
+                    if (mEnd && mEnd[1].trim().length >= 2) { nm = mEnd[1].trim(); q = clamp(mEnd[2], 1, 99, 1); }
+                    else if (mStart && mStart[2].trim().length >= 2) { nm = mStart[2].trim(); q = clamp(mStart[1], 1, 99, 1); }
+                    nm = formatPantryItemName(nm);
+                    return nm ? { name: nm, qty: q, cat: guessPantryCategory(nm) } : null;
+                }
+                if (raw && typeof raw === 'object') {
+                    const nm = formatPantryItemName(raw.name || raw.nome || '');
+                    if (!nm) return null;
+                    const q = clamp(raw.qty != null ? raw.qty : 1, 1, 99, 1);
+                    const cat = raw.cat || guessPantryCategory(nm);
+                    return { name: nm, qty: q, cat: cat };
+                }
+                return null;
+            }
+
+            function normalizePantryList(list) {
+                if (!Array.isArray(list)) return [];
+                const map = Object.create(null);
+                const out = [];
+                list.forEach(function (raw) {
+                    const it = normalizePantryItem(raw);
+                    if (!it) return;
+                    const low = it.name.toLowerCase();
+                    if (map[low]) {
+                        map[low].qty = clamp(map[low].qty + it.qty, 1, 99, map[low].qty);
+                    } else {
+                        map[low] = it;
+                        out.push(it);
+                    }
+                });
+                return out;
+            }
+
+            function formatPantryForPrompt() {
+                if (!pantryItems.length) return '';
+                return pantryItems.map(function (it) {
+                    const o = normalizePantryItem(it);
+                    if (!o) return '';
+                    return o.qty > 1 ? (o.name + ' (' + o.qty + ')') : o.name;
+                }).filter(Boolean).join(', ');
+            }
+
             function loadPantry() {
                 try {
                     const raw = JSON.parse(localStorage.getItem(KEY_PANTRY) || '[]');
-                    if (Array.isArray(raw)) pantryItems = raw.filter(Boolean);
+                    pantryItems = normalizePantryList(raw);
                 } catch (e) { pantryItems = []; }
             }
 
@@ -8528,12 +8706,12 @@
                         else showToast(msgEmpty, 'error');
                         return;
                     }
-                    const existingLower = new Set(pantryItems.map(function (x) { return String(x).toLowerCase(); }));
+                    const existingLower = new Set(pantryItems.map(function (x) { return String((x && x.name) || x || '').toLowerCase(); }));
                     let addedCount = 0;
                     items.forEach(function (raw) {
                         const nm = String(raw || '').trim();
                         if (nm && !existingLower.has(nm.toLowerCase())) {
-                            pantryItems.push(nm);
+                            const normIt = normalizePantryItem(nm); if (normIt) pantryItems.push(normIt);
                             existingLower.add(nm.toLowerCase());
                             addedCount++;
                         }
@@ -8553,23 +8731,63 @@
             }
 
             function renderPantryTags() {
+                pantryItems = normalizePantryList(pantryItems);
                 const badge = document.getElementById('pantry-count-badge');
                 if (badge) {
                     badge.textContent = String(pantryItems.length);
                     badge.classList.toggle('hidden', pantryItems.length === 0);
                 }
-                ['chef-pantry-tags', 'pantry-modal-tags'].forEach(function (wrapId) {
-                    const wrap = document.getElementById(wrapId);
-                    if (!wrap) return;
+
+                // 1. Compact sorted chips in Chef & Abbina
+                const chefWrap = document.getElementById('chef-pantry-tags');
+                if (chefWrap) {
                     if (pantryItems.length === 0) {
-                        wrap.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">Nessun alimento in dispensa. Aggiungi cosa hai in frigo o dispensa.</span>';
-                        return;
+                        chefWrap.innerHTML = '<span style="font-size:12px; color:var(--text-secondary);">Nessun alimento in dispensa. Aggiungi cosa hai in frigo o dispensa.</span>';
+                    } else {
+                        const sortedIdx = pantryItems.map(function (it, idx) { return { it: it, idx: idx }; })
+                            .sort(function (a, b) { return a.it.name.localeCompare(b.it.name, 'it'); });
+                        chefWrap.innerHTML = sortedIdx.map(function (entry) {
+                            const it = entry.it;
+                            return '<span class="pantry-tag">' + escapeHtml(it.name) +
+                                (it.qty > 1 ? ' <span class="pantry-qty-badge">×' + it.qty + '</span>' : '') +
+                                '<button type="button" data-action="chef-remove-ing" data-idx="' + entry.idx + '" title="Rimuovi">×</button></span>';
+                        }).join('');
                     }
-                    wrap.innerHTML = pantryItems.map(function (item, idx) {
-                        return '<span class="pantry-tag">' + escapeHtml(item) +
-                            '<button type="button" data-action="chef-remove-ing" data-idx="' + idx + '" title="Rimuovi">×</button></span>';
-                    }).join('');
-                });
+                }
+
+                // 2. Organized grouped list with steppers in Pantry modal
+                const modalWrap = document.getElementById('pantry-modal-tags');
+                if (modalWrap) {
+                    if (pantryItems.length === 0) {
+                        modalWrap.innerHTML = '<div style="text-align:center; padding:18px 12px; background:#FFFFFF; border:1px dashed var(--border-strong); border-radius:14px; font-size:13px; color:var(--text-secondary);">Nessun alimento in dispensa.<br>Scrivi qui sopra o scatta una foto allo scontrino.</div>';
+                    } else {
+                        const groupsHtml = PANTRY_CATS.map(function (cat) {
+                            const rows = pantryItems
+                                .map(function (it, idx) { return { it: it, idx: idx }; })
+                                .filter(function (entry) { return (entry.it.cat || 'altro') === cat.key; })
+                                .sort(function (a, b) { return a.it.name.localeCompare(b.it.name, 'it'); });
+                            if (rows.length === 0) return '';
+                            return '<div class="pantry-cat-group">' +
+                                '<div class="pantry-cat-head"><span>' + cat.label + '</span><span>' + rows.length + '</span></div>' +
+                                rows.map(function (entry) {
+                                    const it = entry.it;
+                                    return '<div class="pantry-row">' +
+                                        '<span class="pantry-row-name">' + escapeHtml(it.name) + '</span>' +
+                                        '<div class="pantry-row-controls">' +
+                                            '<div class="pantry-stepper">' +
+                                                '<button type="button" data-action="pantry-qty-dec" data-idx="' + entry.idx + '" aria-label="Diminuisci">−</button>' +
+                                                '<span>' + it.qty + '</span>' +
+                                                '<button type="button" data-action="pantry-qty-inc" data-idx="' + entry.idx + '" aria-label="Aumenta">+</button>' +
+                                            '</div>' +
+                                            '<button type="button" class="pantry-del-btn" data-action="chef-remove-ing" data-idx="' + entry.idx + '" title="Rimuovi">✕</button>' +
+                                        '</div>' +
+                                    '</div>';
+                                }).join('') +
+                            '</div>';
+                        }).filter(Boolean).join('');
+                        modalWrap.innerHTML = groupsHtml;
+                    }
+                }
             }
 
             function addPantryIngredientsFromInput(inputId) {
@@ -8577,19 +8795,28 @@
                 if (!inp) return;
                 const raw = inp.value.trim();
                 if (!raw) return;
+                const qtyInp = inputId === 'pantry-modal-input' ? document.getElementById('pantry-modal-qty') : null;
+                const defaultQty = qtyInp ? clamp(qtyInp.value, 1, 99, 1) : 1;
                 let addedCount = 0;
                 raw.split(/[,;\n]+/).forEach(function (part) {
-                    const clean = part.trim();
-                    if (clean && !pantryItems.some(function (x) { return x.toLowerCase() === clean.toLowerCase(); })) {
-                        pantryItems.push(clean);
+                    const parsed = normalizePantryItem(part.trim());
+                    if (!parsed) return;
+                    if (parsed.qty === 1 && defaultQty > 1) parsed.qty = defaultQty;
+                    const existing = pantryItems.find(function (x) { return x.name.toLowerCase() === parsed.name.toLowerCase(); });
+                    if (existing) {
+                        existing.qty = clamp(existing.qty + parsed.qty, 1, 99, existing.qty);
+                        addedCount++;
+                    } else {
+                        pantryItems.push(parsed);
                         addedCount++;
                     }
                 });
                 inp.value = '';
+                if (qtyInp) qtyInp.value = '1';
                 savePantry();
                 renderPantryTags();
                 if (addedCount > 0 && inputId === 'pantry-modal-input') {
-                    showToast('Aggiunti ' + addedCount + ' alimenti in dispensa ✓', 'success');
+                    showToast('Dispensa aggiornata (+' + addedCount + ') ✓', 'success');
                 }
             }
 
@@ -8604,7 +8831,7 @@
                 const topReady = ready.slice(0, 4).map(function (w) {
                     return '• <strong>' + escapeHtml(w.nome) + ' (' + w.annata + ')</strong> · ' + getMaturationState(w).label + ' (x' + w.quantita + ')';
                 }).join('<br>') || 'Nessun vino pronto da bere in cantina.';
-                const pantryTxt = pantryItems.length > 0 ? pantryItems.join(', ') : 'Dispensa vuota';
+                const pantryTxt = pantryItems.length > 0 ? formatPantryForPrompt() : 'Dispensa vuota';
                 box.innerHTML =
                     '<div style="font-size:13px; font-weight:800; margin-bottom:6px;">🥂 Pronti da bere ora (' + ready.length + ')</div>' +
                     '<div style="font-size:12.5px; color:var(--text-primary); line-height:1.5; margin-bottom:10px;">' + topReady + '</div>' +
@@ -8841,15 +9068,15 @@
 
                     const siteRule = 'FONTE RICETTE: cerca prima ricette reali pubblicate su GialloZafferano (site:giallozafferano.it) compatibili con questi ingredienti, riportando i titoli reali. Solo se non trovi ricette adatte su GialloZafferano, elabora le ricette con la tua conoscenza AI. ';
                     const avoidRule = chefLastDishNames.length > 0
-                        ? ('EVITA ASSOLUTAMENTE di riproporre questi piatti già mostrati prima: ' + chefLastDishNames.join(', ') + '. Proponi 3 ricette COMPLETAMENTE DIVERSE. ')
+                        ? ('EVITA ASSOLUTAMENTE di riproporre questi piatti già mostrati prima: ' + chefLastDishNames.join(', ') + '. Proponi 6 ricette COMPLETAMENTE DIVERSE. ')
                         : '';
                     const prompt = 'Sei uno chef italiano pratico e sommelier. ' + buildSommelierPersonaDirective('cibo') + ' ' +
                         siteRule +
                         avoidRule +
-                        'INGREDIENTI DISPONIBILI IN CASA: ' + pantryItems.join(', ') + ' (puoi assumere sale, olio, pepe, aglio/cipolla base). ' +
+                        'INGREDIENTI DISPONIBILI IN CASA: ' + formatPantryForPrompt() + ' (puoi assumere sale, olio, pepe, aglio/cipolla base). ' +
                         'TEMPO DESIDERATO: ' + timePref + '. ' +
                         wineContext + ' ' +
-                        'Proponi 3 PIATTI DIVERSI, concreti e realizzabili subito con questi ingredienti, ciascuno abbinato al vino migliore della cantina. ' +
+                        'Proponi ESATTAMENTE 6 PIATTI DIVERSI, concreti e realizzabili subito con questi ingredienti, ciascuno abbinato al vino migliore della cantina. ' +
                         'Rispondi SOLO con JSON valido in italiano, sintetico e diretto: ' +
                         '{"dishes":[{"dishName":"","prepTime":"es. 20 min","usedIngredients":"elenco breve","steps":["passo 1","passo 2","passo 3","passo 4"],"wineId":"ID numerico se presente nella lista altrimenti stringa vuota","wineName":"Nome vino e annata","servingTemp":"es. 16-18 °C","pairingReason":"1-2 frasi concrete"}]}.';
 
@@ -8957,7 +9184,7 @@
 
                 try {
                     const wantsFoodNow = isDishOrRecipeRequest(q);
-                    const pantryTxt = pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)';
+                    const pantryTxt = pantryItems.length > 0 ? formatPantryForPrompt() : '(Nessun alimento salvato in dispensa)';
                     const favList = wines.filter(function (w) { return w.status === 'wishlist'; });
                     const favTxt = favList.slice(0, 20).map(function (w) {
                         return '- ' + w.nome + ' ' + w.annata + ' (' + w.tipologia + ', ' + (w.regione || 'N/D') + ')';
@@ -11007,8 +11234,28 @@
                         if (action === 'sommelier-chip') { sendSommelierQuestion(actionEl.getAttribute('data-q')); return; }
                         if (action === 'chef-remove-ing') {
                             const idx = Number(actionEl.getAttribute('data-idx'));
-                            pantryItems.splice(idx, 1);
-                            savePantry(); renderPantryTags();
+                            if (!isNaN(idx) && idx >= 0 && idx < pantryItems.length) {
+                                pantryItems.splice(idx, 1);
+                                savePantry(); renderPantryTags();
+                            }
+                            return;
+                        }
+                        if (action === 'pantry-qty-inc') {
+                            const idx = Number(actionEl.getAttribute('data-idx'));
+                            if (!isNaN(idx) && idx >= 0 && idx < pantryItems.length) {
+                                pantryItems[idx].qty = clamp((pantryItems[idx].qty || 1) + 1, 1, 99, 1);
+                                savePantry(); renderPantryTags();
+                            }
+                            return;
+                        }
+                        if (action === 'pantry-qty-dec') {
+                            const idx = Number(actionEl.getAttribute('data-idx'));
+                            if (!isNaN(idx) && idx >= 0 && idx < pantryItems.length) {
+                                const curQ = Number(pantryItems[idx].qty || 1);
+                                if (curQ <= 1) pantryItems.splice(idx, 1);
+                                else pantryItems[idx].qty = curQ - 1;
+                                savePantry(); renderPantryTags();
+                            }
                             return;
                         }
                         if (action === 'chef-toggle-dish') {
@@ -11623,7 +11870,7 @@
                     'CANTINA (' + cellar.length + ' etichette, ' + totalBottles + ' bottiglie):\n' + (cellarTxt || '(Vuota)') + '\n' +
                     'PREFERITI (' + favorites.length + '):\n' + (favTxt || '(Nessuno)') + '\n' +
                     'STAPPATI VALUTATI (' + rated.length + '):\n' + (ratedTxt || '(Nessuno)') + '\n' +
-                    (isDishOrRecipeRequest(userQuestion) ? ('DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? pantryItems.join(', ') : '(Nessun alimento salvato in dispensa)') + '\n') : 'NOTA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né piatti dalla dispensa. NON inserire abbinamenti col cibo né ricette nella risposta e lascia "recommendedDishes": []. Concentrati solo sulle informazioni richieste sul vino e alla fine chiedi brevemente se desidera fare un abbinamento gastronomico.\n') +
+                    (isDishOrRecipeRequest(userQuestion) ? ('DISPENSA DELL\'UTENTE: ' + (pantryItems.length > 0 ? formatPantryForPrompt() : '(Nessun alimento salvato in dispensa)') + '\n') : 'NOTA IMPORTANTE: L\'utente NON ha chiesto abbinamenti gastronomici né piatti dalla dispensa. NON inserire abbinamenti col cibo né ricette nella risposta e lascia "recommendedDishes": []. Concentrati solo sulle informazioni richieste sul vino e alla fine chiedi brevemente se desidera fare un abbinamento gastronomico.\n') +
                     'VINI PROPOSTI NEL TURNO PRECEDENTE (JSON): ' + lastRecsTxt + '\n' +
                     'DIALOGO PRECEDENTE:\n' + (recentHistory || '(Inizio)') + '\n' +
                     'DOMANDA ATTUALE: "' + userQuestion + '"\n\n' +
@@ -12330,7 +12577,7 @@
                     const url = URL.createObjectURL(blob);
                     const a = document.createElement('a');
                     a.href = url;
-                    a.download = 'backup_completo_enikastwine_v871_' + new Date().toISOString().slice(0, 10) + '.json';
+                    a.download = 'backup_completo_enikastwine_v872_' + new Date().toISOString().slice(0, 10) + '.json';
                     document.body.appendChild(a);
                     a.click();
                     document.body.removeChild(a);
@@ -12366,7 +12613,7 @@
                         if (parsed && Array.isArray(parsed.rackRows)) { rackRows = parsed.rackRows; saveRack(); }
                         if (parsed && Array.isArray(parsed.scannedWines)) { scannedWines = parsed.scannedWines; saveScannedWines(); renderRack3D(); }
                         if (parsed && Array.isArray(parsed.cellarNotes)) { cellarNotes = parsed.cellarNotes; saveCellarNotes(); renderNotesList(); }
-                        if (parsed && Array.isArray(parsed.pantryItems)) { pantryItems = parsed.pantryItems; savePantry(); renderPantryTags(); }
+                        if (parsed && Array.isArray(parsed.pantryItems)) { pantryItems = normalizePantryList(parsed.pantryItems); savePantry(); renderPantryTags(); }
                         if (parsed && parsed.sommelierPersona && typeof parsed.sommelierPersona === 'object') {
                             loadSommelierPersonaFromObj(parsed.sommelierPersona);
                             saveSommelierPersona();
@@ -12871,10 +13118,10 @@
                     const remoteVer = m ? m[1] : 'sconosciuta';
                     if (remoteVer === '8.51') {
                         fb.className = 'gemini-feedback success';
-                        fb.textContent = '✓ Sei già all\'ultima versione (v8.71) su GitHub Pages.';
+                        fb.textContent = '✓ Sei già all\'ultima versione (v8.72) su GitHub Pages.';
                     } else {
                         fb.className = 'gemini-feedback info';
-                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.71).';
+                        fb.textContent = 'Nuova versione rilevata su GitHub Pages: v' + remoteVer + ' (attuale: v8.72).';
                     }
                 } catch (err) {
                     fb.className = 'gemini-feedback error';
@@ -12922,7 +13169,7 @@
             });
 
                         /* =================================================================
-               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.71)
+               BARRA DI STATO INTEGRATA (ORARIO & BATTERIA — v8.72)
                ================================================================= */
             function initIntegratedStatusBar() {
                 const clockEl = document.getElementById('status-clock');
@@ -12959,7 +13206,7 @@
             }
 
             /* =================================================================
-               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.71)
+               ARCHIVIO LOCALE VERSIONI index.html (IndexedDB — v8.72)
                ================================================================= */
             async function idbGetAllIndexArchives() {
                 try {
@@ -13049,7 +13296,7 @@
                     }
                     const entry = {
                         id: 'idx_' + Date.now(),
-                        name: 'index-v8.71.html',
+                        name: 'index-v8.72.html',
                         savedAt: Date.now(),
                         size: htmlText.length,
                         content: htmlText
@@ -13060,7 +13307,7 @@
                 } catch (err) {
                     showToast('Errore salvataggio archivio: ' + err.message, 'error');
                 } finally {
-                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.71) in archivio'; }
+                    if (btn) { btn.disabled = false; btn.textContent = '💾 Salva versione attuale (v8.72) in archivio'; }
                 }
             });
 
